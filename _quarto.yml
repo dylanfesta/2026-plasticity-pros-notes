@@ -1,0 +1,40 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - report.qmd
+    - full-analysis.qmd
+    - meeting-reports/2026-11-19.qmd
+    - general-notes/papers/attached-papers.qmd
+    - general-notes/papers/btsp-literature-search/index.qmd
+    - general-notes/papers/btsp-literature-search/paper_notes/*.qmd
+    - general-notes/papers/tasciotti-2026/index.qmd
+    - general-notes/papers/tasciotti-2026/raw-notes.qmd
+  resources:
+    - Attachments/**
+    - '!**/*.[pP][dD][fF]'
+
+website:
+  title: "2026 Biophysical Plasticity"
+  search: false
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: index.qmd#sec-meeting-reports
+        text: Meeting reports
+      - href: index.qmd#sec-general-notes
+        text: General notes
+
+format:
+  html:
+    theme: darkly
+    css: styles.css
+    toc: true
+    toc-depth: 5
+    toc-title: Contents
+    code-fold: true
+    lightbox: true
+
+lang: en

@@ -1,0 +1,7 @@
+---
+title: "Attached papers"
+---
+
+## Vaasjo et al. (2026) {#sec-vaasjo-2026}
+
+[Dendritic Inhibition Terminates Plateau Potentials in CA1 Pyramidal Neurons](https://doi.org/10.1523/JNEUROSCI.1540-25.2026)

@@ -1,0 +1,227 @@
+---
+title: "Literature Dossier 16: Reward-Relative Coding, MEC Silencing vs. Novel Map Emergence, Generalization Traces, Dual-Mode Dynamics, and 2D Hebbian Refinement (2022–2026)"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+This dossier evaluates six experimental hippocampal studies bridging key 2022–2026 gaps around canonical Behavioral Timescale Synaptic Plasticity (BTSP): (1) reward-relative (RR) remapping and bidirectional/multi-timescale updating (**Sosa, Plitt & Giocomo, 2025**, analyzed from complete local full text); (2) persistence of CA1 place fields and assemblies under acute mEC silencing during familiar navigation vs. necessity of direct EC3 input for *de novo* novel-map emergence (**Zutshi et al., 2022** vs. **Chadney et al., 2026**); and (3) prior memory-trace biasing of BTSP for generalization, dual-mode (rapid backbone + gradual refinement) dynamics, and NMDAR-dependent Hebbian refinement in 2D spatial learning (**Qian et al., 2025**; **Ren et al., 2026**; **Reshef et al., 2026**).
+
+---
+
+## Executive Synthesis of the Three Core Questions
+
+### 1. How CA1 Updates Reward-Relative Sequences When Reward Moves (Sosa, Plitt & Giocomo, 2025)
+- **Both rapid population-level switching (~2 trials) and gradual multi-day recruitment/refinement occur, while single-field shifts show a striking departure from canonical unidirectional BTSP**:
+  - **Rapid within-session map switching (preceding behavior)**: At the population level, factorized $k$-means ($k=2$) and sigmoidal distance-score fitting show that the reward-relative (RR) population vector switches maps at a mean **remap trial of 31.91 ± 2.37** (only ~1.9 trials after the reward switch at trial 30, with lower variance than non-RR remapping cells [32.86 ± 3.91] and much earlier than appearing cells [43.0 ± 7.22]; Extended Data Fig. 10g). Crucially, RR population remapping **precedes** behavioral anticipatory licking updates by ~2 trials (backward switch: 2.1 ± 0.6 trials; forward switch: 1.7 ± 0.7 trials) and precedes running-speed updates on backward switches (4.4 ± 1.1 trials; synchronous on forward switches: 0.5 ± 0.5 trials; Fig. 8e).
+  - **Single-field BTSP-like signatures vs. bidirectional reward-direction-dependent shifts**: Individual fields exhibit running-speed-correlated width changes (Extended Data Fig. 3j,k) and post-formation center-of-mass (COM) shifting (Extended Data Fig. 3l–p). While *appearing* cells show later formation laps and predominantly **backward** COM shifts consistent with canonical BTSP (Extended Data Fig. 3m,o), RR, track-relative (TR), and non-RR cells display **both backward and forward COM shifts**—and strikingly, **shift direction tracks the direction the reward moved** (more backward shifts when reward moved backward on the track, more forward shifts when reward moved forward; RR backward vs. forward: $Z = -8.9, p = 5.5 \times 10^{-19}$; Extended Data Fig. 3p). Moreover, in cells with two fields, the two fields remap **independently** (no population-level correlation in inter-field offset; Extended Data Fig. 3f,g).
+  - **Gradual cross-day recruitment and sequence sharpening**: Across 7 switch days (14 days total), RR coding grows linearly from **13.7 ± 3.9%** of place cells on switch 1 (day 3) to **19.4 ± 5.2%** on switch 7 (day 14) (mean across all switch days: **16.3 ± 5.3%**; Fig. 2h). RR sequence circular variance around reward shrinks across days in lockstep with anticipatory licking variance (Fig. 4p; Extended Data Fig. 4h,i), RR cells become increasingly likely to remain RR across consecutive switches (Fig. 5b), and flexible non-TR place cells (appearing, disappearing, non-RR remapping) plus non-place cells are progressively recruited into the RR population (Fig. 5d,f). Near-reward RR cells that stay RR across days also drift slightly closer to reward from both directions (pre-reward fields shift slightly forward, post-reward fields shift slightly backward; Extended Data Fig. 6b,c).
+  - **Authors' explanations**: Because only somatic 2P $\text{Ca}^{2+}$ imaging was performed (no dendritic recordings or perturbations), the authors **empirically report** these dynamics and **speculate** in the Discussion that: (i) independent single-field remapping reflects synapse/dendrite-specific plasticity across distinct CA1 inputs; (ii) sub-second theta sequences and immobility replay link updated reward locations across space; (iii) ~85% reward probability (due to ~15% omissions) and hidden-state estimation amplify post-reward sequence density; and (iv) neuromodulatory (locus coeruleus, VTA), prefrontal, and entorhinal inputs likely orchestrate RR recruitment.
+
+### 2. Reconciling Zutshi et al. (2022) vs. Chadney et al. (2026): Familiar Persistence vs. Novel Map Emergence Under EC Silencing
+- **The apparent paradox**:
+  - **Zutshi et al. (2022)** acutely silenced mEC (via `AAV-Dlx-ChR2` driving local mEC interneurons), CA3 (via PSAM pharmacogenetics), or local CA1 (via `stGtACR2`) in mice running a familiar figure-eight spatial alternation task. Although mEC silencing abolished CA1 extracellular theta/gamma currents and reconfigured individual place fields, **overall CA1 firing rates dropped only moderately**, and **the proportion of spatially tuned place cells and reliable cell assembly expressions remained intact**—demonstrating spatial coding and assembly maintenance without ongoing mEC plateau/oscillatory drive.
+  - **Chadney et al. (2026)** optogenetically silenced direct **EC layer III (ECIII)** monosynaptic inputs to CA1 (`ECIII-tTA × tetO-JAWS`) during navigation. Consistent with Zutshi et al. (2022), ECIII silencing **did not disrupt established spatial firing in a familiar environment**. However, when mice entered a **novel environment**, ECIII silencing **blocked proper global remapping**, yielding a stable **"hybrid map"** combining features of both familiar and novel contexts.
+- **Mechanistic reconciliation**:
+  1. **Maintenance/retrieval of an already-formed map (Zutshi 2022; familiar condition in Chadney 2026)** does *not* require ongoing ECIII dendritic plateau potentials: once CA3→CA1 (Schaffer collateral) synaptic weights and local CA1 excitatory–inhibitory assemblies have been established, CA3 drive plus intrinsic CA1 computations can sustain place-field tuning, firing sequences, and assemblies—even when mEC-driven theta/gamma currents and ~40–50% of theta phase precession are stripped away (with CA3/local CA1 perturbations instead strongly suppressing CA1 firing rates).
+  2. **De novo emergence / orthogonalization of a *novel* spatial map (Chadney 2026)** *does* require direct ECIII input during an early novelty window: conjunctive CA3 + direct ECIII inputs generate **dendritic plateau potentials and burst firing** (the canonical BTSP/instructive plasticity trigger) needed to reorganize CA1 weights away from the preexisting familiar attractor. Without ECIII-driven novelty plateaus, CA1 falls back on preexisting CA3/intrinsic scaffold activity, producing a **hybrid map** rather than an orthogonalized novel representation.
+
+### 3. Generalization Traces, Dual-Mode Dynamics, and 2D Hebbian Refinement (Qian 2025; Ren 2026; Reshef 2026)
+- **Prior memory traces bias BTSP for generalization (Qian et al., 2025 preprint)**: Across novel environments sharing task structure, weak, spatially informative **"residual" activity** from prior experience acts as a memory trace that biases *which* CA1 neurons undergo dendritic plateau potentials / BTSP and *where* new place fields form, rapidly aligning novel-context population dynamics into preexisting low-dimensional neural subspaces and shifting place-field reference frames to invariant task features. Chemogenetic suppression of local CA1 activity during training disrupts residual activity, impairs BTSP induction and place-cell recruitment, and blocks behavioral generalization.
+- **Dual-mode dynamics (Ren et al., 2026)**: Rather than relying solely on single-shot BTSP or slow plasticity, CA1 populations split into: (1) **pre-organized "backbone" cells** whose latent tuning during offline brain states already aligns with future place fields *before* task engagement and that express immediate place fields dominating decoding from the very first traversal; and (2) **experience-dependent cells** whose offline alignment strengthens prior to overt field expression and that gradually join the network to refine spatial precision.
+- **2D open-field navigation relies on NMDAR-dependent Hebbian refinement (Reshef et al., 2026 preprint)**: Using wire-free waterproof miniscope $\text{Ca}^{2+}$ imaging in mice learning the 2D **Morris water maze**, Reshef et al. show that learning gradually sharpens single-cell spatial selectivity and improves population spatial decoding. Viral CRISPR knockout of *Grin1* (GluN1) in dorsal CA1 severely impairs Schaffer-collateral LTP, abolishes learning-dependent refinement of place selectivity and population decoding, and impairs water-maze learning—establishing that classical NMDAR-dependent Hebbian LTP is essential for refining 2D goal-directed spatial maps alongside (or downstream of) rapid BTSP/pre-organized field formation.
+
+---
+
+## Detailed Paper-by-Paper Analysis
+
+---
+
+### Paper 1: Sosa, Plitt & Giocomo (2025)
+
+#### 1. Citation & Verification
+- **Citation**: Sosa M, Plitt MH, Giocomo LM (2025). "A flexible hippocampal population code for experience relative to reward." *Nature Neuroscience*, PMID: 40500314, PMCID: PMC12229899, DOI: `10.1038/s41593-025-01979-2` (Note: Extended Data/Supplementary link in the PMC XML lists `10.1038/s41593-025-01985-4`).
+- **Verification Source**: **Complete local full text** (`Sosa_2025_PMC12229899.txt`, lines 1–709, including Abstract, Main Results, Discussion, Methods, and Extended Data figure legends 1–10).
+- **Experimental Hippocampal Measurement**: **Yes** — direct *in vivo* 2P $\text{Ca}^{2+}$ imaging of dorsal hippocampal CA1 pyramidal neurons.
+
+#### 2. Experimental Preparation & Measurements
+- **Species**: Adult male and female C57BL/6J mice (~2.5–4.5 months old; $n = 11$ switch mice [9 started in ENV 1, 2 in ENV 2]; $n = 3$ fixed-condition mice).
+- **Behavioral Task**: Head-fixed virtual reality (VR) unidirectional 450 cm linear track across two visually distinct environments (ENV 1 and ENV 2), plus a variable-length gray teleport period (1–5 s jitter, or 5–10 s after omissions/non-licks, followed by a 50 cm moving gray tunnel). One hidden unmarked 50 cm reward zone per trial set (zone A: 80–130 cm, B: 200–250 cm, C: 320–370 cm; equidistant from visual towers), delivering 5% sucrose water operantly for licking (~15% random reward omissions). On switch days (days 3, 5, 7, 8 [novel ENV 2], 10, 12, 14), the reward zone moved after 30 trials (automatic reward on the first 10 post-switch trials if the mouse did not lick).
+- **Region & Cell Types**: Left dorsal CA1 pyramidal layer (`AAV1-Syn-jGCaMP7f`), with putative interneurons excluded manually and via speed correlation ($r > 0.5$, removing 0.42 ± 0.85% of cells). Superficial vs. deep CA1 tested via dual-plane imaging (~27 µm apart in m17 and m18) and post-hoc z-stack curvature estimation ($\pm 100\ \mu\text{m}$) in single-plane mice.
+- **Recording Technique**: Resonant-galvo 2P $\text{Ca}^{2+}$ imaging (~15.5 Hz per plane, $0.7 \times 0.7\ \text{mm}$ FOV), longitudinal ROI tracking across 14 days, Suite2p + OASIS deconvolution. No circuit/molecular perturbations were performed.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Not directly measured**: Somatic GCaMP7f imaging at ~15.5 Hz does not resolve dendritic plateau potentials or intracellular membrane potential ramps.
+- **Indirect BTSP behavioral-timescale proxies quantified (Extended Data Fig. 3i–p)**:
+  1. **Formation lap identification** post-switch (first trial of the first 5-trial window with $\ge 3$ trials exceeding mean + 1 s.d. activity within field bounds $\pm 10\ \text{cm}$).
+  2. **Post-formation COM shifting** (COM in last 30 trials minus COM on formation lap).
+  3. **Running-speed-dependent field-width scaling** (fold change in field width vs. fold change in running speed through the field).
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Signatures WITHOUT Learning / Decoupled from Canonical Single-Shot BTSP**:
+  - **Delayed appearing cells**: Appearing place cells (6.8 ± 4.0% of place cells) emerged significantly *later* after reward switches (mean population vector [PV] remap trial = **43.0 ± 7.22**, vs. trial 30 switch; Extended Data Fig. 10g) and **after** behavioral changes in licking and speed (Extended Data Fig. 10f,g), showing that late-forming BTSP-like fields do not drive the initial behavioral adaptation.
+  - **Omission sensitivity (reward-presence modulation)**: Across RR cells peaking after reward start, firing was significantly higher on rewarded trials than speed-warped omission trials (positive reward-vs-omission [RO] index across mice; Fig. 6d,e; Extended Data Fig. 8k,l), showing dynamic trial-by-trial modulation beyond a static spatial weight matrix.
+  - **Representational drift / turnover across days**: Only a subset of RR and TR cells maintained their exact role across switch-day pairs, with cross-day sequence correlations lower than within-day correlations (Extended Data Fig. 6e–m).
+- **Learning / Updating WITHOUT Canonical BTSP Signatures**:
+  - **Rapid (~2-trial) population-level sequence shift without slow multi-trial drift**: RR PV switched at mean trial **31.91 ± 2.37** (only ~1.9 trials after switch at trial 30), preceding anticipatory licking updates by ~2 trials (backward: 2.1 ± 0.6; forward: 1.7 ± 0.7 trials) and speed updates on backward switches (4.4 ± 1.1 trials; Fig. 8e, Extended Data Fig. 10g).
+  - **Preserved relative sequences across a novel environment switch**: On day 8 (novel ENV 2 + reward switch), TR cells dropped from **21.4 ± 7.9%** to **8.4 ± 3.1%** of place cells (Extended Data Fig. 5a), whereas the RR fraction did *not* drop (Extended Data Fig. 5f) and RR firing order remained preserved across environments (75/77 sessions exceeded cell-ID shuffle; Fig. 4c, Extended Data Fig. 4b,c).
+  - **Gradual cross-day recruitment and narrowing**: RR fraction rose from **13.7 ± 3.9%** (switch 1) to **19.4 ± 5.2%** (switch 7) via conversion of appearing, disappearing, non-RR remapping, and non-place cells (Fig. 5d,f), accompanied by progressive narrowing of RR sequence variance around reward (Extended Data Fig. 4h) and slight bidirectional convergence toward reward across days (Extended Data Fig. 6b,c).
+- **Kernel / Sign / Circuit Variations**:
+  - **Bidirectional (backward *and* forward) COM shifts controlled by reward-move direction**: While canonical BTSP predicts strictly *backward* COM shifts after the formation lap (seen most strongly in *appearing* cells; Extended Data Fig. 3o), RR, TR, and non-RR primary fields exhibited **both** backward and forward shifts, and crucially showed **more backward shifts when the reward moved backward** on the track and **more forward shifts when the reward moved forward** (RR backward vs. forward: $Z = -8.9, p = 5.5 \times 10^{-19}$; TR: $Z = -6.6, p = 4.9 \times 10^{-11}$; non-RR: $Z = -5.9, p = 3.9 \times 10^{-9}$; appearing: $Z = -4.1, p = 3.4 \times 10^{-5}$; Extended Data Fig. 3p).
+  - **Independent field-level remapping within single neurons**: In cells with two place fields both before and after a switch, inter-field offsets were uncorrelated at the population level for RR cells (Extended Data Fig. 3f,g)—one field could be RR while another on the same neuron remained TR (Extended Data Fig. 3a).
+  - **No deep vs. superficial CA1 sublayer bias**: Contrary to prior studies reporting goal-cell enrichment in deep CA1, RR and TR cells showed no consistent ML, AP, or superficial-deep anatomical segregation (Extended Data Fig. 7).
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirical Illustration (no causal perturbations)**: Rapid (~2-trial) RR PV switching preceding behavior; bidirectional COM shifts scaled by reward-switch direction; speed-correlated field width scaling; independent multi-field remapping; cross-day growth and narrowing of RR sequences; post-reward density peak (~50 cm before to ~70 cm after reward start, extending across the entire track and teleport period).
+- **Speculative Mechanistic Proposals (Discussion)**:
+  - *Independent field plasticity*: Distinct CA1 dendritic branches/synapses driving separate fields undergo independent plasticity.
+  - *Theta sequences & replay*: Sub-second theta sequences (~8 Hz) may alternate candidate reward configurations after a switch, and immobility replay may bind reward experience to updated track positions.
+  - *Hidden-state estimation & uncertainty*: ~85% reward probability (15% omissions) and unmarked hidden zones promote state estimation and amplify post-reward field density.
+  - *Upstream circuit candidates*: Locus coeruleus (noradrenaline), VTA (dopamine), prefrontal cortex (goal progression), and entorhinal cortex (reward over-representation).
+
+---
+
+### Paper 2: Zutshi, Valero, Fernández-Ruiz & Buzsáki (2022)
+
+#### 1. Citation & Verification
+- **Citation**: Zutshi I, Valero M, Fernández-Ruiz A, Buzsáki G (2022). "Extrinsic control and intrinsic computation in the hippocampal CA1 circuit." *Neuron*, 110(4):658–673.e5, DOI: `10.1016/j.neuron.2021.11.015`, PMCID: `PMC8857017`, PMID: `34890566` *(note: prompt listed PMID 34942087; verified PubMed/PMC record for this article is PMID 34890566)*.
+- **Verification Source**: **Abstract + web-verified open-access PMC (`PMC8857017`) details** (methods, perturbations, and quantitative phase-precession/firing-rate/place-field findings).
+- **Experimental Hippocampal Measurement**: **Yes** — *in vivo* high-density silicon probe electrophysiology in mouse dorsal CA1.
+
+#### 2. Experimental Preparation & Measurements
+- **Species & Task**: Freely moving mice performing a hippocampus-dependent spatial alternation task on a **figure-eight maze** (familiar/trained navigation).
+- **Region & Perturbations**: High-density silicon probe LFP and single-unit recordings in dorsal CA1 combined with pathway-selective silencing:
+  - **mEC optogenetic silencing**: `AAV-Dlx-ChR2` in medial entorhinal cortex (450 nm blue laser activating local mEC GABAergic interneurons to suppress mEC output, tested unilaterally and bilaterally).
+  - **CA3 pharmacogenetic silencing**: `PSAM` (pharmacologically selective actuator module, e.g., PSAM4-GlyR) in CA3.
+  - **Local CA1 silencing**: `stGtACR2` (soma-targeted anion-conducting channelrhodopsin) in CA1.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Not directly measured intracellularly**: Extracellular silicon probe recordings captured single-unit place fields, firing rates, cell assemblies, LFP theta/gamma current generators, and theta phase precession rather than dendritic plateau potentials. (However, mEC silencing removes direct ECIII/perforant-path excitatory and rhythmic drive to CA1 distal dendrites, directly testing whether ongoing ECIII plateau/oscillatory drive is needed for CA1 place coding).
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Learning / Spatial Coding WITHOUT Ongoing EC/Plateau Drive (Core Departure)**:
+  - **mEC silencing strips CA1 theta/gamma currents yet preserves place fields & assemblies**: Bilateral or unilateral mEC silencing largely abolished extracellular theta and gamma currents in CA1, caused only a **moderate** reduction in overall CA1 firing rates, and—remarkably—**preserved the same fraction of spatially tuned place fields and reliable cell assembly expression** as in intact sessions.
+  - **Partial persistence of theta phase precession**: Bilateral silencing of mEC or CA3 reduced the proportion of significantly phase-precessing place fields by **40% to 50%**, yet a substantial fraction (~50–60%) still exhibited phase precession.
+  - **CA3 vs. mEC dissociation**: Unlike mEC silencing, CA3 (PSAM) or local CA1 (`stGtACR2`) silencing strongly suppressed CA1 firing rates while leaving extracellular theta currents largely intact—yet CA1 still maintained a comparable fraction of spatially tuned fields and assemblies among active cells.
+  - **Map reconfiguration (remapping) without loss of spatiality**: Perturbations reconfigured *which* neurons fired at specific locations (altering individual field tuning/stability), rather than erasing CA1's capacity to generate spatial tuning and sequential assemblies.
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirical Demonstration with Causal Perturbations**: Optogenetic/pharmacogenetic dissection causally demonstrates a dissociation between **extrinsic control** (mEC driving LFP theta/gamma currents, anchoring/reconfiguring map identity, and supporting ~40–50% of phase precession; CA3 driving overall CA1 firing-rate gain) and **intrinsic CA1 computation** (maintaining coordinated cell assemblies and place-field fractions with minimal reliance on immediate upstream drive).
+- **Mechanistic Interpretation**: The authors propose that CA1 is not merely a passive readout of EC/CA3; local recurrent/inhibitory circuit motifs and preexisting synaptic structure allow CA1 to intrinsically generate and sustain place-field sequences and assemblies once established, while extrinsic EC and CA3 inputs serve as control knobs to reconfigure, anchor, and phase-time those assemblies. *(Note: exact numerical firing-rate percentages and sample sizes beyond the 40–50% phase-precession reduction were not retrieved in full from open web snippets.)*
+
+---
+
+### Paper 3: Chadney et al. (2026)
+
+#### 1. Citation & Verification
+- **Citation**: Chadney OMT, Guardamagna M, Dörr F, Descamps LAL, Stella F, Battaglia FP, Kentros CG (2026). "The emergence of a novel CA1 spatial map requires direct entorhinal input." *bioRxiv* preprint (`PPR1272422`), July 2026, DOI: `10.64898/2026.07.02.736055`.
+- **Verification Source**: **Abstract + web-verified bioRxiv/alphaXiv details** (recording drives, transgenic silencing line, familiar vs. novel results, and burst/plateau interpretation).
+- **Experimental Hippocampal Measurement**: **Yes** — *in vivo* chronic tetrode population recordings in mouse CA1 *stratum pyramidale*.
+
+#### 2. Experimental Preparation & Measurements
+- **Species & Task**: Freely moving mice exploring familiar and novel spatial environments.
+- **Region & Recording Technique**: Dorsal hippocampal CA1 *stratum pyramidale* recorded via chronic **Hybrid Drives** (13 independently movable tetrodes) or **Shuttle Drives** (16 independently movable tetrodes).
+- **Perturbation**: Cell-type-specific optogenetic silencing of direct **entorhinal cortex layer III (ECIII)** projections using an **ECIII-tTA driver line crossed to a tTA-dependent JAWS-tetO line** (red-light inhibitory opsin **Jaws**).
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Measured / Investigated**: Burst firing in CA1 pyramidal cells (extracellular signature of dendritic plateau potentials) during exposure to novel environments, linked to conjunctive CA3 + direct ECIII inputs driving dendritic plateau potentials and plasticity.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Familiar Spatial Coding WITHOUT ECIII Drive (Consistent with Zutshi 2022)**:
+  - Optogenetic silencing of ECIII inputs **did not disrupt established spatial firing in a familiar environment**, confirming that ongoing ECIII plateau drive is dispensable once a map is consolidated.
+- **Impaired Novelty Remapping & "Hybrid Map" Emergence Under ECIII Silencing**:
+  - When ECIII was silenced during exposure to a **novel environment**, CA1 neurons **failed to undergo normal global remapping**. Rather than remaining completely unmapped or silently inactive, CA1 formed a **stable "hybrid map"** combining features of both the familiar and novel environments—demonstrating incomplete/interfering map formation when ECIII-driven burst/plateau plasticity is absent.
+- **Critical Early Window**: The preprint highlights a critical early window during novelty detection in which ECIII input is required to trigger burst firing / dendritic plateau potentials and synaptic reorganization. *(Exact quantitative percentages of hybrid-map correlation, burst rates, and animal/cell counts were not available in open-web summaries without downloading the bioRxiv PDF.)*
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+- **Causal Perturbation & Mechanistic Explanation**: By selectively silencing ECIII with Jaws in familiar vs. novel environments, the authors causally establish a **state-dependent requirement** for direct entorhinal input: ECIII is unnecessary for familiar-map expression (which can rely on CA3/intrinsic CA1 circuitry) but **essential for CA1 novelty detection**, conjunctive CA3+ECIII **dendritic plateau potentials / burst firing**, and synaptic plasticity that drives orthogonal global remapping and prevents contextual memory interference.
+
+---
+
+### Paper 4: Qian, Li, Lipshutz, Romani & Magee (2025)
+
+#### 1. Citation & Verification
+- **Citation**: Qian FK, Li G, Lipshutz D, Romani S, Magee JC (2025). "Memory traces bias new learning for hippocampal generalization." *bioRxiv* preprint (`PPR1125876`), November 2025, DOI: `10.1101/2025.11.24.690297`.
+- **Verification Source**: **Abstract + web-verified bioRxiv details**.
+- **Experimental Hippocampal Measurement**: **Yes** — *in vivo* longitudinal optical ($\text{Ca}^{2+}$) imaging in mouse hippocampal CA1, paired with chemogenetic perturbation and computational modeling.
+
+#### 2. Experimental Preparation & Measurements
+- **Species & Task**: Head-fixed mice navigating novel environments that share a common task structure with previously learned environments.
+- **Region & Technique**: Longitudinal 2P optical imaging of CA1 pyramidal neurons, combined with **chemogenetic suppression of local CA1 activity** during prior training and computational modeling.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Directly examined**: Place-field formation via **Behavioral Timescale Synaptic Plasticity (BTSP)** (dendritic calcium plateau potentials / rapid single-trial place field induction) during novel-environment learning.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Non-random, Memory-Biased BTSP (Departure from purely stochastic/random-remapping BTSP)**:
+  - In canonical single-experience models, BTSP stochastically recruits arbitrary neurons upon plateau occurrence in a novel environment. Here, **weak, spatially informative "residual" activity** reflecting generalizable task structure from prior training acts as a latent memory trace that **biases *which* neurons undergo BTSP and *where* they form place fields** in a novel environment.
+  - **Active reference-frame shifting**: Rather than forming isolated novel spatial codes, many CA1 place fields **actively shift their reference frames** in novel contexts to align with consistent, generalizable task features, rapidly projecting novel population dynamics onto **preexisting low-dimensional neural subspaces** established during prior training.
+  - **Perturbation sensitivity**: Chemogenetically suppressing local CA1 activity during training eliminates residual activity, **impairs BTSP induction and place-cell recruitment**, and prevents behavioral generalization (faster adaptation to novel structurally similar environments). *(Exact quantitative rates of residual activity, plateau probability, and DREADD/mouse counts were not available in open-web summaries without full-text PDF.)*
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirical Demonstration + Causal Perturbation + Computational Modeling**:
+  - The authors **empirically observe** residual task-structured activity, biased BTSP place-field recruitment, reference-frame shifts, and low-dimensional subspace alignment; **causally test** the mechanism via local CA1 chemogenetic suppression during training; and **model** how weak residual memory traces bias BTSP induction probabilities to bridge episodic specificity with rapid cross-context generalization.
+
+---
+
+### Paper 5: Ren, Feng, Chen, Lin & Xu (2026)
+
+#### 1. Citation & Verification
+- **Citation**: Ren M, Feng S, Chen Q, Lin L, Xu J (2026). "Dual-mode dynamics in hippocampal populations enable rapid and precise spatial coding." *Current Biology*, 36(21):5600–5609.e6, DOI: `10.1016/j.cub.2026.09.052`, PMID: `42869013`.
+- **Verification Source**: **Abstract + web-verified PubMed / institutional press summary** *(full Elsevier text/methods behind paywall; exact recording modality [likely rodent extracellular tetrodes/probes based on lab history] and exact cell percentages are unavailable in open text)*.
+- **Experimental Hippocampal Measurement**: **Yes** — *in vivo* population recordings of hippocampal CA1 ensembles during novel environment exposure and offline states.
+
+#### 2. Experimental Preparation & Measurements
+- **Species & Task**: Rodents (standard hippocampal novel-environment navigation / linear track or open field; exact task geometry and recording hardware unavailable in open abstract).
+- **Region & Measurements**: Dorsal CA1 population ensemble activity recorded both **online** (from the very first traversal in a novel environment through subsequent experience) and **offline** (pre-task and inter-trial/rest brain states), quantified via positional decoding and latent-tuning alignment analyses.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Not explicitly reported in the abstract**: The study focuses on **online vs. offline population ensemble dynamics** rather than single-cell dendritic plateau recordings, directly addressing why spatial representations appear *within minutes* of novel exposure faster than classical gradual plasticity alone would allow.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Learning / Immediate Spatial Coding WITHOUT De Novo Gradual Plasticity ("Pre-organized Backbone")**:
+  - CA1 spatial coding splits into a **dual-mode architecture**:
+    1. **Backbone cells**: Express **immediately emerging place fields** on the very first traversal, forming a rigid spatial scaffold that **dominates positional decoding from lap 1**. Crucially, offline ensemble analyses show that **latent tuning of backbone cells already aligns with their future place fields *prior to* task engagement** (pre-organized offline structure, akin to preplay/preconfigured assemblies rather than *de novo* experience-triggered BTSP).
+    2. **Experience-dependent cells**: Develop place fields **gradually** and are progressively integrated into the network to **refine** spatial precision over experience; their latent offline alignment **strengthens progressively prior to overt place-field expression**.
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirical Observation (correlational population & offline-online alignment; no causal perturbations reported in abstract)**:
+  - The authors demonstrate that CA1 combines a **preconfigured offline scaffold** (backbone cells enabling immediate coarse decoding on traversal 1) with **gradually recruited experience-dependent cells** (whose offline tuning progressively consolidates ahead of overt field emergence) to achieve both *speed* and *precision* in novel spatial mapping.
+
+---
+
+### Paper 6: Reshef et al. (2026)
+
+#### 1. Citation & Verification
+- **Citation**: Reshef R, Shahi M, Ho V, Ollivier M, Arac A, Cohen A, Yamin D, Tran A, Tjondropurnomo R, Khakh BS, Aharoni D, O'Dell TJ, Golshani P (2026). "NMDA receptor-dependent Hebbian plasticity refines hippocampal spatial representations during two-dimensional navigation learning." *bioRxiv* preprint (`PPR1279816`), July 2026, DOI: `10.64898/2026.07.13.734058`.
+- **Verification Source**: **Abstract + web-verified bioRxiv/PubMed details**.
+- **Experimental Hippocampal Measurement**: **Yes** — *in vivo* longitudinal 1P miniaturized microscope $\text{Ca}^{2+}$ imaging in mouse dorsal CA1 + *ex vivo* slice LTP validation.
+
+#### 2. Experimental Preparation & Measurements
+- **Species & Task**: Mice learning a **2D allocentric spatial navigation task — the Morris water maze (MWM)** (requiring wire-free, waterproof miniaturized microscope imaging during swimming across learning days).
+- **Region & Perturbation**: Dorsal hippocampal CA1 pyramidal neurons tracked longitudinally across learning; **viral CRISPR-Cas9 knockout of *Grin1*** (encoding the essential GluN1 subunit of NMDA receptors) in dorsal hippocampal neurons, validated via slice electrophysiology showing **dramatic reduction of CA1 long-term potentiation (LTP)**.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Not directly resolved**: 1P miniscope $\text{Ca}^{2+}$ imaging tracks somatic population activity across days in 2D swimming rather than dendritic plateaus. The paper explicitly frames the learning mechanism around **NMDAR-dependent Hebbian plasticity / LTP**.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Gradual Multi-Day Refinement Dependent on NMDAR/LTP in 2D Navigation**:
+  - Unlike 1D VR linear-track BTSP—which creates broad, fully formed place fields in a single shot—2D MWM learning produces **progressive increases in single-neuron spatial selectivity** and **improved population spatial decoding** as mice learn to navigate to the hidden platform.
+  - **Causal requirement for NMDARs (GluN1)**: Dorsal hippocampal *Grin1* CRISPR KO severely impairs CA1 LTP, **prevents the learning-dependent increase in spatial selectivity and population decoding improvement**, and causes **MWM spatial learning deficits** (note: *Grin1* KO blocks NMDARs globally in dorsal CA1, which impairs *both* classical Hebbian LTP and NMDAR-dependent components of BTSP, though the authors specifically validate classical CA1 LTP loss and gradual 2D map refinement). *(Exact quantitative selectivity, decoding, and escape-latency values were unavailable in open-web summaries without the full bioRxiv PDF.)*
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+- **Causal Genetic Perturbation + Longitudinal 2D Imaging**:
+  - The authors **causally demonstrate** that dorsal hippocampal NMDAR-dependent synaptic plasticity (validated by loss of CA1 LTP after *Grin1* KO) is required for **gradual refinement** of 2D place-cell selectivity, population spatial decoding, and allocentric goal-directed navigation in the Morris water maze—supporting a critical role for Hebbian/NMDAR-mediated refinement in 2D open-space learning alongside rapid field-formation mechanisms.
+
+---
+
+## Cross-Study Comparative Matrix
+
+| Paper | Prep & Modality | Canonical BTSP? | Key Departure / Nuance | Evidence Level |
+| :--- | :--- | :--- | :--- | :--- |
+| **Sosa, Plitt & Giocomo (2025)** | Mouse CA1, 2P GCaMP7f, 1D VR hidden reward switch | Indirect proxies (speed-width scaling, late backward-shifting appearing cells) | **Bidirectional** COM shifts (backward vs. forward follows reward-move direction); rapid (~2-trial) RR PV switch preceding behavior; independent multi-field remapping; gradual cross-day RR recruitment (13.7%→19.4%) | **Empirical** (full text verified; no perturbations) |
+| **Zutshi et al. (2022)** | Mouse CA1, silicon probes, figure-8 maze + mEC (`Dlx-ChR2`), CA3 (`PSAM`), CA1 (`stGtACR2`) silencing | Tests loss of extrinsic EC/CA3 drive | **Place fields & assemblies persist** when mEC silencing abolishes CA1 theta/gamma currents (moderate rate drop; 40–50% phase-precession drop); CA1 computes intrinsically in familiar tasks | **Causal perturbation** (abstract + PMC8857017 verified) |
+| **Chadney et al. (2026)** | Mouse CA1, tetrodes, familiar vs. novel + ECIII (`ECIII-tTA×tetO-JAWS`) silencing | Direct ECIII plateau/burst plasticity trigger | Familiar map intact without ECIII, but **novel map emergence fails** → stable **hybrid map** mixing familiar + novel features | **Causal perturbation** (abstract + bioRxiv details) |
+| **Qian et al. (2025)** | Mouse CA1, longitudinal 2P imaging + local CA1 chemogenetics + modeling | BTSP place-field recruitment directly examined | **Prior memory traces** (weak residual task activity) bias *which* cells undergo BTSP and *where*, shifting reference frames & aligning subspaces for generalization | **Causal perturbation + model** (abstract + bioRxiv details) |
+| **Ren et al. (2026)** | Rodent CA1 ensemble recordings online + offline | Addresses why maps form before slow plasticity | **Dual-mode**: **backbone cells** (offline pre-aligned, active lap 1) + **experience-dependent cells** (gradually aligned offline & recruited for precision) | **Empirical / correlational** (abstract + institutional summary) |
+| **Reshef et al. (2026)** | Mouse CA1, waterproof wire-free 1P miniscope in 2D Morris water maze + *Grin1* CRISPR KO | Focuses on NMDAR Hebbian LTP rather than 1D BTSP | 2D learning requires **NMDAR-dependent LTP** for gradual sharpening of spatial selectivity, population decoding, and MWM navigation | **Causal genetic perturbation** (abstract + bioRxiv details) |

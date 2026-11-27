@@ -1,0 +1,10 @@
+---
+title: "Research notes"
+author: "Dylan Festa"
+---
+
+Detailed notes for **2026 Biophysical Plasticity**. Add dated sections for research questions, assumptions, derivations, analysis commands, findings, references, and next steps as work develops.
+
+## 2026-10-17 — Project setup {#sec-2026-10-17}
+
+Created the Markdown and Quarto notebook. Research content is still to be added.

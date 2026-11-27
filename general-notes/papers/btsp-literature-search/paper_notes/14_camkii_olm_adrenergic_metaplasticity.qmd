@@ -1,0 +1,251 @@
+---
+title: "Literature Dossier 14: CaMKII Expression Gate, OLM/PV Dendritic & Goal-Zone Inhibition, Complex-Spike-Burst (CSB) Heterosynaptic Competition/Metaplasticity, and Offline Burst Reactivation"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+**Scope & Themes**: This dossier analyzes three tightly linked experimental clusters in hippocampal CA1/CA3 plasticity and Behavioral Timescale Synaptic Plasticity (BTSP):
+1. **CaMKII as a Required Downstream / Delayed Biochemical Gate (Full Plateaus WITHOUT BTSP)**: Xiao et al. (2023) [*full text*], cross-referenced with Jain et al. (2024) for `paAIP2` / DDSC clarification.
+2. **Dendritic OLM & Goal-Zone PV Inhibition Gating Plateaus and Learning**: Udakis et al. (2025) [*full text*], Vaasjo et al. (2026) [*full text*], and Jeong et al. (2025) [*abstract + web-verified*].
+3. **Complex-Spike-Burst (CSB) Heterosynaptic Cooperativity, Competition, β-Adrenergic Modulation, BCM-like Metaplasticity, and Delayed Dopamine-Gated Burst Reactivation**: O'Dell (2022, 2025 [*full text*], 2026 [*preprint abstract + web-verified*]) and Fuchsberger et al. (2022) [*abstract + web-verified*].
+
+---
+
+## Executive Cross-Paper Summary Table
+
+| Study | Region / Prep | Core Non-Canonical Phenomenon | Direction of Departure | Mechanistic Evidence Level |
+| :--- | :--- | :--- | :--- | :--- |
+| **Xiao et al. (2023)** (*Sci Adv*) | Mouse CA1 PYR (in vivo head-fixed patch + in vitro slice) | `αCaMKII T286A+/+` mice show normal induced plateaus AND **8.8× more frequent, 3.44× longer spontaneous plateaus**, yet **no BTSP ramp / place field** | **Signature WITHOUT Learning** | **Causal genetic perturbation** (T286A knock-in; in vivo + slice control); speculative on upstream spontaneous plateau surge |
+| **Jain et al. (2024)** (*Nature*, clarifier) | Mouse CA1 PYR (2P FRET + `paAIP2` optogenetics + BTSP) | Delayed, dendritic, stochastic CaMKII (DDSC, 10–100 s post-induction); `paAIP2` blockade 15–30 s post-plateau blocks BTSP | **Signature WITHOUT Learning** | **Causal optogenetic perturbation** (`paAIP2`) + biosensor imaging |
+| **Udakis et al. (2025)** (*Nat Commun*) | Mouse CA1 (`Chrna2-cre` `OLMα2`; ex vivo slice + 2P Ca2+ + 1P miniscope) | `OLMα2` activation blocks coincident SC+TA plateau-like LTP & turns TA into LTD, reducing SR Ca2+ **without changing somatic depolarization**; novelty suppresses OLM to enable remapping; OLM stim in novelty prunes speculative PCs & stabilizes maps for 24 h | **Signature (somatic depol) WITHOUT Learning**; **Novelty-gated inhibition** | **Causal optogenetic manipulation** (ChR2 ex vivo; ChrimsonR/Jaws in vivo); **speculative/model-linked** on OLM→PYR inhibitory LTP stabilization |
+| **Vaasjo et al. (2026)** (*J Neurosci*) | Mouse deep CA1 PYR (acute slices, `Sst-Cre`, `OLMNdnf`, `OLMα2`, 2P Ca2+, NEURON model) | Dendritic inhibition **abruptly terminates plateaus all-or-none** (converting binary plateaus into graded SR Ca2+); `OLMNdnf` beats `OLMα2` via slower IPSCs (`τ = 46.5` vs `35.4 ms`); plateaus resist early inhibition then become vulnerable | **Truncated Signature / Graded Ca2+ Gate** | **Causal optogenetics + pharmacology** (TTX, Cd2+, apamin) + **biophysical NEURON model**; **speculative** on in vivo BTSP threshold & sparse ensembles |
+| **Jeong et al. (2025)** (*Nature*) | Mouse **CA3** (`PV-Cre`, optogenetics, spatial goal task) | CA3 PV+ interneurons exhibit learned, anticipatory **firing drops at goal locations**; preventing the dip optogenetically blocks reactivation & goal learning | **Circuit Disinhibitory Gate** (CA3 PV, not CA1 BTSP directly) | **Causal optogenetic perturbation** (`PV-Cre;;Ai32`) |
+| **O'Dell (2022)** (*J Neurosci*) | Mouse CA1 SR (interface slice, 2-pathway fEPSP, 5-Hz TPS) | Cooperative LTP across **seconds** (including **retroactive** LTP at prior inputs), vs. **competitive suppression** of S2 by long S1 TPS | **Behavioral-timescale cooperativity & winner-take-all suppression** | **Causal 2-pathway electrophysiology** |
+| **O'Dell (2025)** (*Hippocampus*) | Mouse CA1 SR (interface slice, 2-pathway fEPSP, ISO, TTX, gabazine, DPCPX) | β-AR (`ISO`) rescues subthreshold 5-s TPS without increasing CSBs, extends cooperativity to **10–12 s**, **AND** enhances CSB-dependent A1-adenosine heterosynaptic depression at 15-s trains so **S2 exhibits CSBs yet fails to potentiate** unless A1R blocked (`DPCPX`) | **CSBs WITHOUT LTP** (at S2 under competition/gabazine/ISO); **LTP WITHOUT CSB increase** (5-s TPS + ISO) | **Causal pharmacology** (`ISO`, `TTX`, `gabazine`, `DPCPX`); **proposed** runaway-prevention homeostatic role |
+| **O'Dell (2026)** (*bioRxiv* PPR1284344) | Mouse CA1 slice | Prior CSB/BTSP triggers L-type VGCC + A1R-mediated heterosynaptic depression creating **BCM-like metaplasticity** that blocks subsequent BTSP | **History-dependent BTSP suppression** | **Empirical slice pharmacology** (full text unavailable locally) |
+| **Fuchsberger et al. (2022)** (*eLife*) | Mouse CA1 slice + RL network model + freely moving maze mice | Post-before-pre STDP (`−20 ms`) sets a silent NMDAR trace; **10 min later**, postsynaptic bursts + **dopamine** convert t-LTD to input-specific LTP via L-VGCC, D1/D5, AC1/8–cAMP–PKA, and protein synthesis | **Learning WITHOUT simultaneous input-plateau overlap** (10-min offline window) | **Causal slice pharmacology** + **computational model** + **in vivo correlational validation** |
+
+---
+
+## Cluster 1: CaMKII Signaling — Full Plateau Signatures Without BTSP Learning
+
+### 1. Xiao K, Li Y, Chitwood RA, Magee JC (2023)
+- **Citation**: Xiao K, Li Y, Chitwood RA, Magee JC (2023). *A critical role for CaMKII in behavioral timescale synaptic plasticity in hippocampal CA1 pyramidal neurons.* **Science Advances** 9:eadi3088. PMID: `37672577` | PMCID: `PMC10482326` | DOI: `10.1126/sciadv.adi3088`.
+- **Source Basis**: Local full text (`Xiao_2023_PMC10482326.txt`, complete).
+- **Hippocampal Experimental Classification**: Experimental measurements in mouse **dorsal CA1 pyramidal neurons** (in vivo and in vitro).
+- **Important Methodological Clarification (`T286A` vs. `paAIP2`/`AIP`)**:
+  - Xiao et al. (2023) tested the **genetic αCaMKII T286A knock-in point mutation** (`T286A+/+` homozygous, `T286A+/−` heterozygous, `WT`), which blocks Thr286 autophosphorylation and accelerates CaMKII deactivation (`τ = 1.9 s` vs. `8.2 s` in WT).
+  - Xiao et al. (2023) **did NOT use `paAIP2` or `AIP`**; in fact, their Discussion explicitly calls for future tools *"capable of rapidly blocking specific molecules within seconds."* Optogenetic inhibition with **`paAIP2`** (and imaging of **Dendritic, Delayed, and Stochastic CaMKII activation, DDSC**) was subsequently performed by **Jain et al. (2024)** (*Nature* 635:151–159, PMID `39384930`, DOI `10.1038/s41586-024-08021-8`), summarized briefly below as a companion note.
+
+#### Experimental Preparation & Techniques (Xiao et al., 2023)
+- **Animals**: 2–5-month-old (in vivo) and 6–12-week-old (in vitro) male/female WT, `T286A+/−` (Het), and `T286A+/+` (Homo) mice.
+- **Behavior**: Head-fixed running on a 180-cm linear velvet treadmill belt with 3 visual/tactile cue zones and a 10% sucrose reward (~3.5 μl/lap) at 3 cm (trained 1–12 days to ≥80 laps/session).
+  - *Behavioral phenotype*: Homo mice ran faster (mean speed ANOVA `F = 7.28, P = 0.0012`; minimum speed at reward zone higher, `H = 15.0, P = 5.53 × 10⁻⁴`) and showed reduced relative licking increase in the reward zone (`H = 14.88, P = 5.87 × 10⁻⁴`; WT vs. Homo `P = 0.0414`, Het vs. Homo `P = 4.71 × 10⁻⁴`), consistent with spatial learning impairment, though licking/running did not correlate with BTSP ramp formation (fig. S5E–F).
+- **In vivo electrophysiology**: Whole-cell current-clamp patch recordings from dorsal CA1 pyramidal neurons (1000–1300 μm depth; K-gluconate internal; `Rs < 60 MΩ`; `88/125` cells = `70.4%` passed strict pyramidal/behavior inclusion criteria, with all 125 cells giving identical results). Sample sizes: `n = 39` WT (24 mice), `n = 38` Het (26 mice), `n = 11` Homo (7 mice).
+- **In vitro slice electrophysiology**: 400-μm horizontal slices with CA3 removed. For BTSP: `Cs+`-methanesulfonate internal, aCSF with gabazine (`2 μM`) + CGP 55845 (`50 nM`); Schaffer collateral (SR) `20-Hz` train paired at `0-ms` interval (midpoint aligned to onset of `300-ms, 300–600 pA` somatic current injection evoking a plateau), `5` pairings at `20-s` intervals (`n = 10` WT from 8 mice; `n = 12` Homo from 5 mice). For intrinsic excitability: K-gluconate internal (`n = 22` WT, 3 mice; `n = 20` Homo, 3 mice).
+
+#### Canonical BTSP Measured & Departures
+- **Canonical protocol**: 5 laps of somatic current injection (`300 ms, ~700 pA`) at `90 cm` in silent CA1 cells; in WT and Het, this instantaneously creates an asymmetric subthreshold `Vm` ramp peaking ahead of the induction site and driving place-field firing.
+- **Departure — Full Plateau Signatures WITHOUT BTSP Learning**:
+  1. **Induced plateaus fail to generate `Vm` ramps or place fields in `T286A+/+` Homo**:
+     - Peak subthreshold `Vm` ramp (5 laps post minus 5 laps pre): WT `8.0 ± 0.54 mV`, Het `7.6 ± 0.62 mV`, Homo **`2.3 ± 0.75 mV`** (ANOVA `F = 12.0, P = 2.48 × 10⁻⁵`; WT vs. Homo `P = 2.35 × 10⁻⁵`, Het vs. Homo `P = 7.69 × 10⁻⁵`, WT vs. Het `P = 1.00`). Ramp area also collapsed (`H = 14.9, P = 5.85 × 10⁻⁴`; WT vs. Homo `P = 4.07 × 10⁻⁴`).
+     - Across the 5 induction laps (at `5.4 cm` pre-induction), WT and Het ramps exceeded `8 mV` by lap 5, whereas Homo stayed `<2 mV` (Fig. 3H).
+  2. **Spontaneous plateaus are MORE frequent and LONGER, yet STILL produce NO BTSP**:
+     - Spontaneous plateau rate (>50 ms events per 100 non-plateau APs): **`8.8-fold` higher** in Homo than WT (`P = 0.0212`) and **`10.1-fold` higher** than Het (`P = 0.00586`; `H = 9.79, P = 0.0075`).
+     - Spontaneous plateau duration (events > `−35 mV`; `n = 1650` WT, `964` Het, `989` Homo events): **`3.44-fold` longer** in Homo vs. WT and **`3.52-fold` longer** vs. Het (permutation test `P = 3.33 × 10⁻⁵`; Hedge's `g = −0.60` WT vs. Homo).
+     - Despite larger and more frequent spontaneous plateaus, Homo cells **failed to form subthreshold `Vm` ramps or place fields** following spontaneous plateaus (fig. S1).
+  3. **In vitro slice BTSP failure (0-ms optimal overlap)**:
+     - WT showed a **`3.34 ± 0.63-fold`** immediate increase in EPSP amplitude, whereas Homo showed only **`1.19 ± 0.18-fold`** (`T = 3.39, P = 0.00291`), with unchanged `RN` (`P = 0.144`) and paired-pulse facilitation (`P = 0.598`).
+  4. **Intrinsic excitability (compensatory somatic hypoexcitability)**:
+     - In vitro K-gluconate showed a **depolarized AP threshold** in Homo (`−51.7 ± 0.389 mV` vs. WT `−54.3 ± 0.352 mV`, `T = −4.80, P = 2.25 × 10⁻⁵`), longer AP half-width (`1.07 ± 0.012` vs. `1.02 ± 0.009 ms`, `P = 0.00164`), altered AHP (`P = 0.00854`) and spike accommodation (`P = 0.0376`), and reduced firing at `50 pA` (`P = 0.0219`), with normal `RN`, resting `Vm`, sag, and F-I midpoint.
+
+#### Authors' Explanation vs. Empirical Test
+- **Causally tested**: By testing the `T286A` mutant against three predictions in Fig. 1B (altered ET → symmetric ramp; altered IS → more asymmetric ramp; altered expression → ramp disappearance) and controlling for network input reliability via 0-ms slice pairing, the authors conclude αCaMKII autophosphorylation is required primarily for **BTSP expression** (though they note near-total loss of BTSP prevents ruling out simultaneous ET/IS interaction deficits).
+- **Speculation (untested)**: To explain the paradoxical 8.8-fold surge and 3.44-fold prolongation of spontaneous plateaus in Homo mice despite depolarized somatic AP threshold, the authors speculate either (i) homeostatic/network upregulation of entorhinal cortex (EC) drive when CA1 fails to form stable place cells, or (ii) impaired CaMKII-dependent activation of dendritic K+ currents (`sAHP`) and homeostatic `HCN` upregulation.
+
+> **Companion Note — Jain et al. (2024) (*Nature* 635:151–159, PMID `39384930`, DOI `10.1038/s41586-024-08021-8`, web-verified)**:
+> Using CaMKII FRET biosensors and optogenetic **`paAIP2`** in mouse CA1, Jain, Nakahata, Yasuda et al. (2024) demonstrated that BTSP induction does not trigger immediate synapse-local CaMKII activation; instead, plateau potentials/Ca2+ influx trigger **Dendritic, Delayed, and Stochastic CaMKII activation (DDSC)** spanning **10–100 s** post-induction. Illuminating **`paAIP2`** **15–30 s after** BTSP induction blocked synaptic potentiation, directly establishing a delayed, post-plateau CaMKII requirement.
+
+---
+
+## Cluster 2: OLM Dendritic Inhibition, Plateau Termination & Goal-Zone Disinhibition
+
+### 2. Udakis M, Claydon MDB, Zhu HW, Oakes EC, ..., Mellor JR (2025)
+- **Citation**: Udakis M, Claydon MDB, Zhu HW, Oakes EC, ... Mellor JR (2025). *Hippocampal OLM interneurons regulate CA1 place cell plasticity and remapping.* **Nature Communications** (2025). PMID: `41219196` | PMCID: `PMC12606138` | DOI: `10.1038/s41467-025-64859-0`.
+- **Source Basis**: Local full text (`Udakis_2025_PMC12606138.txt`, complete).
+- **Hippocampal Experimental Classification**: Experimental measurements in mouse **dorsal CA1** (`Chrna2-cre` `OLMα2` interneurons + CA1 pyramidal neurons).
+
+#### Experimental Preparation & Techniques
+- **Ex vivo electrophysiology & 2P Ca2+ imaging**: 400-μm sagittal slices from `Chrna2-cre × Ai32` mice (`ChR2` in `OLMα2`).
+  - *3-pathway voltage-clamp LTP* (`−70 mV`, `KMeSO3` internal): SC control (SR), SC test (SR), and temporoammonic (TA) test (SLM); induction via coincident SC + TA theta-burst stimulation (TBS: 10 bursts of 5 pulses at 100 Hz, 5-Hz burst rate) ± coincident `470-nm` OLM TBS (2-ms pulses).
+  - *2P dendritic Ca2+ imaging*: `Fluo-5F` (`200 μM`) + `Alexa 594` (`30 μM`) + `QX-314` (`5 mM`) in SR (100–200 μm) and SLM (250–300 μm) secondary apical dendrites during 5 pulses @ 100 Hz SC and/or TA stimulation ± 5 pulses `470-nm` OLM stimulation.
+- **In vivo 1P miniscope imaging + closed-loop zone optogenetics**: Freely moving `Chrna2-cre` mice on a 140-cm linear track (10% sucrose rewards in 15-cm ends), imaged with Inscopix nVoke 2.0 (20 Hz, 455 nm) across familiar (≥5 prior sessions) and novel tracks (Session 1 → 3 min rest → Session 2 → 24 h Session 3).
+  - *OLM monitoring*: `Flex-GCaMP6s` in `OLMα2` (`n = 35` cells, 4 mice).
+  - *Pyramidal imaging + bidirectional OLM perturbation*: `CaMKII-GCaMP6f` in CA1 PYRs + `Flex-ChrimsonR` (`n = 5` mice), `Flex-Jaws` (`n = 4` mice), or `DIO-mCherry` in `OLMα2`, triggered by `620-nm` LED within a specific `33-cm` **optogenetic-zone** vs. an adjacent `33-cm` **control-zone**.
+
+#### Key Findings & Departures from Canonical Unconstrained BTSP
+1. **OLMα2 activation blocks associative SC LTP and converts TA into LTD**:
+   - Coincident SC + TA TBS (evoking `>200 ms` plateau-like somatic depolarizations and large SR Ca2+ transients) induced robust SC LTP (`2.22 ± 0.59`, `n = 7`, `P = 0.0156`) and nonsignificant TA change (`1.39 ± 0.44`).
+   - Adding concurrent `OLMα2` TBS **completely blocked SC LTP** (`0.94 ± 0.22`, `n = 7`) and **induced LTD at TA synapses** (`0.46 ± 0.12`, `P = 0.0312`). (Opposite to classical SC-only high-frequency stimulation where OLMα2 enhances SC LTP via PV disinhibition.)
+2. **Compartmental dissociation — Somatic Plateau Depolarization WITHOUT SR Ca2+ Plasticity Signal**:
+   - Concurrent OLM stimulation reduced **SR dendritic Ca2+** during SC + TA stimulation to **`62.28 ± 6.81%`** (`P = 0.0312, n = 6`), **with ZERO reduction in somatically recorded depolarization (`99.41 ± 8.01%`)** (Fig. 2B).
+   - When SC was stimulated *alone* (without TA), OLM stimulation had no effect on SR Ca2+ (`116.3 ± 25.59%`) or somatic depolarization (`108.6 ± 26.69%`).
+   - Spatial dissection across stimulation intensities: OLM reduced SLM Ca2+ for both SC (`F(1,6) = 20.46, P = 0.004`) and TA (`F(1,5) = 8.3, P = 0.035`), but reduced **SR Ca2+ only when TA was stimulated** (`F(1,5), P = 0.02`), NOT when SC was stimulated alone (`F(1,5) = 0.39, P = 0.56`). Thus, distal SLM inhibition gates proximal SC plasticity by suppressing TA-driven dendritic electrogenesis—even when somatic voltage looks unchanged!
+3. **Novelty naturally suppresses OLMα2 activity to open a plasticity window**:
+   - Transitioning from familiar to novel track reduced OLMα2 Ca2+ activity from `0.093 ± 0.063` to **`0.011 ± 0.005 ΔF/F0`** (`n = 35` cells, 4 mice, `P = 0.00013`), whereas familiar→familiar stayed flat (`0.084 ± 0.008` vs. `0.082 ± 0.008`).
+   - Although OLM activity correlates with running speed and novel running speed is lower (`P = 0.023`), velocity-matched binning confirmed OLM activity was reduced across **all velocities** in novelty, and the OLM–velocity Pearson correlation decreased (`P = 0.0010`).
+4. **In vivo OLM control of de novo place cell formation and 24-h stability (novel vs. familiar)**:
+   - **Novel track**: Activating `OLMα2` (`ChrimsonR`) in the opto-zone reduced pyramidal Ca2+ event rate (`P = 0.018`) and reduced the fraction of de novo place cells encoding that zone, **yet significantly increased spatial stability** of formed place cells between Session 1 and Session 2: spatial correlation **`0.634 ± 0.049` (opto) vs. `0.363 ± 0.049` (control)** (`P = 0.0007`), smaller place field shifts (**`−4.231 ± 2.621 cm` vs. `11.016 ± 2.854 cm`**, `P = 0.001`), and higher PV correlation (`0.529 ± 0.066` vs. `0.421 ± 0.046`, `P = 0.049`). This stabilization **persisted 24 h later** (Session 3: control zone correlation dropped to ~0, whereas opto-zone retained familiar-like correlation, `P = 0.00028`).
+   - Inhibiting `OLMα2` (`Jaws`) in novelty increased de novo place cell overrepresentation and increased the fraction of **unstable** place cells (Fig. S6C,D).
+   - **Familiar track**: OLM stimulation reduced Ca2+ event rate (`P = 0.013`) and transiently silenced some pre-existing Session 0 place cells (which reappeared in Session 2), **without altering stability, drift, or de novo formation** (`18 ± 5%` vs. `23 ± 7%`, `P > 0.05`).
+   - *Spike-rate control*: Randomly deleting 30% of spikes in mCherry controls reduced place cell counts similarly to OLM activation **but did NOT increase stability** (Fig. S4).
+
+#### Authors' Explanation vs. Empirical Test
+- **Causally tested**: OLMα2 gating of TA-driven SR dendritic Ca2+ and SC LTP (slice); novelty-induced suppression of OLMα2; novelty-specific OLM pruning of unstable/speculative de novo place cells and 24-h stabilization (in vivo optogenetics).
+- **Speculation / model-linked**: Citing Udakis et al. (2020), the authors propose that place-cell bursting drives **inhibitory LTP at OLM→PYR synapses** alongside **TA→PYR LTD**, stabilizing newly formed place cells against further plasticity/drift; in novelty, VIP-mediated disinhibition (driven by septal ACh / EC inputs) suppresses OLM activity to permit remapping.
+
+---
+
+### 3. Vaasjo LO et al. (2026)
+- **Citation**: Vaasjo LO et al. (2026). *Dendritic Inhibition Terminates Plateau Potentials in CA1 Pyramidal Neurons.* **Journal of Neuroscience** (2026). PMID: `41997873` | PMCID: `PMC13192391`. *(Note: full coauthor list was not included in the extracted PMC text header.)*
+- **Source Basis**: Local full text (`Vaasjo_2026_PMC13192391.txt`, complete).
+- **Hippocampal Experimental Classification**: Experimental measurements in mouse **deep CA1 pyramidal neurons** (`CA1-PYRs`) and OLM interneuron subtypes in acute slices + biophysical NEURON modeling.
+
+#### Experimental Preparation & Techniques
+- **Slices & Patching**: 300-μm acute hippocampal slices (P25–P125 mice of either sex). Whole-cell recordings from **deep CA1-PYRs** with `Cs+`-methanesulfonate internal (most experiments) or `K+`-gluconate internal + `50 μM` carbachol (`CCh`, Fig. 7).
+- **Intersectional Genetics & Optogenetics**:
+  - `Sst-Cre;;Ai32` (general `Sst-INs`).
+  - `Ndnf-FlpO;;Nkx2-1-Cre;;Ai80` (**`OLMNdnf`**): preferentially innervates CA1-PYRs over fast-spiking INs; axons penetrate SLM less deeply.
+  - `Chrna2-Cre;;Sst-FlpO;;Ai80` (**`OLMα2`**): innervates both CA1-PYRs and PV/FS INs; axons penetrate deeper into SLM.
+  - Triple transgenic `Ndnf-FlpO;;Chrna2-Cre;;Ai224` confirmed minimal overlap (**only `8.3%`** of GFP+ SO cells coexpressed dTomato).
+- **Imaging & Modeling**: Random-access 2P Ca2+ imaging (`500–555 Hz`; `Alexa 594 40 μM` + `Fluo-5F 385 μM`) across SR apical and oblique dendrites; single-compartment NEURON model (`pas` + `VGCC` `cal` + `SK` `kca` + `cad` + `ExpSyn` GABA).
+
+#### Key Findings — How Dendritic Inhibition Truncates Plateaus & Grades Ca2+
+1. **All-or-none plateau termination via a cell-autonomous hyperpolarization threshold**:
+   - `50-ms` current steps (`118.2 ± 4.6 pA, n = 51`) evoked long plateaus (`140.2 ± 10.2 ms`).
+   - A single `2-ms` `Sst-IN` light pulse terminated plateaus **all-or-none**: threshold light (`0.7 ± 0.2 mW`) terminated `44.7 ± 6.3%` of trials; `2×` light (`1.4 ± 0.4 mW`) terminated **`92.7 ± 3.4%`** (`n = 11, p < 0.001`). Subthreshold IPSPs caused a transient dip before the plateau recovered to its normal duration (`162.4 ± 20.1 ms` vs. `180.9 ± 15.9 ms, p = 0.15`) and break point (`−9.9 ± 1` vs. `−9.3 ± 1 mV, p = 0.33`).
+   - **Mock IPSPs** (30-ms decaying hyperpolarizing current via the pipette) reproduced all-or-none termination in **`14/14` cells**, proving termination is cell-autonomous.
+   - **Replicated under physiological `K+` internal + cholinergic modulation (`50 μM CCh`)**: CCh enabled plateaus (`658 ± 198 ms, n = 6`), and 2-ms `OLMNdnf` or `OLMα2` stimulation at 100 ms terminated them all-or-none in `41.7%` (`5/12`) of trials, shortening duration from `845 ± 291 ms` (failures) to **`120 ± 9 ms`** (`p < 0.01`).
+2. **Early resistance, progressive vulnerability**:
+   - Delivering constant threshold light at `10, 20, 50, 100 ms` revealed rising termination probability (`χ² = 42.8, p < 10⁻⁸`; `10 ms`: `20 ± 6.7%`, `20 ms`: `33.3 ± 8.8%`, `50 ms`: `62.7 ± 7.7%`, `n = 17`).
+   - Input resistance remained constant during the plateau (`F(2,10) = 0.017, p = 0.98`), while `VM` slowly hyperpolarized and subthreshold IPSP amplitude grew over time.
+3. **`OLMNdnf` terminates plateaus more effectively than `OLMα2` due to slower IPSCs**:
+   - At constant `10 mW, 2 ms`: `OLMNdnf` outperformed `OLMα2` at `10 ms` (`35.9 ± 11.1%` vs. `6.3 ± 4.8%, p < 0.05`), `20 ms` (`46.4 ± 11.7%` vs. `14.2 ± 6.3%, p < 0.05`), and `50 ms` (**`84.4 ± 9.6%` (`n = 11`) vs. `42.6 ± 9.4%` (`n = 16`), `p < 0.01`**).
+   - IPSCs at `0 mV` had identical amplitude (`105.9 ± 10.7` vs. `103.4 ± 13.3 pA, p = 0.6`) and rise time (`7.6 ± 0.5` vs. `6.4 ± 0.3 ms, p = 0.1`), **but slower decay `τ` in `OLMNdnf` (`46.5 ± 2.4 ms, n = 23`) than `OLMα2` (`35.4 ± 1.5 ms, n = 22, p < 0.001`)**.
+4. **Ionic mechanism & biophysical explanation for why slow IPSPs win**:
+   - Plateaus required **VGCCs** (`CdCl2 100 μM` abolished plateaus: `61 ± 15` → `0 ms, n = 8, p < 0.01`), were prolonged by **SK blockade** (`apamin 100 nM`: `104.1 ± 24.9` → `179.7 ± 36.2 ms, n = 11, p < 0.01`), and persisted in `TTX` (`1 μM`) with stronger depolarization (`132.4 ± 13` → `81.3 ± 10.2 ms, n = 32, p < 0.001`). Mock IPSPs still terminated plateaus in `TTX` (`6/6`) and `TTX + apamin` (`6/6`).
+   - **NEURON model insight**: `I_VGCC` positive feedback is quasi-balanced by rising `I_SK` (plus `I_leak`), creating a slowly drifting stable plateau root and a repelling dynamic threshold root (analogous to cardiac Purkinje fibers). As `[Ca2+]_i` accumulates and `I_SK` grows, the threshold drifts depolarized, explaining late vulnerability. **Fast** IPSPs fail to terminate even at more hyperpolarized `VM` because VGCC `m`-gate deactivation lags in that voltage range, increasing Ca2+ driving force and triggering a restorative inward `I_VGCC` rebound; **slow** IPSPs (`OLMNdnf`) give `m` time to deactivate and collapse the loop.
+5. **Transforming binary plateaus into graded SR dendritic Ca2+ signals**:
+   - Plateaus produced large dendritic Ca2+ transients (`4 ± 0.4 ΔF/F`, AUC `0.57 ± 0.06 ΔF/F*s` vs. bAPs `0.9 ± 0.1 ΔF/F`, AUC `0.06 ± 0.01 ΔF/F*s, n = 57` sites/4 cells, `p < 0.001`), larger in apical trunks (`0.8 ± 0.17 ΔF/F*s`) than obliques (`0.37 ± 0.05 ΔF/F*s, p < 0.05`).
+   - Terminating plateaus with mock IPSPs at `10, 20, or 50 ms` **graded the SR Ca2+ AUC** proportionally to duration (`n = 10` apical, `n = 11` oblique segments across 6 cells).
+
+#### Authors' Explanation vs. Empirical Test
+- **Causally tested & modeled**: All-or-none termination, timing sensitivity, `OLMNdnf` vs. `OLMα2` kinetics, VGCC/SK roles, dynamic threshold + `m`-gate lag in NEURON, and SR dendritic Ca2+ grading.
+- **Speculation (not directly tested)**: That feedback OLM termination truncates plateau duration / SR Ca2+ below BTSP plasticity threshold in vivo to enforce sparse ensemble encoding and branch-specific plasticity.
+
+---
+
+### 4. Jeong N, Zheng X, Paulson AL, Prince SM, Nguyen VP, Thomas SR, Gilpin CE, Goodson MC, Singer AC (2025)
+- **Citation**: Jeong N, Zheng X, Paulson AL, Prince SM, Nguyen VP, Thomas SR, Gilpin CE, Goodson MC, Singer AC (2025). *Goal-specific hippocampal inhibition gates learning.* **Nature** 642(8069):1007–1015. PMID: `40205046` | PMCID: `PMC12222015` | DOI: `10.1038/s41586-025-08868-5`.
+- **Source Basis**: PubMed/PMC abstract + web-verified summary *(full text not locally cached; open-text quantitative sub-metrics unavailable)*.
+- **Hippocampal Experimental Classification**: Experimental measurements in mouse **CA3** (not CA1).
+- **Preparation & Techniques**: Food-deprived `PV-Cre` mice navigating toward food reward goals (VR / track spatial learning), combined with extracellular recordings and sparse optogenetic activation (`PV-Cre;;Ai32` / ChR2) of CA3 parvalbumin-positive (`PV+`) interneurons.
+- **Key Findings & Role in Inhibitory Gating**:
+  - **Goal-predictive PV disinhibition**: As mice learn a new reward/goal location, **CA3 PV+ interneurons** selectively **decrease their firing rate** when approaching and arriving at the goal zone. This dip becomes **anticipatory** (predictive of reward) over learning and is stronger on correct trials.
+  - **Causal optogenetic test**: Artificially preventing this goal-specific PV firing decrease via sparse optogenetic stimulation impaired **goal learning** and blocked **post-reward neural reactivation** required to bind spatial locations to reward outcomes.
+- **Analytical Note on BTSP Relevance**: Unlike Udakis et al. (2025) and Vaasjo et al. (2026), Jeong et al. (2025) examines **CA3 PV+ interneurons and network reactivation**, rather than directly measuring CA1 dendritic plateau potentials or intracellular BTSP ramps. It provides a causal circuit-level demonstration of **goal-zone disinhibition** gating spatial learning, complementing dendritic OLM gating in CA1.
+
+---
+
+## Cluster 3: Complex-Spike-Burst (CSB) Cooperativity, Competition, β-Adrenergic Gating, BCM Metaplasticity & Offline Burst Reactivation
+
+### 5. O'Dell TJ (2022)
+- **Citation**: O'Dell TJ (2022). *Behavioral Timescale Cooperativity and Competitive Synaptic Interactions Regulate the Induction of Complex Spike Burst-Dependent Long-Term Potentiation.* **Journal of Neuroscience** 42(13):2647–2661. PMID: `35135856` | PMCID: `PMC8973416` | DOI: `10.1523/JNEUROSCI.1950-21.2022`.
+- **Source Basis**: PubMed/PMC abstract + web-verified summary + cross-citations inside O'Dell (2025) full text *(2022 full text not locally cached)*.
+- **Hippocampal Experimental Classification**: Experimental measurements in mouse hippocampal **CA1** slices (Schaffer collateral → CA1 SR).
+- **Preparation & Key Findings**:
+  - Interface-chamber acute dorsal CA1 slices (CA3 removed, intact GABAergic inhibition), stimulating two independent SC pathways (`S1`, `S2`) with **5-Hz theta-pulse stimulation (TPS)** (single pulses at 5 Hz).
+  - **Behavioral-timescale cooperativity (forward & retroactive)**: During TPS, EPSPs transition to **CS bursts** after ~7–10 s (via excitatory facilitation + GABAB-mediated depression of feedforward inhibition). A brief S2 TPS train (`2–5 s`) fails to induce CS bursts or LTP alone, but **10 s of S1 TPS** induces a heterosynaptic facilitation of EPSP-evoked CS bursting lasting several seconds (~`6 s` in control, per O'Dell 2025 Fig. 10A) that enables S2 LTP. Furthermore, CS bursting at one pathway can **retroactively** induce LTP at synapses active seconds earlier (analogous to BTSP eligibility traces).
+  - **Competitive suppression by longer trains**: Longer S1 TPS trains (`≥20 s`) produce robust S1 LTP (`~164–168%`) while **suppressing LTP at S2 (`~101%`)** even though EPSPs during S2 TPS elicit CS bursts (`P_CSB = 0.85` at 20 s S1 TPS, per O'Dell 2025 Fig. 2C)—establishing a CSB-dependent winner-take-all synaptic competition.
+
+---
+
+### 6. O'Dell TJ (2025)
+- **Citation**: O'Dell TJ (2025). *β-Adrenergic Receptor Activation Modulates the Induction of Complex Spike-Dependent LTP by Regulating Multiple Forms of Heterosynaptic Plasticity.* **Hippocampus** 35(6):e70043. PMID: `41090633` | PMCID: `PMC12522536` | DOI: `10.1002/hipo.70043`.
+- **Source Basis**: Local full text (`ODell_2025_PMC12522536.txt`, complete).
+- **Hippocampal Experimental Classification**: Experimental measurements in mouse **dorsal CA1** slices (Schaffer collateral → CA1 SR).
+
+#### Experimental Preparation & Techniques
+- **Preparation**: 400-μm dorsal CA1 slices (CA3 removed) from 8–14-week-old male/female C57Bl/6 mice, maintained at 30°C in an **interface recording chamber** with intact GABAergic inhibition.
+- **Stimulation & Recording**: Two independent bipolar stimulating electrodes (`S1`, `S2`) in SR + SR glass fEPSP recording electrode (50% max baseline at 0.04 Hz; LTP measured 40–45 min post-TPS). CS bursts quantified as fEPSPs with ≥2 negative-going dendritic population spikes (`P_CSB`).
+- **Pharmacology**: β-AR agonist **isoproterenol (`ISO`, 1.0 μM, 10 min)**, β-AR antagonist **propranolol (`10 μM`)**, **TTX (`200 nM`)**, GABAA antagonist **gabazine (`0.5 μM`)**, A1 adenosine receptor antagonist **DPCPX (`400 nM`)**.
+
+#### Key Findings — Nuances & Bidirectional β-AR Control of CSB Plasticity
+1. **Endogenous β-ARs are NOT required for baseline CSB-LTP**:
+   - `10 μM` propranolol had no effect on 30-s TPS LTP (`158.6% ± 6%, n = 8` vs. control `156% ± 4%, n = 10, p = 0.759`; Fig. S1).
+2. **β-AR activation rescues subthreshold TPS WITHOUT boosting CSBs, and doubles the cooperativity window (to 10–12 s)**:
+   - `5 s` S2 TPS alone induced no LTP (`102% ± 3%`, `P_CSB = 0.07`), **but in `1.0 μM ISO` induced `153% ± 8%` LTP (`n = 9, p < 0.001`)**—importantly, **without** enhancing CS bursting during the 5-s train (Discussion line 196, indicating PKA-mediated AMPAR/NMDAR/phosphatase modulation beyond excitability).
+   - `2 s` S2 TPS failed even in ISO (`104% ± 3%, n = 7`), **but** when preceded by `10 s` S1 TPS + ISO, S2 potentiated to **`166% ± 4%`** (`n = 9`, vs. `127% ± 4%` without ISO, `n = 8`).
+   - Across S1 (10 s) → S2 (2 s) inter-train intervals (ITIs): in control, heterosynaptic CSB facilitation lasted up to **`6 s`** (gone at `8 s`). In **ISO**, CSB facilitation persisted up to **`10 s`** and S2 LTP (`≥150%`) persisted across **`2–10 s`** ITIs (still significant at `12 s`, `p = 0.041`; gone at `15 s`, `p = 0.545`; Fig. 10).
+3. **CRITICAL NUANCE — β-AR activation ALSO enhances competing A1-adenosine heterosynaptic depression, causing CSBs at S2 to FAIL to induce LTP at 15-s trains unless A1Rs are blocked**:
+   - *(Analytical note: Contrary to a simplified view that β-AR signaling always suppresses competing heterosynaptic depression, O'Dell 2025 directly demonstrates that ISO **enhances** both cooperative facilitation AND competitive heterosynaptic depression, shifting the inverted-U curve of S1 duration vs. S2 LTP leftward [Fig. 11B]!)*
+   - Specifically: in control slices, `15 s` S1 TPS → `5 s` S2 TPS induced LTP at both S1 and S2 (`S2 = 149% ± 6%, P_CSB = 0.99, n = 9`). In **`ISO`**, S1 LTP was enhanced **yet S2 LTP was strongly suppressed (`113% ± 3%, n = 10, p < 0.001`)**!
+   - **Why?** ISO boosted `P_CSB` during 15-s S1 TPS (`0.490` → `0.643, p = 0.0212`), triggering a large **transient heterosynaptic depression** of S2 fEPSPs (**`45% ± 5%` of baseline**, recovering with `τ ≈ 46 s`, Fig. 5A). S2 LTP correlated negatively with S2 heterosynaptic depression (`r = −0.837, p = 7.75 × 10⁻⁶`), and heterosynaptic depression correlated with S1 `P_CSB` (`r = 0.696, p = 9.4 × 10⁻⁴`).
+   - **Causal tests of the competition mechanism**:
+     * Blocking CS bursts with **`200 nM TTX`** (`P_CSB` `0.66` → `0.07`) **abolished** ISO-induced heterosynaptic depression (`98% ± 2%`, `p = 3.52 × 10⁻⁶`).
+     * Disinhibiting with **`0.5 μM gabazine`** (`P_CSB` `0.51` → `0.93`) **deepened** heterosynaptic depression (`76% ± 2%` → `33% ± 4%`, `p = 1.01 × 10⁻⁷`), boosted S1 LTP (`164% ± 6%` → `199% ± 6%`), and **completely abolished S2 LTP (`152% ± 7%` → `105% ± 4%`, `p < 0.001`)**—showing disinhibition intensifies winner-take-all competition.
+     * Blocking **A1 adenosine receptors with `400 nM DPCPX`** **blocked** ISO-induced heterosynaptic depression (`42% ± 5%` → `92% ± 4%`, `p = 4.42 × 10⁻⁶`) without altering S1 `P_CSB` (`0.69` vs. `0.71, p = 0.779`) or S1 LTP (`202% ± 5%` vs. `194% ± 11%, p = 0.475`), and **fully rescued S2 LTP (`110% ± 2%` → `194% ± 8%`, `n = 8, p < 0.001`)**! (`DPCPX` alone did not enable 5-s S2 LTP: `104% ± 2%, n = 8`.)
+
+#### Authors' Explanation vs. Empirical Test
+- **Causally tested**: Dual β-AR modulation—PKA/excitability-linked enhancement of cooperativity (out to 10–12 s) AND CSB-triggered, adenosine-efflux / presynaptic A1R-mediated heterosynaptic depression enforcing winner-take-all competition.
+- **Proposed computational function**: O'Dell proposes that coupling CSB-dependent LTP facilitation to CSB-dependent A1R heterosynaptic competition prevents runaway positive-feedback potentiation (like Hebbian instability) and implements burst-dependent credit assignment / competition (citing Payeur et al. 2021).
+
+---
+
+### 7. O'Dell TJ (2026) — Preprint
+- **Citation**: O'Dell TJ / S. O'Dell (2026). *A novel, complex-spike burst-dependent form of BCM-like metaplasticity regulates the induction of behavioral timescale synaptic plasticity.* **bioRxiv** preprint `PPR1284344` (July 2026).
+- **Source Basis**: EuropePMC / bioRxiv abstract + web-verified summary *(full text not locally cached; exact sample sizes, timescales, and p-values unavailable)*.
+- **Hippocampal Experimental Classification**: Experimental measurements in mouse hippocampal **CA1** slices.
+- **Key Findings**:
+  - Demonstrates that inducing BTSP via EPSP-evoked **complex-spike (CS) bursts** triggers a robust, transient **heterosynaptic depression** of excitatory transmission mediated by **postsynaptic CS bursts**, **L-type voltage-gated Ca2+ channels (VGCCs)**, and **A1 adenosine receptors**.
+  - Crucially, this establishes a burst-dependent **BCM-like metaplasticity** state in which prior CS burst / BTSP activity shifts the plasticity threshold and **transiently prevents subsequent CS bursts from inducing BTSP** at neighboring/subsequent synapses, supporting sparse information encoding and network stability.
+
+---
+
+### 8. Fuchsberger T, Jarzebowski P, Clopath C, Brzosko Z, Wang H, Paulsen O (2022)
+- **Citation**: Fuchsberger T, Jarzebowski P, Clopath C, Brzosko Z, Wang H, Paulsen O (2022). *Postsynaptic burst reactivation of hippocampal neurons enables associative plasticity of temporally discontiguous inputs.* **eLife** 11:e81071. PMID: `36226826` | PMCID: `PMC9612916` | DOI: `10.7554/eLife.81071`.
+- **Source Basis**: PubMed/PMC/eLife abstract + web-verified results snippets *(full text not locally cached; some figure-level quantitative metrics unavailable)*.
+- **Hippocampal Experimental Classification**: Experimental measurements in mouse **CA1** slices + **computational RL network model** + **in vivo** freely moving maze navigation recordings.
+
+#### Key Findings — Behavioral/Offline-Timescale Plasticity WITHOUT Simultaneous Input-Plateau Overlap
+1. **10-minute separation between synaptic priming and postsynaptic burst reactivation**:
+   - Baseline Schaffer collateral EPSPs are monitored at `0.2 Hz`.
+   - Priming with **post-before-pre STDP pairing (`Δt = −20 ms`)** induces timing-dependent depression (**t-LTD**, dropping EPSP slope to `~61%` of baseline) and installs a **silent, input-specific NMDAR-dependent eligibility trace**.
+   - **10 minutes later** (temporally discontiguous—without simultaneous presynaptic stimulation at the moment of bursting), delivering **postsynaptic bursts** (`5–6` APs) **in the presence of dopamine (DA)** converts the previously depressed synapses into **input-specific LTP (`~135%` of baseline)**.
+   - **Bursts without DA fail**: Burst stimulation alone without DA failed to reverse depression (`72% ± 12%` vs. `100%`, `t(6) = 2.5, p = 0.048, n = 7`, Fig. 1E–F).
+2. **Dissociation of the silent eligibility trace from t-LTD**:
+   - Blocking **mGluRs (`MPEP`)** abolished initial t-LTD (`~94%` of baseline) **yet spared** burst + DA potentiation (`~131%`).
+   - Conversely, blocking **postsynaptic NMDARs (intracellular `MK-801`)** spared t-LTD (`~68%`) **yet completely abolished** subsequent burst + DA potentiation (remaining depressed at `~61%`). Thus, the 10-min silent eligibility trace is NMDAR-dependent and distinct from t-LTD.
+3. **Intracellular signaling cascade (VGCCs + D1/D5 + AC1/AC8–cAMP–PKA + protein synthesis)**:
+   - Requires **L-type VGCCs** during burst reactivation (`nimodipine`, Fig. 3), **D1/D5 dopamine receptors** (`SCH23390`), **`Ca2+`-sensitive adenylyl cyclases `AC1`/`AC8`**, **cAMP–PKA** (`H89` / `KT5720`), and **de novo protein synthesis** (`anisomycin`; driving GluA1 upregulation).
+4. **Computational & In Vivo Validation**:
+   - Incorporating this rule into a reinforcement-learning model controls memory allocation and improves credit assignment across discontiguous events.
+   - In freely moving mice performing a reward-based maze task, neurons undergoing burst reactivation fired more strongly and carried **higher spatial information** than non-reactivated cells (correlational in vivo confirmation of model prediction).
+
+---
+
+## Synthesis: Mapping the Four Gates on Canonical BTSP
+
+Taken together, these studies replace the simplified view of BTSP as an unconstrained "plateau + input = place field" switch with a **multi-stage gated plasticity architecture**:
+
+1. **Dendritic Electrogenesis & Ca2+ Gate (Pre-Plateau / Intra-Plateau)**:
+   - **`OLMα2`** interneurons (Udakis et al. 2025) inhibit TA-driven SLM→SR Ca2+ electrogenesis to block SC LTP without necessarily altering somatic voltage, and are suppressed by novelty to open a remapping window.
+   - **`OLMNdnf` & `OLMα2`** interneurons (Vaasjo et al. 2026) abruptly terminate ongoing plateaus all-or-none via a dynamic VGCC/SK threshold—with `OLMNdnf` dominating via slower IPSCs (`τ = 46.5 ms`)—converting binary plateaus into **graded SR Ca2+ signals** that can fall below plasticity threshold.
+   - **`CA3 PV+`** interneurons (Jeong et al. 2025) undergo learned, anticipatory goal-zone firing drops that gate reactivation and goal-outcome binding.
+2. **Post-Plateau Molecular Expression / Delayed Integration Gate (Seconds to Tens of Seconds)**:
+   - Even when full-amplitude or prolonged spontaneous plateaus occur, **`αCaMKII T286A`** mutation (Xiao et al. 2023) or delayed optogenetic **`paAIP2`** blockade at `15–30 s` post-induction (Jain et al. 2024) produces **full plateau signatures WITHOUT BTSP learning**.
+3. **Heterosynaptic Competition, Neuromodulation & BCM-like Metaplasticity Gate (Seconds to Minutes)**:
+   - **β-AR activation (`ISO`)** (O'Dell 2025) lowers the threshold for brief (5-s) TPS-LTP and extends cooperativity to `10–12 s`, **while simultaneously amplifying CSB-driven adenosine/A1R heterosynaptic depression**—causing competing inputs (`S2`) to exhibit CS bursts **without** undergoing LTP unless A1Rs are blocked (`DPCPX`). Prior CSB/BTSP history also induces L-type VGCC + A1R-dependent **BCM-like metaplasticity** that blocks subsequent BTSP (O'Dell 2026).
+4. **Offline / Delayed Burst-Reactivation Gate (Minutes)**:
+   - Even **10 min** after NMDAR-tagged priming (`Δt = −20 ms`), postsynaptic bursts paired with **dopamine** (via L-VGCC, D1/D5, AC1/8–cAMP–PKA, and protein synthesis) convert silent traces into LTP **without simultaneous input-plateau overlap** (Fuchsberger et al. 2022).

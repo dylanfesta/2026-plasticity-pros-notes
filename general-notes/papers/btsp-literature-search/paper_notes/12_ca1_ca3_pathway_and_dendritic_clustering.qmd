@@ -1,0 +1,227 @@
+---
+title: "Dossier 12: CA1 vs. CA3 Dynamics, Lateralized CA3 Pathways, and Dendritic Clustering / Multi-Branch Nonlinearities"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+> **Scope**: Detailed neurophysiological and computational evaluation of four studies examining (1) subfield divergences between CA1 and CA3 during novel spatial learning, (2) phase-dependent control of CA1 maps by left vs. right CA3 projections, and (3) multi-branch dendritic calcium transients and spatial synaptic clustering supporting place-field emergence and stability—with explicit focus on departures from canonical Behavioral Timescale Synaptic Plasticity (BTSP) and on separating empirical observations from causal tests, models, and Discussion speculation.
+
+---
+
+## Cross-Paper Synthesis Table
+
+| Paper | Subfield / Pathway / Model | Modality & Verification | Canonical BTSP Signatures Measured? | Key Departures / Nuances vs. Canonical BTSP | Causal Test vs. Empirical / Modeled |
+|---|---|---|---|---|---|
+| **Dong et al. (2021)** | Dorsal CA1 vs. Dorsal CA3a (*Grik4-Cre*) | 2P multiplane GCaMP6f somatic imaging in 1D VR (**Local full text**) | Indirect behavioral/PF proxies only: onset lap, COM backward shift, width, skewness (no plateau/dendritic voltage) | **30% CA1 & 9% CA3 lap-1 instant PFs** (before delayed traversal); early **forward shift** of CA1 instant PFs (laps 1–4); **~50% CA1 & ~67% CA3 PFs do not shift**; continuous ~0.5 cm/lap linear backward shift fits STDP more than rare plateau jumps; CA3 emerges gradually and lacks demonstrated BTSP | Empirical comparison across CA1 and CA3; mechanistic explanations (STDP vs. BTSP, disinhibition, CA3 attractor dynamics) are **Discussion speculation** |
+| **Jiang et al. (2026)** | Left (contra) vs. Right (ipsi) CA3 $\rightarrow$ Right CA1 (*Grik4-Cre*) | 2P GCaMP6f in CA1R + eOPN3 axon-terminal inhibition + 2P axon-GCaMP6s in CA1R *stratum oriens* (**Local full text**) | High-amplitude somatic $\text{Ca}^{2+}$ transients used as proxy for bursts/putative BTSP; **no direct plateau or COM backward-shift measurement** | **Phase-dependent lateralized switching**: right CA3 dominates early refinement (laps 5–9) and selectively drives high-amplitude bursts; left CA3 dominates late maintenance/gain across all amplitudes and ongoing new PF emergence; CA1R emerges rapidly while both CA3 inputs shift relative dominance | **Causal optogenetic pathway perturbation** (early vs. late eOPN3) + **empirical axonal imaging**; link to BTSP and GluN2B vs. AMPAR synapse identity is **Discussion hypothesis** |
+| **Sheffield et al. (2017)** | Dorsal CA1 basal dendrites + *stratum oriens* $\text{SOM}^+$ axons | 2P multiplane GCaMP6f (soma + basal dendrites; $\text{SOM}$-Cre axons) in 1D VR (**Abstract + PMC5642299 web-verified details**) | Basal branch spike prevalence (BSP) and dendrite-localized $\text{Ca}^{2+}$ transients during PF emergence (no intracellular plateau voltage) | **Local dendritic spikes WITHOUT somatic PFs**: 33 basal dendritic transients without somatic firing in delay period (8/30 mapped outside future PF); out-of-field BSP ($0.25 \pm 0.07$) fails to stabilize PFs; transient $\text{SOM}^+$ disinhibition gates multi-branch regenerative spikes | **Empirical observational correlation** (pyramidal soma/dendrite + $\text{SOM}^+$ axon imaging); causal role of $\text{SOM}^+$ disinhibition and Hebbian/plateau plasticity is **inferred/discussed**, not perturbed |
+| **Tasciotti et al. (2026)** | Mouse CA1 pyramidal neurons (basal, apical trunk, oblique, tuft) | 3D *in vivo* E/I synapse reconstructions + biophysical NEURON modeling (**Abstract + bioRxiv/Cell Reports web-verified details**) | Modeled NMDAR activation, VGCC $\text{Ca}^{2+}$ influx, and dendritic nonlinearities (substrates for plateaus/BTSP); no *in vivo* functional recording | **Unclustered/shuffled inputs fail** to engage NMDAR/$\text{Ca}^{2+}$ nonlinearities and reduce integration to linear summation; clustered inputs form PFs with **~13% fewer active synapses**; **compartment-specific rules** (obliques: cluster location; basal: cumulative strength; trunk: dispersion) | **Empirical 3D anatomy** + **biophysical NEURON modeling** (in silico perturbation via synapse shuffling); no *in vivo* physiological causal test |
+
+---
+
+## 1. Dong, Madar, & Sheffield (2021)
+
+### 1.1 Citation & Verification
+- **Authors**: Can Dong, Antoine D. Madar, Mark E. J. Sheffield
+- **Year**: 2021
+- **Title**: Distinct place cell dynamics in CA1 and CA3 encode experience in new environments
+- **Journal**: *Nature Communications*, 12:2977
+- **Identifiers**: PMID: `34016996` | PMCID: `PMC8137926` | DOI: `10.1038/s41467-021-23260-3`
+- **Verification Basis**: **Full text** (Europe PMC open-access full text `PMC8137926`).
+- **Experimental Hippocampal Measurement**: Yes—*in vivo* two-photon somatic $\text{Ca}^{2+}$ imaging of mouse dorsal CA1 and dorsal CA3a pyramidal neurons.
+
+### 1.2 Experimental Preparation & Measurements
+- **Species / Lines**: 10–12 week old male C57BL/6J WT mice ($n=4$, 7 sessions for CA1) and *Grik4-cre* mice ($n=7$, 13 sessions for CA3a; Cre expressed in ~100% of CA3 pyramidal cells). Across-day tracking in $n=3$ CA1 and $n=6$ CA3 mice.
+- **Behavioral Task**: Head-fixed mice running unidirectionally on a treadmill along a 3-m 1D virtual reality (VR) linear track with 4 $\mu$L water reward and 1.5 s VR pause at track end before teleportation.
+  - Day 1: Familiar (F, $\ge 20$ laps, $\ge 10$ min) $\rightarrow$ instantaneous switch to Novel 1 (N1, $\ge 35$ laps, $\ge 20$ min).
+  - Day 2: F $\rightarrow$ Novel 2 (N2, new FOV saved for longitudinal alignment).
+  - Day 3: Direct re-exposure to N2 ($\ge 29$ laps, 20 min) matching Day 2 FOV. N1 and N2 were grouped as N for day-1 emergence analyses.
+- **Recording Technique**: Multiplane 2P microscopy (3 planes via electronic lens, ~11 Hz/plane) with AAV1-CamKII-GCaMP6f (CA1) or Cre-dependent AAV1-CamKII-flex-GCaMP6f (CA3a, imaged through a ~15° tilted cannula/objective).
+
+### 1.3 BTSP / Plateau / Complex-Spike Signatures Measured
+- **Directly measured**: Somatic $\text{Ca}^{2+}$ transients used to quantify:
+  - Place field (PF) onset lap (first lap of $\ge 3/6$ consecutive laps with significant in-field transients; CA1 $n=1,712$ PFs in N, $1,643$ in F; CA3 $n=532$ in N, $336$ in F).
+  - Lap-by-lap center of mass ($\text{COM}_n$, 5-lap sliding weighted average $\text{COM}_w$), linear COM shift slopes, PF width, PF skewness, and day-to-day spatial correlation.
+- **Not measured**: Intracellular membrane potential, dendritic plateau potentials, burst/complex spike waveforms, or dendritic $\text{Ca}^{2+}$ spikes.
+
+### 1.4 Nuances, Variations & Departures from Canonical BTSP (CA1 vs. CA3)
+
+#### A. Learning / PF Emergence WITHOUT Delayed Traversal (Instant Lap-1 PFs)
+- **CA1 rapid lap-1 emergence**: **30% of CA1 PFs in N formed instantly on lap 1** (Fig. 2d–e), *before* any delayed experience or established CA3 map. Multi-PF cells were also far more common in CA1 (**10–15%** in N and F) than CA3 (**1–2%**), with **31%** of CA1 multi-PF cells in N being instant vs. **27%** of single-PF cells (two-sample KS test $p = 0.4$).
+- **CA3 gradual emergence**: Only **9% of CA3 PFs in N were instant**; CA3 onset laps were distributed much more uniformly/gradually (CA1 vs. CA3 onset lap difference: $p = 2.9 \times 10^{-13}$ in F, $p = 7.4 \times 10^{-13}$ in N; F vs. N: $p = 3.9 \times 10^{-18}$ in CA1, $p = 1.6 \times 10^{-55}$ in CA3).
+- **Lap-1 population decoding**: Matched 200-place-cell LSTM decoders (and Naive Bayes decoders) trained on laps 6–35 decoded animal position on **lap 1 in N** with significantly lower error in CA1 than CA3 (Fig. 2f–h).
+
+#### B. Delayed-Onset Fields WITH vs. WITHOUT Backward COM Shifting & Early Forward Shifts
+- **Subset shifting vs. non-shifting**: Linear regression on lap-by-lap COM revealed that **~50% of CA1 PFs** significantly shifted across the session in N, whereas **~50% of CA1 PFs did NOT significantly shift** (Fig. 3c). In CA3, only **~33% (~1/3) significantly shifted** and **~67% (~2/3) did not**.
+- **Bidirectional shifts & early forward shift in CA1**: While backward shifts were overrepresented in both regions, **forward-shifting PFs** also occurred in both CA1 and CA3 (Fig. 3b–d). Crucially, at the population level in N, **CA1 PFs actually shifted FORWARD on average during laps 1–4**, switching to global backward shifting only around **lap 5** (Fig. 3e, Supplementary Fig. 9). This early forward shift was driven specifically by **instant PFs** (which shifted forward on early laps even when their net session shift was backward).
+- **CA1 vs. CA3 shift rates**: Across the session in N, both populations shifted backward significantly (CA1 $p < 10^{-100}$, CA3 $p = 1.3 \times 10^{-4}$), but **CA1 shifted backward much faster than CA3** (1,000× resampling of CA1 to $n=175$ PFs yielded steeper slopes than CA3 in 100% of resamples, Fig. 3e).
+- **Shape/translation dissociation**: In CA1 on N day 1, backward COM shifting reflected a combination of **PF width expansion** (first 10 laps), **decreasing positive skewness**, and **backward translation of the PF end position** (Supplementary Figs. 4, 8). In CA3, there were **no clear dynamics in PF width or skewness**, dissociating CA3 shifting from CA1.
+- **Familiarization across days**: CA1 backward shifting slowed with familiarity and plateaued earlier (no plateau on N day 1; plateau after ~15 laps on N day 2; plateau after ~12 laps in F, yet CA1 still shifted in F). CA3 population slopes remained close to 0 across N day 1 ($p = 1.3 \times 10^{-4}$), N day 2 ($p = 1.1 \times 10^{-4}$), and F ($p = 0.005$), with variance narrowing (homogenizing) across days (Fig. 6).
+
+#### C. Trial-by-Trial Drift, Day-to-Day Stability, & Offline Reset
+- **Within-session stability**: Correlation between laps 1–10 and laps 11–20 in N (CA1 $n=1,238$, CA3 $n=255$) was significantly higher in CA3 than CA1 (Fig. 3a).
+- **Day-to-day stability & remapping**: Across days in N (last 10 laps day 1 vs. first 10 laps day 2), mean spatial correlation was **0.70 ± 0.04 in CA3** ($n=113$) vs. **0.49 ± 0.02 in CA1** ($n=409$, $p = 6.9 \times 10^{-4}$). CA3 exhibited a bimodal distribution with a higher fraction of stable PFs ($R > 0.5$) per mouse ($p = 0.0476$).
+- **Day-2 reactivation vs. turnover**: Stable CA3 PFs ($n=72$) reactivated rapidly (often lap 1) compared to newly formed CA3 PFs ($n=94$, $p = 6.7 \times 10^{-10}$), whereas in CA1 stable ($n=251$) and new ($n=333$) PFs showed a weaker difference ($p = 1.8 \times 10^{-5}$) and CA1 continued generating high fractions of instant/new PFs on day 2.
+- **Offline reset**: Population COM shifts did not continue offline between days (Fig. 5a), and stable PFs that significantly shifted on day 1 (either backward or forward) **reset toward their early day-1 position** upon day-2 re-exposure (Fig. 5b). Greater day-1 shifting in CA1 correlated weakly but significantly with lower day-to-day spatial correlation (more remapping).
+
+#### D. Why Canonical CA1 BTSP Fails to Explain CA3 Emergence & CA1 Subsets
+1. **CA1 instant PFs (30%) & early forward shift**: Form on lap 1 before CA3 has formed an organized map and initially shift *forward* rather than backward; authors note CA1 backward shifting appears to wait until CA3 PFs emerge around lap 5.
+2. **Continuous linear backward shift (~0.5 cm/lap) vs. rare large-jump plateaus**: Authors explicitly contrast STDP and BTSP in the Discussion—noting BTSP requires plateau potentials/bursts that may *not* occur on most laps and produces multi-second potentiation (larger jumps than observed), whereas a ~20 ms STDP window at mouse running speeds predicts the observed ~0.5 cm/lap continuous linear shift.
+3. **Non-shifting (~50% CA1, ~67% CA3) and forward-shifting subsets**: Canonical asymmetric BTSP predicts backward expansion/COM shift after a plateau, leaving non-shifting and forward-shifting fields unexplained.
+4. **CA3 dynamics**: BTSP has not been demonstrated at CA3 recurrent/mossy-fiber synapses; CA3 shows slow emergence, minimal width/skew change, and high multi-day attractor-like stability.
+
+### 1.5 Authors' Explanations vs. Empirical Illustration
+- **Empirically demonstrated**: Subfield dissociation between CA1 (fast lap-1 emergence, faster backward shifting, width/skew evolution, higher turnover/remapping across days) and CA3 (gradual emergence, high within-session and across-day stability, rapid lap-1 retrieval on day 2), plus offline reset of shifted PFs and early forward shift of instant CA1 PFs.
+- **Speculative / Discussion hypotheses (not causally tested)**:
+  - CA1 instant PFs are proposed to arise from pre-existing strong spatially tuned inputs (e.g., EC, CA2, nucleus reuniens, or divergent early CA3 cells) amplified by novelty-induced dendritic disinhibition and intrinsic excitability without needing synaptic potentiation.
+  - CA1 backward shifting after lap ~5 is hypothesized to require newly emerged CA3 PFs undergoing asymmetric plasticity (STDP or BTSP, possibly gated by medial septal cholinergic input).
+  - Weak lap-by-lap plasticity is proposed to decay offline (causing day-2 COM reset), whereas stronger plasticity drives day-to-day remapping to separate temporal episodes in CA1 vs. CA3 pattern completion.
+
+---
+
+## 2. Jiang, GoodSmith, Ramirez-Matias, ... (2026)
+
+### 2.1 Citation & Verification
+- **Authors**: A. Jiang, D. GoodSmith, J. Ramirez-Matias, et al. (Sheffield lab; exact full author list truncated in prompt metadata; local PMC full text read in full)
+- **Year**: 2026
+- **Title**: Distinct CA3 inputs differentially shape the learning-dependent evolution of right CA1 spatial maps
+- **Journal**: *Nature Communications*
+- **Identifiers**: PMID: `42049756` | PMCID: `PMC13319192` | DOI: `10.1038/s41467-026-72275-1`
+- **Verification Basis**: **Full text** (Europe PMC open-access full text `PMC13319192`).
+- **Experimental Hippocampal Measurement**: Yes—*in vivo* 2P $\text{Ca}^{2+}$ imaging of right dorsal CA1 (CA1R) pyramidal somata with pathway-specific optogenetic terminal inhibition, plus 2P imaging of left vs. right CA3 axons in CA1R *stratum oriens*.
+
+### 2.2 Experimental Preparation & Measurements
+- **Species / Line**: 11–15 week old male and female *Grik4-cre* mice (plus *Dock10-cre* DG granule-cell DREADD control dataset from GoodSmith et al.).
+- **Behavioral Task**: Head-fixed treadmill running on a 2-m 1D VR track with water reward at track end and 1.5 s teleportation pause. Spatial learning tracked via **preemptive licking ratio (PLR)**, which plateaued at **lap 8** (marking the transition from early learning/familiarization to familiarized state). Each imaging day: 8 min Familiar $\rightarrow$ 14 min Novel (A, B, or C; counterbalanced across control, opto-early, and opto-late over 2 consecutive days each, imaging the same FOV across 6 days).
+- **Pathway & Perturbation Specifics** *(Important Clarification)*:
+  - **Left CA3 (contralateral / commissural)** vs. **Right CA3 (ipsilateral / Schaffer collateral)** inputs projecting into **Right CA1 (CA1R)**—**not** selective optical isolation of apical oblique vs. basal dendrites! Histological verification confirmed eOPN3 expression in **both basal and apical layers of CA1R**, and 625 nm LED stimulation (0.1 mW at objective, 15 ms pulses, 5.25 ms IPI for 3 min; Beer–Lambert modeled CA1 fluence $0.5\text{ mW}\cdot\text{s}\cdot\text{mm}^{-2}$, orders of magnitude below activation in CA3/DG) silenced CA3 terminals broadly across CA1R.
+  - **Opto-early** ($n=6$ left, $n=5$ right animals): 3 min inhibition upon entering N (spanning laps 0–9, the learning/novelty window).
+  - **Opto-late** ($n=7$ left, $n=5$ right animals): 3 min inhibition after $\ge 15$ laps / 3 min (post-stabilization).
+  - **Axonal 2P imaging**: Cre-dependent `axon-GCaMP6s-P2A-mRuby3` injected into left or right CA3; imaged in **right CA1 *stratum oriens*** ($n=12$ animals per side across two novel environments).
+
+### 2.3 BTSP / Plateau / Complex-Spike Signatures Measured
+- **Directly measured**: Somatic $\text{Ca}^{2+}$ transient frequency, CEBRA+KNN & Bayesian spatial decoding (MAE), PF emergence lap ($\ge 3/6$ consecutive laps), 6-lap sliding-window PF reliability, and **in-field transient magnitude (rise-to-peak AUC)** stratified by transient amplitude as an indirect proxy for high-frequency burst firing / putative BTSP events.
+- **Not measured**: Intracellular plateau potentials, dendritic spikes, or lap-by-lap PF COM backward shifting were **not** directly measured in this study.
+
+### 2.4 Nuances, Variations & Departures from Canonical BTSP (Pathway & Phase Specialization)
+
+#### A. Early Phase (Novelty / Learning, Laps 0–9): Right CA3 Dominates Refinement & High-Amplitude Bursts
+- **Global activity & emergence**: Inhibiting *either* left or right CA3 terminals reduced CA1R normalized transient frequency ($p < 0.001$ per mouse, $n=11$) and **delayed PF emergence** during opto-early (left $p=0.026$, right $p=0.003$; LME opto $p=0.005$, opto$\times$CA3 $p=0.97$), reducing total fields formed without a significant left-vs.-right difference in initial emergence delay.
+- **Population decoding (laps 5–9 of opto-early)**: Linear mixed-effects modeling revealed a significant $\text{CA3 side} \times \text{condition} \times \text{lap bin}$ interaction ($\beta = -6.60, p < 0.001$). On laps 0–4, left and right inhibition produced modest, non-different MAE increases (left $2.65\text{ cm}$ vs. right $1.15\text{ cm}$, $p=0.364$), whereas on **laps 5–9**, **right CA3 inhibition impaired spatial decoding ~4× more than left CA3** (MAE diff: **right $7.6\text{ cm}$ [5.2, 10.1] vs. left $1.9\text{ cm}$ [–0.2, 4.0]**, $p < 0.001$).
+- **Post-emergence PF reliability (opto-early)**: Once PFs had emerged, **left CA3 inhibition had NO effect** on reliability in any of the five sliding windows ($p = 1.2, 0.8, 1.5, 0.35, 1.7$), whereas **right CA3 inhibition progressively degraded reliability**, becoming significant in the last two windows ($p = 0.011, <0.001$; left vs. right diff $p < 0.001$).
+- **In-field gain & high-amplitude transients**: During opto-early, left CA3 inhibition did not significantly reduce in-field AUC in any window ($p \ge 0.1$), whereas right CA3 inhibition caused a progressively growing reduction ($p = 0.03, 0.011, <0.001$ in windows 3–5). Crucially, right CA3 inhibition during opto-early **selectively reduced high-amplitude $\text{Ca}^{2+}$ transients** (Supplementary Fig. 6a), which the authors interpret as suppression of burst firing / BTSP-driving events. (Exception: in the very first sliding window only, left inhibition reduced gain more than right, $p < 0.001$).
+
+#### B. Late Phase (Familiarized, $\ge 15$ Laps): Left CA3 Dominates Stability, Gain Across All Amplitudes, & Ongoing PF Emergence
+- **Population decoding (opto-late)**: Reversal of dominance—**left CA3 inhibition impaired decoding significantly more than right CA3** across both lap bins (laps 0–4: **left $8.81\text{ cm}$ vs. right $3.3\text{ cm}$**, $p < 0.001$; laps 5–9: **left $8.6\text{ cm}$ vs. right $3.7\text{ cm}$**, $p < 0.001$).
+- **Post-emergence reliability & gain**: Both inputs contributed in opto-late ($p < 0.001$), but **left CA3 inhibition caused significantly larger reductions** in reliability across all 5 windows ($p < 0.001$) and in in-field gain across all 5 windows ($p < 0.001$).
+- **Amplitude selectivity reversal**: During opto-late, left CA3 inhibition reduced **all transient amplitudes uniformly** (not selectively high-amplitude bursts), while right CA3 inhibition shifted to preferentially affecting **low-amplitude** transients—directly opposite to its early-phase burst effect.
+- **Ongoing PF emergence**: In opto-late, **only left CA3 inhibition delayed new PF emergence** (left $p = 0.014$, right $p = 0.143$; LME opto$\times$CA3 $p = 0.017$), indicating left CA3 sustains ongoing map updating/drift after familiarization.
+
+#### C. CA3 Axonal Dynamics in CA1R *Stratum Oriens*
+- Left and right CA3 axon PFs emerged at indistinguishable rates ($p = 0.7$, $n=12$ animals each).
+- However, **right CA3 axons** had higher reliability in the first 15 laps ($p < 0.001$ for bins 1–3) and higher in-field gain in the first 20 laps ($p < 0.001$ for bins 1–4), then declined faster with familiarization—causing **left CA3 axons to become significantly more reliable after lap 20** ($p < 0.001$).
+
+### 2.5 Authors' Explanations vs. Empirical Illustration
+- **Causally tested (via eOPN3)**: Left and right CA3 inputs causally switch functional dominance in CA1R between early novelty learning (right CA3 drives refinement, reliability, and high-amplitude transients) and post-learning stability (left CA3 drives map maintenance, gain, and late PF emergence). DG off-target expression was causally ruled out using *Dock10-cre* granule cell hM4Di inhibition (Supplementary Fig. 4).
+- **Empirically observed (correlative)**: Dynamic crossover in left vs. right CA3 axonal reliability and gain in CA1R *stratum oriens* mirrors the optogenetic switch.
+- **Discussion hypotheses / speculation (not directly tested)**:
+  - **Burst/BTSP link**: High-amplitude transients suppressed by right CA3 early are hypothesized to reflect burst firing / BTSP events enabled by a transient novelty plasticity window (dendritic disinhibition + neuromodulation). The authors explicitly state: *"It remains to be determined whether BTSP occurs at right or left CA3-CA1 synapses, or both, or whether one type is more sensitive than the other."*
+  - **Hemispheric origin vs. ipsi/contra geometry**: Based on prior literature showing left CA3-to-bilateral CA1 synapses are GluN2B-enriched (more LTP-prone) while right CA3-to-bilateral CA1 synapses have higher AMPAR density (stronger baseline transmission), the authors hypothesize that specialization tracks **CA3 hemispheric origin** rather than ipsilateral vs. contralateral projection, predicting mirrored dynamics in left CA1.
+
+---
+
+## 3. Sheffield, Adoff, & Dombeck (2017)
+
+### 3.1 Citation & Verification
+- **Authors**: Mark E. J. Sheffield, Michael D. Adoff, Daniel A. Dombeck
+- **Year**: 2017
+- **Title**: Increased Prevalence of Calcium Transients across the Dendritic Arbor during Place Field Formation
+- **Journal**: *Neuron*, 96(2):490–504.e5
+- **Identifiers**: PMID: `29024668` | PMCID: `PMC5642299` | DOI: `10.1016/j.neuron.2017.09.029`
+- **Verification Basis**: **Abstract + open-access PMC (`PMC5642299`) details verified via `search_web`** (local full-text file not provided). Note: Some secondary details (e.g., exact animal/cell sample sizes beyond the extracted PF counts, exact quantitative percentage drop in $\text{SOM}^+$ axonal $\Delta F/F$, and exact COM shift metrics if any) were not accessible in the search snippets and are marked accordingly.
+- **Experimental Hippocampal Measurement**: Yes—*in vivo* two-photon multiplane $\text{Ca}^{2+}$ imaging of dorsal CA1 pyramidal neuron somata, axons, and basal dendrites, plus *stratum oriens* $\text{SOM}^+$ interneuron axons.
+
+### 3.2 Experimental Preparation & Measurements
+- **Species / Lines**: Mice (WT / pyramidal-targeted GCaMP6f for soma+basal dendritic multiplane imaging; *SOM-Cre* mice expressing GCaMP6f in somatostatin-expressing interneurons for *stratum oriens* axonal imaging).
+- **Behavioral Task**: Head-fixed mice navigating virtual reality (VR) linear tracks during switches from a familiar (F) environment to a novel (N) environment.
+- **Recording Techniques**: High-resolution multiplane 2P $\text{Ca}^{2+}$ imaging tracking CA1 pyramidal somata and multiple basal dendritic branches simultaneously during initial PF emergence, plus bulk axonal 2P $\text{Ca}^{2+}$ imaging of $\text{SOM}^+$ interneurons in *stratum oriens*.
+
+### 3.3 BTSP / Plateau / Complex-Spike Signatures Measured
+- **Directly measured**: Branch spike prevalence (**BSP**—fraction of imaged basal branches exhibiting $\text{Ca}^{2+}$ transients coincident with somatic firing) and **dendrite-localized $\text{Ca}^{2+}$ transients** (putative local dendritic/NMDA spikes occurring in the absence of somatic $\text{Ca}^{2+}$ transients).
+- **Not directly measured**: Intracellular voltage plateau potentials (whole-cell patch); exact COM backward shift kinematics were not retrieved from the open search snippets.
+
+### 3.4 Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Dendritic Spikes WITHOUT Somatic Firing or Place Field Formation (Signatures WITHOUT Learning)
+- **Local dendritic transients outside future PFs**: Across **17 delayed-onset place fields** in N, **33 dendrite-localized $\text{Ca}^{2+}$ transients** were detected in basal dendrites *in the absence of detectable somatic $\text{Ca}^{2+}$ transients* during the pre-onset delay period:
+  - **24/33 (72.7%)** occurred in single isolated branches without transients in other imaged branches.
+  - **9/33 (27.3%)** occurred simultaneously across multiple branches of the same cell, still without a detectable somatic transient.
+  - Of **30** location-mapped dendrite-localized transients, **22/30 (73.3%)** occurred inside the boundaries of the future somatic PF—meaning **8/30 (26.7%) occurred at track locations that did NOT form a somatic PF**!
+- **Out-of-field branch spikes**: During the first 8 laps in N, average BSP during somatic firing was high inside the final PF (**$0.67 \pm 0.07$** SEM) but non-zero outside the PF (**$0.25 \pm 0.07$** SEM), showing that sparse/low-prevalence dendritic spikes accompanying somatic activity outside the field do not establish stable PFs there.
+- **Transient / disappearing fields**: Consistent with Sheffield & Dombeck (2015), BSP prevalence across the arbor is variable across cells and predicts PF **spatial precision and persistence vs. disappearance**—fields with weaker multi-branch regenerative engagement are less precise and more prone to vanish.
+
+#### B. Multi-Branch / Regenerative Dynamics During Emergence
+- **Rapid emergence window**: **80% (224/279)** of new PFs appeared within the first 8 laps and **94% (261/279)** within 16 laps, encompassing both instant (lap-1) and delayed-onset PFs.
+- **Transient novelty surge**: BSP across the dendritic arbor was elevated during initial novel exposure (especially on the initial PF traversal and first ~8 laps) relative to familiar environments, declining as the environment became familiar.
+
+### 3.5 Authors' Explanations vs. Empirical Illustration
+- **Empirically observed**:
+  1. Dendrite-localized $\text{Ca}^{2+}$ transients frequently precede delayed-onset somatic PFs (73.3% inside future PF boundaries) in the absence of somatic action potentials/back-propagating spikes.
+  2. Initial somatic PF appearance coincides with widespread, high-prevalence multi-branch dendritic spikes (high BSP inside PF vs. outside) that decline with familiarity.
+  3. *Stratum oriens* $\text{SOM}^+$ interneuron axonal $\text{Ca}^{2+}$ activity transiently decreases upon entry into a novel environment, coinciding with the window of elevated pyramidal BSP.
+- **Proposed mechanism / Discussion interpretation (not causally perturbed in this study)**:
+  - Novelty-triggered transient reduction in $\text{SOM}^+$ dendritic inhibition disinhibits basal dendrites, opening a temporal plasticity window where clustered synaptic inputs can generate local dendritic spikes and widespread regenerative multi-branch $\text{Ca}^{2+}$ events, supplying strong depolarization for Hebbian/activity-dependent synaptic potentiation to form new somatic PFs. (No optogenetic/chemogenetic $\text{SOM}^+$ perturbation was reported in the verified snippets).
+
+---
+
+## 4. Tasciotti, Iascone, Chavlis, Hammond, ... (2026)
+
+### 4.1 Citation & Verification
+- **Authors**: Simone Tasciotti, Daniel Maxim Iascone, Stylianos Chavlis, Luke A. Hammond, Yardena Katz, Attila Losonczy, Franck Polleux, Panayiota Poirazi
+- **Year**: 2026 (preprint 2025: *"From Morphology to Computation: How Synaptic Organization Shapes Place Fields in CA1 Pyramidal Neurons"*)
+- **Title**: Clustered inputs engage dendritic nonlinearities and calcium signaling to support efficient place-field formation in CA1 pyramidal neurons
+- **Journal**: *Cell Reports*, 45(8):117793 (August 2026)
+- **Identifiers**: PMID: `42560818` | PMCID: `PMC13586326` | DOI: `10.1016/j.celrep.2026.117793`
+- **Verification Basis**: **Abstract + bioRxiv/Cell Reports web-verified details via `search_web`** (local full-text file not provided). Note: Specific numerical parameters of individual NEURON conductances, exact neuron count reconstructed, and exact BTSP weight-update equations were not retrieved in full from search summaries and are flagged where unavailable.
+- **Classification**: **3D *in vivo* anatomical E/I synaptic reconstruction of mouse CA1 pyramidal neurons + biophysical NEURON computational modeling** (does **not** perform *in vivo* physiological recording of place cells or BTSP).
+
+### 4.2 Experimental Preparation & Modeling Architecture
+- **Anatomical Mapping**: Full 3D reconstructions of excitatory (E: ~10,000–15,000 synapses/cell) and inhibitory (I: ~900–1,400 synapses/cell) synapse distributions across the complete dendritic arbors (basal, apical trunk, apical obliques, tuft) of individual mouse hippocampal CA1 pyramidal neurons.
+- **Computational Modeling**: Biophysical multi-compartmental NEURON models built directly onto the reconstructed morphologies with active dendritic conductances, NMDARs, and voltage-gated $\text{Ca}^{2+}$ channels (VGCCs), comparing native clustered synaptic maps against spatially shuffled/randomized synaptic configurations.
+
+### 4.3 BTSP / Plateau / Dendritic Nonlinearity Signatures Modeled
+- **Modeled signatures**: Local dendritic nonlinearities (NMDA spikes / regenerative depolarization), NMDAR activation, and sustained VGCC-mediated dendritic $\text{Ca}^{2+}$ influx—key biophysical substrates required to trigger dendritic plateau potentials and BTSP-mediated place-field formation.
+- **Not measured experimentally**: *In vivo* somatic membrane voltage, plateau potentials, or behavioral COM shifting.
+
+### 4.4 Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Failure of Unclustered / Dispersed Inputs to Support Efficient Place-Field Formation
+- **Anatomical asymmetry**: Excitatory synapses are non-uniformly distributed and preferentially form structural **clusters on terminal (apical and basal) dendrites**, whereas inhibitory synapses are more uniformly distributed.
+- **Efficiency gain of clustering**: Native clustered, co-tuned synaptic maps generate high-quality, stable somatic place fields using **~13% fewer active synapses** than spatially shuffled/randomized configurations.
+- **Collapse under unclustered/shuffled inputs**: Disrupting native excitatory clusters (randomizing/dispersing inputs across the arbor) degrades compartmentalized nonlinear processing back toward **simple linear summation**, failing to recruit sufficient cooperative NMDAR activation and VGCC $\text{Ca}^{2+}$ influx (even at comparable somatic firing rates) needed to support plateau/BTSP-like plasticity and robust spatial tuning.
+
+#### B. Compartment-Specific Dendritic Logic (Beyond Point-Neuron or Single-Compartment BTSP)
+- Different CA1 dendritic domains implement distinct integration rules:
+  - **Apical oblique dendrites**: Depend strongly on **cluster location** along the branch.
+  - **Basal dendrites**: Depend primarily on **cumulative synaptic strength**.
+  - **Apical trunk**: Relies on **input dispersion** rather than tight clustering.
+- **Implication for BTSP**: Canonical BTSP models often treat presynaptic inputs as uniform or independent scalar weights gated by a global plateau; Tasciotti et al. demonstrate that **microscale spatial clustering on terminal branches** gates whether inputs can cross local NMDAR/$\text{Ca}^{2+}$ thresholds to engage nonlinear amplification and plasticity in the first place.
+
+### 4.5 Authors' Explanations vs. Empirical Illustration
+- **Empirically measured (anatomy)**: Non-uniform 3D distribution and terminal-branch clustering of ~10,000–15,000 excitatory vs. ~900–1,400 inhibitory synapses in mouse CA1 pyramidal neurons.
+- **Computationally modeled (in silico causal manipulation)**: Biophysical NEURON simulations with vs. without synaptic shuffling demonstrate that excitatory clustering drives NMDAR + VGCC $\text{Ca}^{2+}$ signaling, reduces active synapse requirements by ~13%, and prevents collapse of spatial tuning into linear summation, with distinct computational rules across oblique, basal, and trunk compartments.
+- **Limitations / Unverified in open text**: Functional *in vivo* $\text{Ca}^{2+}$/voltage imaging of these exact reconstructed synapses during behavior was not performed; exact kinetic equations for any simulated BTSP learning rule in the published *Cell Reports* version could not be inspected without full text.
+
+---
+
+## 5. Integrative Conclusions Across the Four Studies
+
+1. **CA1 Does Not Simply Inherit Canonical BTSP or Spatial Maps from CA3 (Dong et al., 2021)**:
+   - CA1 forms 30% of novel PFs on **lap 1** (prior to CA3 map emergence, which has only 9% lap-1 PFs), and those instant CA1 PFs initially shift **forward** (laps 1–4) before CA1 shifts backward once CA3 PFs emerge (~lap 5).
+   - Half of CA1 PFs and two-thirds of CA3 PFs do **not** show significant COM shifts, and CA1's continuous ~0.5 cm/lap linear shift challenges models relying solely on rare, large-jump plateau-driven BTSP events.
+2. **Pathway & Hemispheric Origin Dynamically Gate Early Bursting vs. Late Maintenance (Jiang et al., 2026)**:
+   - Right CA3 inputs (ipsilateral to right CA1) dominate early refinement (laps 5–9) and selectively boost high-amplitude putative burst transients, whereas left CA3 inputs (contralateral) dominate late-phase stability, gain across all amplitudes, and ongoing new PF emergence—demonstrating that even within the canonical Schaffer/commissural projection, distinct CA3 origins control early plasticity vs. late retrieval.
+3. **Dendritic Clustering & Multi-Branch Disinhibition Gate Whether Local Nonlinearities Produce Somatic Place Fields (Sheffield et al., 2017; Tasciotti et al., 2026)**:
+   - Local dendritic $\text{Ca}^{2+}$ transients occur frequently *without* somatic spiking (33 events in 17 delayed PFs) and sometimes *without* forming a PF at that location (8/30 mapped events outside future PF; low out-of-field BSP = $0.25 \pm 0.07$).
+   - Transient $\text{SOM}^+$ disinhibition in novelty permits multi-branch regenerative spikes (BSP = $0.67 \pm 0.07$ in-field) that stabilize somatic PFs, while biophysical modeling of reconstructed CA1 arbors shows that **spatial clustering of excitatory inputs on terminal dendrites** is required (~13% synapse savings) to recruit NMDAR/$\text{Ca}^{2+}$ nonlinearities rather than collapsing to linear summation.

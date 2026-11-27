@@ -1,0 +1,21 @@
+---
+title: "Project overview"
+author: "Dylan Festa"
+---
+
+## Research questions {#sec-questions}
+
+_To be defined._
+
+## Model and assumptions {#sec-model}
+
+_To be defined._
+
+## Current conclusions {#sec-conclusions}
+
+_No results recorded yet._
+
+## Next steps {#sec-next-steps}
+
+- Define the research questions and initial model.
+- Record detailed work in the [research notes](full-analysis.qmd).

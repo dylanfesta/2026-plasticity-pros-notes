@@ -1,0 +1,66 @@
+name: Render and publish Quarto site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.9.37'
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Render website
+        run: quarto render
+
+      - name: Check rendered pages
+        run: |
+          test -s _site/index.html
+          test -s _site/report.html
+          test -s _site/full-analysis.html
+          test -s _site/meeting-reports/2026-11-19.html
+          test -s _site/general-notes/papers/attached-papers.html
+          test -s _site/general-notes/papers/btsp-literature-search/index.html
+          for note in general-notes/papers/btsp-literature-search/paper_notes/*.qmd; do
+            test -s "_site/${note%.qmd}.html"
+          done
+          test -s _site/general-notes/papers/tasciotti-2026/index.html
+          test -s _site/general-notes/papers/tasciotti-2026/raw-notes.html
+          if [[ -n "$(find _site -iname '*.pdf' -print -quit)" ]]; then
+            echo 'The site output contains a PDF.' >&2
+            exit 1
+          fi
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

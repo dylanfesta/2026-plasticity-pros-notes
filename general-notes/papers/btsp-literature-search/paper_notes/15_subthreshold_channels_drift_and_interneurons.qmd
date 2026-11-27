@@ -1,0 +1,298 @@
+---
+title: "Literature Dossier 15: Subthreshold Dynamics, Ion-Channel Gating, LTD, Representational Drift, and Interneuron Circuits in Hippocampal Spatial Coding and BTSP"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+**Scope:** Eight experimental hippocampal studies (2017–2026) spanning:
+1. **Intracellular Subthreshold Dynamics & Persistent $\text{Na}^+$ Amplification:** Cohen, Bolstad & Lee (2017); Hsu, Zhao, Milstein & Spruston (2018)
+2. **Ion-Channel Control of Complex Spikes vs. Single Spikes & Role of LTD:** Gao et al. (2021); Ashby et al. (2021)
+3. **Longitudinal Representational Drift:** Chen et al. (2026)
+4. **Interneuron Connectivity, Plateaus & Novelty Gating:** English et al. (2017); Hagger-Vaughan & Storm (2019); Hainmueller, Cazala, Huang & Bartos (2024)
+
+---
+
+## Executive Cross-Paper Synthesis
+
+Canonical Behavioral Timescale Synaptic Plasticity (BTSP) models CA1 place field formation as a one-shot, plateau-potential-driven potentiation (and/or weight-dependent depotentiation) of Schaffer collateral synapses across a seconds-long asymmetric kernel, producing an immediate, backward-shifted place field. Together, the eight papers analyzed here demonstrate major biophysical, synaptic, network, and temporal departures from—and constraints on—this canonical view:
+
+1. **Preexisting Tuning & Non-Plasticity Unmasking (Cohen et al., 2017; Hsu et al., 2018):** Place fields can emerge from preexisting weak subthreshold $V_m$ inhomogeneities and undergo experience-dependent amplification and refinement **without requiring complex spikes (CSs)** on lap 1 ($3/7$ emerging novel fields in Cohen et al., 2017 formed without prior CSs). Moreover, Hsu et al. (2018) demonstrate that intrinsic **persistent sodium current ($I_{\text{NaP}}$)** provides a $3\text{–}5\text{-fold}$ nonlinear amplification of temporally summated EPSPs over a narrow $\sim 4\text{ mV}$ window near $-56\text{ to }-57\text{ mV}$, meaning small, rapidly reversible somatic/network depolarizations can unmask silent cells into active place cells **without changing synaptic weights at all**.
+2. **Dissociation of Single-Spike vs. Complex-Spike Place Coding & Necessity of LTD (Gao et al., 2021; Ashby et al., 2021):** Loss of Kcnq3/M-channels decouples CA1 complex spike bursts from theta phase and induces hyper-correlated burst co-firing ($61\%$ vs. $25\%$ of pairs), causing **burst-spike place fields to expand** while **single-spike place fields shrink**. Thus, complex spikes do not uniformly drive or mirror single-spike place fields. Complementarily, Ashby et al. (2021) show that blocking GluA2-dependent AMPAR endocytosis (LTD) with Tat-GluA2-3Y causes nascent place fields to stabilize *abnormally rapidly* (by lap 2 rather than gradual multi-lap refinement) yet **destroys long-term cross-day maintenance**, proving that depressive/pruning plasticity is required alongside potentiation for durable place maps.
+3. **Multi-Day Drift & Independent Multi-Field Evolution (Chen et al., 2026):** Over up to 56 days, $>90\%$ of dCA1 place cells carry multiple fields ($6.4\text{–}8.6$ fields/cell) that evolve almost independently ($\sim 5\%$ intra-cell coordination) according to a position-, decision-, and novelty-irrelevant **Single-Field Evolution Rule (SFER)** where persistence depends on a field's own active/inactive duration history rather than whole-cell plasticity events.
+4. **Interneuron Plateaus & Disinhibitory Gating vs. Absence of Pyramidal-Like BTSP (English et al., 2017; Hagger-Vaughan & Storm, 2019; Hainmueller et al., 2024):** CA1 OLM interneurons *do* generate seconds-long **intrinsic plateau potentials**, but via synergistic $G_q$-coupled mAChR + Group I mGluR activation of $\text{Ca}^{2+}$-dependent **TRP/TRPC channels** rather than NMDAR/VGCC dendritic spikes, switching OLM firing mode without tested long-term synaptic plasticity. *In vivo*, pyramidal-to-interneuron transmission exhibits rich short-term depression/facilitation and spike-timing filters (English et al., 2017), while CA1/CA3 PV- and SOM-interneurons suppress their activity during novelty—creating a **permissive disinhibitory window** for pyramidal BTSP/remapping—whereas DG SOM-interneurons *increase* activity in novelty to enforce granule cell pattern separation (Hainmueller et al., 2024).
+
+### Summary Comparison Table
+
+| Paper | Region / Prep | Key Measurement / Perturbation | Departure from / Link to Canonical BTSP | Causal Test vs. Observation |
+| :--- | :--- | :--- | :--- | :--- |
+| **Cohen, Bolstad & Lee (2017)** | Mouse dCA1; *in vivo* whole-cell patch in VR (NOV vs. FAM) | Subthreshold $V_m$ ramps & complex spikes (CSs) across laps | Place fields emerge without CSs in $3/7$ novel epochs; CSs are rare ($14/190$ NOV laps, $17/228$ FAM laps); $V_m$ peak is *higher* in NOV ($2.4\text{–}2.5\text{ mV}$) than FAM ($1.6\text{–}1.8\text{ mV}$) | Observational *in vivo* intracellular comparison (NOV vs. FAM) |
+| **Hsu, Zhao, Milstein & Spruston (2018)** | Rat CA1 slices + Mouse CA1 *in vivo* VR whole-cell + NEURON model | Burst EPSP amplification; TTX ($20\text{ nM}, 1\ \mu\text{M}$), phenytoin, AP5, ZD7288; *in vivo* DC steps $\pm$ intracellular $0.5\text{ mM}$ QX-314 | $I_{\text{NaP}}$ mediates $3.06\times$ peak / $4.78\times$ integral EPSP amplification near $-56\text{ to }-57\text{ mV}$; reversible depolarization unmasks place cells *without* synaptic weight changes | Causal pharmacological & *in vivo* intracellular QX-314 perturbation + biophysical model |
+| **Gao et al. (2021)** | Mouse CA1; silicon probes in open field & linear track; MS optogenetics | $Kcnq3^{-/-}$ KO vs. WT ($722$ pyramidal cells); single spikes vs. CS bursts; MS GABA/ACh photostim | $Kcnq3$ KO disrupts burst theta locking ($p=0.0049$) and increases pair burst synchrony ($61\%$ vs $25\%$); **burst fields expand** while **single-spike fields shrink** | Causal genetic KO (*Kcnq3*) + medial septum optogenetics |
+| **Ashby et al. (2021)** | Rat dCA1; tetrodes + *s. oriens*/*s. radiatum* fEPSPs; novel vs. familiar | Systemic/intra-CA1 **Tat-GluA2-3Y** (blocks AMPAR endocytosis/LTD) vs. Tat-Scrambled | Blocking LTD **accelerates** Day 1 field stabilization (by lap 2) but **impairs cross-day maintenance** and spatial memory | Causal peptide blockade of GluA2 endocytosis (LTD) |
+| **Chen et al. (2026)** | Mouse dCA1; 1P miniscope $\text{Ca}^{2+}$ imaging up to 56 days (MNP/hairpin) | Longitudinal tracking of thousands of fields; HMM/RNN/SFER modeling | $>90\%$ cells have multiple fields evolving mostly independently ($\sim 5\%$ coordination); drift follows history-dependent SFER rather than global cell-wide plasticity | Longitudinal observation + stochastic dynamical systems modeling |
+| **English et al. (2017)** | Mouse/rat CA1; high-density silicon probes, juxtacellular & $\mu$LED ChR2 | $29,964$ PYR-INT pairs ($1,754$ monosynaptic); juxtacellular & optogenetic validation | PYR$\rightarrow$INT coupling shows lognormal hub architecture and diverse **short-term depression/facilitation** + postsynaptic timing gating (not BTSP) | Causal juxtacellular & ChR2 $\mu$LED spike-transmission validation |
+| **Hagger-Vaughan & Storm (2019)** | Mouse (*Chrna2-Cre*) CA1 slices; whole-cell patch of OLM INs | Muscarine ($4\text{–}10\ \mu\text{M}$) + t-ACPD ($4\text{–}15\ \mu\text{M}$); FFA, MPEP, CPCCOEt, BAPTA, $\text{Ni}^{2+}$, nimodipine | OLM interneurons generate seconds-long **intrinsic plateaus** via mAChR + Group I mGluR synergy opening $\text{Ca}^{2+}$-dependent **TRP/TRPC** channels (not NMDAR/BTSP) | Causal slice pharmacology |
+| **Hainmueller, Cazala, Huang & Bartos (2024)** | Male mouse DG, CA3, CA1; 2P $\text{Ca}^{2+}$ imaging in VR + hM4Di DREADD | PV-Cre & SOM-Cre imaging in NOV vs. FAM; CNO silencing of DG PV vs. DG SOM | CA1/CA3 PV- & SOM-INs **decrease** activity in novelty (permissive disinhibition for pyramidal plasticity/BTSP); DG SOM-INs **increase** activity to enforce GC pattern separation; INs show low spatial tuning | Observational 2P imaging + causal DREADD silencing in DG |
+
+---
+
+## Section 1: Intracellular Subthreshold Dynamics, Preexisting Tuning, and Persistent $\text{Na}^+$ Amplification
+
+### 1.1 Cohen, Bolstad & Lee (2017) — *eLife*
+
+#### 1. Citation & Verification
+* **Full Citation:** Cohen JD, Bolstad M, Lee AK (2017). "Experience-dependent shaping of hippocampal CA1 intracellular activity in novel and familiar environments." *eLife* 6:e23040.
+* **Identifiers & URL:** DOI: `10.7554/eLife.23040` | PMID: `28742496` | PMCID: `PMC5526666` | URL: https://elifesciences.org/articles/23040
+* **Verification Scope:** Open-access *eLife* / PMC full-text results verified via targeted `search_web` queries. Experimentally measures dorsal hippocampal CA1 pyramidal neurons *in vivo*.
+
+#### 2. Experimental Preparation & Measurements
+* **Species & Task:** $15$ adult C57BL/6 mice, head-fixed and trained to run unidirectionally on a spherical treadmill inside a virtual reality (VR) linear track surrounded by visual monitors.
+* **Comparison Conditions:** Novel (NOV; first-ever exposure) vs. Familiar (FAM; extensively experienced over multiple sessions/days) VR environments.
+* **Region, Cell Type & Technique:** Blind *in vivo* whole-cell current-clamp patch recordings from **$32$ dorsal CA1 pyramidal neurons**.
+* **Signal Processing:** Action potentials (APs) were removed by linear interpolation and $V_m$ was low-pass filtered ($<3\text{ Hz}$) and spatially binned ($\sim 100$ equal spatial bins) to extract subthreshold $V_m$ hills/ramps. Active epochs were defined as peak AP firing rate $\ge 0.5\text{ Hz}$ with spiking in $\ge 2$ laps.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures Measured
+* **Intracellular Complex Spikes (CSs):** Defined intracellularly as large-amplitude, plateau-like $V_m$ depolarizations accompanied by bursts of action potentials (distinct from extracellular CS bursts).
+* **Subthreshold $V_m$ Ramps/Hills:** Spatial profile of subthreshold membrane depolarization underlying place field firing, tracked lap-by-lap across NOV and FAM epochs.
+* **Prevalence of Active Epochs:** Cells were active in **$69\%$ of NOV epochs** ($9/13$ epochs from $8/12$ cells) and **$47\%$ of FAM epochs** ($21/45$ epochs from $15/29$ cells).
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+* **Signatures WITHOUT Learning / Low Conversion & Occurrence:**
+  * Spontaneous CSs were rare overall, occurring in less than half of recorded cells (Fig. 6—figure supplement 1D).
+  * Across active/spiking epochs, CSs totaled only **$14$ CSs across $10$ of $190$ laps** ($9$ NOV epochs with $\ge 1$ AP) and **$17$ CSs across $11$ of $228$ laps** ($26$ FAM epochs).
+  * CSs occurred at low rates with similar baseline properties in both NOV and FAM environments, including **CSs occurring without forming new place fields** and CSs appearing **after** place field onset.
+* **Learning WITHOUT Canonical Signatures (Place Fields Without CSs; Preexisting Tuning; Experience-Dependent Refinement):**
+  * **CSs are not strictly necessary for novel place field formation:** Among emerging novel place field epochs analyzed, **$4/7$ ($\approx 57.1\%$)** contained $\ge 1$ CS on the initial lap of the emergent field, whereas **$3/7$ ($\approx 42.9\%$)** exhibited stable activity prior to any CS or formed place fields *without* complex spikes.
+  * **Preexisting subthreshold inhomogeneities & lap-by-lap shaping:** Rather than appearing from a flat baseline via a single lap-1 plateau, subthreshold $V_m$ frequently displayed weak preexisting baseline spatial inhomogeneities before robust spiking emerged. During NOV exploration, in-field peak subthreshold $V_m$ amplitude grew from **$1.9 \pm 0.5\text{ mV}$** (median $\pm$ SE, initial laps) to **$3.1 \pm 0.6\text{ mV}$** (late laps), often via sudden increases in input amplitude (overall lap peak $V_m$ in initial NOV laps irrespective of location: $3.0 \pm 0.4\text{ mV}$).
+  * **Familiarity scales down peak ramp amplitude while increasing spatial consistency:** Contrary to models where potentiated ramps stay maximally large, peak subthreshold $V_m$ modulation was **significantly smaller in FAM than NOV** (active/silent maze pairs: **NOV $2.4 \pm 0.4\text{ mV}$ vs. FAM $1.8 \pm 0.2\text{ mV}$**, $n = 14$ pairs, $p = 0.042$; active field subset: **NOV $2.5 \pm 0.4\text{ mV}$ vs. FAM $1.6 \pm 0.1\text{ mV}$**, $n = 10$ pairs, $p = 0.004$). Simultaneously, lap-to-epoch $V_m$ spatial correlation (Pearson's $r$ across all spatial bins) started lower in initial NOV laps and increased across laps, with overall mean correlation higher in FAM (**$0.69 \pm 0.03$**) than NOV (**$0.58 \pm 0.12$**, $p = 0.003$).
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+* **Evidence Tier:** Empirical observational *in vivo* intracellular study comparing NOV vs. FAM environments across laps (no causal perturbation of CSs or channels).
+* **Proposed Two-Stage Mechanism:**
+  1. *Novelty Amplification:* Preexisting weak spatial inhomogeneities in synaptic inputs are selectively—and often abruptly—amplified during initial novel exploration to rapidly establish place-field firing (with or without CSs).
+  2. *Familiarity Refinement:* With extended experience, excessive raw peak $V_m$ amplification subsides/scales down while spatial tuning across the entire track becomes tighter and more reliable across traversals, optimizing the map for stable long-term memory storage.
+
+---
+
+### 1.2 Hsu, Zhao, Milstein & Spruston (2018) — *Neuron*
+
+#### 1. Citation & Verification
+* **Full Citation:** Hsu CL (Ching-Lung Hsu), Zhao X (Xinyu Zhao), Milstein AD, Spruston N (2018). "Persistent Sodium Current Mediates the Steep Voltage Dependence of Spatial Coding in Hippocampal Pyramidal Neurons." *Neuron* 99(1):147–162.e8.
+* **Identifiers & URL:** DOI: `10.1016/j.neuron.2018.05.025` | PMID: `29909995` | PMCID: `PMC6179354` | URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC6179354/
+* **Verification Scope:** Open-access NIHMS author manuscript (`PMC6179354`) and ModelDB metadata verified via `search_web`. Experimentally measures rat and mouse hippocampal CA1 pyramidal neurons (*in vitro* + *in vivo*) plus NEURON modeling.
+
+#### 2. Experimental Preparation & Measurements
+* **In Vitro Acute Slice Electrophysiology (Figs. 1–6):** Whole-cell somatic current-clamp/voltage-clamp recordings of CA1 pyramidal neurons in acute hippocampal slices from **6–8 week old male Sprague-Dawley rats** ($n = 50$ neurons from $41$ rats for the core burst-EPSP dataset). Tested temporally summated high-frequency burst EPSPs vs. isolated single EPSPs across controlled baseline $V_m$ steps.
+  * *Pharmacology:* Low-dose **TTX** ($20\text{ nM}$, partial $Na_V$ block, Fig. 2C–D) and full **TTX** ($1\ \mu\text{M}$, Fig. S3E) with TTX-subtraction; **phenytoin** ($40\text{–}100\ \mu\text{M}$); intracellular **QX-314** ($0.5\text{ mM}$); **DL-AP5** ($50\ \mu\text{M}$, NMDAR blocker, Fig. 2A/S2); **ZD7288** ($10\ \mu\text{M}$, HCN/$I_h$ blocker, Fig. S3).
+* **In Vivo Whole-Cell Patch-Clamp Recordings (Fig. 7 & Fig. S7):** Head-fixed mice running on a polystyrene spherical treadmill in a 3-monitor VR linear track. Somatic DC current injection stepped baseline $V_m$ during navigation; intracellular **$0.5\text{ mM}$ QX-314** in the patch pipette tested $I_{\text{NaP}}$ necessity *in vivo* (**Control:** $n = 7$ neurons / $6$ mice; **QX-314:** $n = 6$ neurons / $6$ mice).
+* **In Silico Biophysical Modeling:** Reduced single-compartment and morphologically detailed multi-compartment CA1 pyramidal NEURON models (at $32^\circ\text{C}$, incorporating realistic axo-somatic $Na_V$/$I_{\text{NaP}}$ kinetics).
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures Measured
+* Does **not** induce or rely on dendritic $\text{Ca}^{2+}$ plateau potentials or complex-spike-triggered synaptic plasticity. Instead, measures subthreshold **spatially modulated $V_m$ ramps** *in vivo* and **temporally summated burst EPSPs** *in vitro* as a function of baseline somatic $V_m$.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+* **Learning / Place-Field Expression WITHOUT Synaptic Weight Changes or Plateaus:**
+  * **Steep, nonlinear subthreshold amplification by $I_{\text{NaP}}$:** Near resting potentials, burst EPSPs can be tiny ($<1\text{ mV}$), but depolarization across a narrow **$\sim 4\text{ mV}$ transition window** centered at **$-56.4 \pm 0.8\text{ mV}$** (peak) and **$-57.0 \pm 0.7\text{ mV}$** (integral) drives a sharp amplification of **$3.06 \pm 0.16\text{-fold}$** in peak amplitude and **$4.78 \pm 0.28\text{-fold}$** in EPSP integral ($n = 50$ cells / $41$ rats). Isolated single EPSPs of matched/larger baseline amplitude did *not* show this amplification, nor did amplification require APs (it occurred subthreshold prior to the first spike).
+  * **Not NMDAR or $I_h$ driven:** Bath application of **$50\ \mu\text{M}$ DL-AP5** did not abolish steep burst-EPSP amplification, ruling out NMDARs as the primary driver of this voltage dependence; **$10\ \mu\text{M}$ ZD7288** ruled out $I_h$.
+  * **Abolished by $I_{\text{NaP}}$ block *in vitro* and *in vivo*:** Low TTX ($20\text{ nM}$), $1\ \mu\text{M}$ TTX, phenytoin ($40\text{–}100\ \mu\text{M}$), and intracellular $0.5\text{ mM}$ QX-314 flattened/eliminated this amplification. Crucially, *in vivo* (Fig. 7), stepping somatic baseline $V_m$ with DC current reversibly unmasked/amplified spatial $V_m$ ramps to turn silent cells into place cells, and intracellular **$0.5\text{ mM}$ QX-314** significantly attenuated this voltage-dependent ramp amplification ($p < 0.05$, Student's *t*-test; $n=6/6$ vs. $7/6$ control).
+  * **Implication for Canonical BTSP:** Unlike BTSP—which stores place fields via persistent NMDAR/VGCC-dependent synaptic weight potentiation—$I_{\text{NaP}}$ provides a **rapidly reversible, seconds-timescale intrinsic gain switch**. Small shifts in tonic excitation, inhibition, neuromodulation, or preexisting weak spatial synaptic biases can toggle a CA1 neuron between a silent cell and an active place cell *without* altering synaptic weights.
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+* **Evidence Tier:** **Causally tested mechanistically** *in vitro* (TTX, phenytoin, QX-314, AP5, ZD7288), *in vivo* (DC current steps $\pm$ intracellular $0.5\text{ mM}$ QX-314 in VR mice), and *in silico* (NEURON models).
+* **Exact Proposed Mechanism:** Slow/non-inactivating steady-state gating of high-density axo-somatic voltage-gated sodium channels ($I_{\text{NaP}}$) activates just below spike threshold ($\sim -57\text{ mV}$) over seconds-long timescales, regenerating inward current to nonlinearly boost temporally summated synaptic ramps and steeply gate action potential output.
+
+---
+
+## Section 2: Ion-Channel Control of Complex Spikes vs. Single Spikes & Role of LTD
+
+### 2.1 Gao et al. (2021) — *Nature Communications*
+
+#### 1. Citation & Verification
+* **Full Citation:** Gao X, Bender F, Soh H, Chen C, Altafi M, Schütze S, Heidenreich M, Gorbati M, Corbu MA, Carus-Cadavieco M, Korotkova T, Tzingounis AV, Jentsch TJ, Ponomarenko A (2021). "Place fields of single spikes in hippocampus involve Kcnq3 channel-dependent entrainment of complex spike bursts." *Nature Communications* 12:4801.
+* **Identifiers & URL:** DOI: `10.1038/s41467-021-24805-2` | PMID: `34376649` | PMCID: `PMC8355348` | URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC8355348/
+* **Verification Scope:** Open-access *Nature Communications* / PMC full text and Figshare dataset metadata verified via `search_web`. Experimentally measures mouse CA1 pyramidal neurons *in vivo* (+ slice/optogenetics).
+
+#### 2. Experimental Preparation & Measurements
+* **Animal Model & Perturbations:** $Kcnq3^{-/-}$ constitutive knockout mice vs. $Kcnq3^{+/+}$ wild-type littermates; medial septum (MS) optogenetic manipulation of GABAergic and cholinergic pathways.
+* **Behavioral Tasks:** Open-field arena and linear track spatial navigation, plus alert immobility epochs.
+* **Recordings:** Thin silicon-probe extracellular recordings in dorsal CA1 (**$722$ putative CA1 pyramidal cells** total: **$413$ cells in $Kcnq3^{-/-}$** and **$309$ cells in $Kcnq3^{+/+}$**), complemented by slice patch-clamp recordings.
+* **Spike Classification:** Separated **complex spike bursts** (high-frequency bursts of $\ge 2$ spikes with short inter-spike intervals $<10\text{ ms}$) from **single spikes** (isolated spikes outside bursts).
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures Measured
+* Measures native **complex spike bursts** (extracellular signature of dendritic $\text{Ca}^{2+}$ plateau / DAP-driven bursting), **theta ($5\text{–}10\text{ Hz}$) phase locking**, **post-burst pause** in single-spike firing, pairwise burst synchrony, and spatial place fields computed separately for **burst spikes** vs. **single spikes**.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+* **Dissociation of Complex-Spike Place Fields from Single-Spike Place Fields:**
+  * In canonical BTSP, complex-spike/plateau bursts instruct synaptic plasticity that produces a single-spike + burst place field at the plateau location. Gao et al. show that intrinsic $Kcnq3$ (M-current, $I_M$) loss **uncouples and opposes** burst vs. single-spike spatial representations:
+    * **Single-spike place fields became significantly *smaller*** in $Kcnq3^{-/-}$ mice in both the **open-field arena** ($p = 0.0004$, Mann-Whitney $U$-test) and **linear track** ($p < 0.0001$, Mann-Whitney $U$-test).
+    * **Burst-spike place fields instead became *larger*** in $Kcnq3^{-/-}$ mice (trend in open field: $p = 0.082$; significantly larger on linear track: $p = 0.013$, Mann-Whitney $U$-test).
+* **Disrupted Theta Entrainment & Hyper-Synchronized Bursts:**
+  * During active spatial navigation (running), $Kcnq3^{-/-}$ bursts showed severely reduced $5\text{–}10\text{ Hz}$ theta-phase modulation ($p = 0.0049$, *t*-test across 20 phase bins; theta-frequency burst coordination $p = 0.007$ in WT vs. abolished $p = 0.239$ in KO, permutation test), whereas modulation during alert immobility was unchanged.
+  * Joint complex-spike burst firing across pairs of CA1 pyramidal cells jumped from **$25\%$ ($154/625$ pairs) in $Kcnq3^{+/+}$** to **$61\%$ ($854/1403$ pairs) in $Kcnq3^{-/-}$** ($\chi^2(1, n=2028) = 227.0, p < 0.0001$).
+  * The intrinsic **post-burst pause** in single-spike firing remained intact in $Kcnq3^{-/-}$ cells, causing temporal discoordination between intrinsic post-burst refractoriness and the network theta cycle.
+* **Circuit Specificity:** Optogenetic activation of MS GABAergic inputs alone or MS cholinergic inputs alone failed to rescue/substitute for burst theta entrainment; **joint activity of both MS GABAergic and cholinergic pathways** was required.
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+* **Evidence Tier:** **Causally tested** via *Kcnq3* genetic deletion and medial septum optogenetics.
+* **Proposed Mechanism:** Kcnq3-containing M-channels ($I_M$) regulate subthreshold excitability so that ascending medial septal (GABA + ACh) inputs can rhythmically entrain complex spike bursts to specific theta phases. Without Kcnq3, bursts fire excessively and at uncoordinated theta phases across cell pairs (expanding burst spatial fields), while the intact post-burst pause suppresses subsequent single-spike firing at inappropriate phases, degrading and shrinking single-spike place fields.
+
+---
+
+### 2.2 Ashby et al. (2021) — *Nature Communications*
+
+#### 1. Citation & Verification
+* **Full Citation:** Ashby DM (Donovan M. Ashby), Floresco SB, Phillips AG, McGirr A, Seamans JK, Wang YT (2021). "LTD is involved in the formation and maintenance of rat hippocampal CA1 place-cell fields." *Nature Communications* 12:100. *(Note: PubMed/PMC lists Jeremy K. Seamans as 5th author and Yu Tian Wang as senior author).*
+* **Identifiers & URL:** DOI: `10.1038/s41467-020-20317-7` | PMID: `33397954` | PMCID: `PMC7782827` | URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC7782827/
+* **Verification Scope:** Open-access *Nature Communications* / PMC full text verified via `search_web`. Experimentally measures rat dorsal CA1 place cells and fEPSPs *in vivo*.
+
+#### 2. Experimental Preparation & Measurements
+* **Species & Task:** Male Sprague-Dawley rats navigating linear tracks / rectangular enclosures in **familiar** vs. **novel** spatial configurations, plus contextual pre-exposure / inhibitory avoidance spatial memory tasks.
+* **Recordings:** Dorsal CA1 microdrive tetrode single-unit recordings + LFPs + *stratum oriens* / *stratum radiatum* evoked fEPSP recordings.
+  * *Unit Sample Sizes:* **Tat-Scrambled** ($N = 6$ rats): $n = 76\text{–}80$ baseline cells, $n = 78\text{–}91$ novel configuration cells. **Tat-GluA2-3Y** ($N = 6$ rats): $n = 60\text{–}67$ baseline cells, $n = 72\text{–}74$ novel configuration cells.
+  * *fEPSP Sample Sizes:* *S. oriens*: Tat-GluA2-3Y ($n = 26$ channels, $N = 4$ rats), Tat-Scrambled ($n = 31$ channels, $N = 5$ rats). *S. radiatum*: $N = 5$ (GluA2-3Y) vs. $N = 4$ (Scrambled) rats.
+* **Perturbation:** **Tat-GluA2-3Y** interference peptide (`YGRKKRRQRRR-YKEGYNVYG`, blocks clathrin-mediated GluA2 AMPAR endocytosis required for LTD without blocking NMDARs or LTP) vs. inactive **Tat-Scrambled** (`YGRKKRRQRRR-VYKYGGYNE`), administered IV ($2.25\ \mu\text{mol/kg}$ 30 min pre-session) or bilaterally intra-CA1 ($45\text{ pmol}/\mu\text{l}$, $2.5\ \mu\text{l}/\text{hemisphere}$) for behavioral validation.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures Measured
+* Does **not** measure dendritic plateau potentials or intracellular $V_m$. Instead measures **novelty-induced *in vivo* fEPSP depression (LTD)** and **lap-by-lap place field formation and cross-day stability** of CA1 place cells.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+* **Kernel / Sign Variation (Essential Role of Synaptic Depression / LTD):**
+  * **Novelty induces widespread *de novo* LTD *in vivo*:** Novel environment exploration caused pathway-specific reduction in evoked CA1 fEPSP slopes in controls, which was completely prevented by **Tat-GluA2-3Y**.
+  * **Paradoxical acceleration of Day 1 field formation when LTD is blocked:** In Tat-Scrambled controls, place fields stabilized gradually across multiple laps in a novel configuration. Strikingly, in **Tat-GluA2-3Y** rats, place fields appeared **abnormally rapidly—already highly correlated by lap 2**, bypassing the normal multi-lap refinement curve! *(Note: exact parametric $t/F/p$ numbers for firing rate and spatial information are not itemized as single text values in the main prose and are reported via cumulative distributions/plots in the article).*
+  * **Severe impairment of cross-day place field maintenance:** Despite rapid Day 1 emergence, fields formed under LTD blockade **failed to remain stable across days** upon re-exposure, degrading spatial map retention and impairing contextual pre-exposure spatial memory.
+  * **Link to BTSP:** Canonical BTSP later incorporated bidirectional / weight-dependent plasticity (depotentiation of already-strong synapses when plateau timing misses or to prune out-of-field weights). Ashby et al. provide direct *in vivo* causal evidence in freely moving rats that **GluA2-endocytosis-mediated LTD** is indispensable both to pace/refine initial multi-lap formation and to consolidate long-term cross-day field stability.
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+* **Evidence Tier:** **Causally tested** with peptide blockade of GluA2 AMPAR endocytosis (*in vivo* fEPSPs, single-unit tetrodes, and spatial memory tasks).
+* **Proposed Mechanism:** Novelty triggers a two-step balance of potentiation (LTP) and widespread GluA2-endocytosis-dependent LTD. LTD prunes/normalizes background or non-informative synaptic inputs during initial multi-lap exploration, raising signal-to-noise ratio and structurally anchoring newly formed maps for long-term cross-day retention. Without LTD, potentiation alone locks in rapid but unrefined, unstable maps that fail to persist across days.
+
+---
+
+## Section 3: Multi-Day Representational Drift vs. BTSP
+
+### 3.1 Chen et al. (2026) — *Advanced Science*
+
+#### 1. Citation & Verification
+* **Full Citation:** Chen C, Yao S, Cheng S, Tian J, Li A, Yan Y, Zhang X, Liu Y, Wang Y, Cao Q, Miao C (2026). "Single-Field Evolution Rule Governs the Dynamics of Representational Drift in Mouse Hippocampal Dorsal CA1 Region." *Advanced Science* 13(8):e09532 (published online Nov 28, 2025; issue Feb 2026).
+* **Identifiers & URL:** DOI: `10.1002/advs.202509532` | PMID: `41313211` | PMCID: `PMC12884766` | URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC12884766/
+* **Verification Scope:** Open-access *Advanced Science* / PMC full text (`PMC12884766`) and bioRxiv/PKU summary verified via `search_web`. Experimentally measures mouse dorsal CA1 neurons *in vivo*.
+
+#### 2. Experimental Preparation & Measurements
+* **Species & Behavioral Task:** Mice trained on goal-oriented Maze Navigation Paradigms (Maze A/B and hairpin mazes; reaching $>70\%$ proficiency by day 3).
+* **Recording & Longitudinal Span:** One-photon (**1P**) miniscope $\text{Ca}^{2+}$ imaging in dorsal CA1 (**dCA1**) tracked longitudinally for **7 to 56 days**, capturing thousands of individual place fields (e.g., ultra-long tracking cohort $n = 4$ mice yielding **$352$ fields** continuously active $\ge 40$ days across $18$ sessions, and **$91$ fields** continuously active $\ge 50$ days across $23$ sessions).
+* **Multi-Field Prevalence:** Over **$80\%$** (and **$93.6 \pm 3.5\%$** in Maze A forward; **$95.3 \pm 2.7\%$** in hairpin maze forward) of place cells exhibited **multiple place fields**, averaging **$\sim 6.4\text{–}8.6$ fields per cell**.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures Measured
+* 1P somatic $\text{Ca}^{2+}$ imaging does not resolve subthreshold $V_m$, dendritic plateau potentials, or spike-level complex spikes; it tracks **single-field active vs. inactive states across days** and **multi-field dynamics within single neurons**.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+* **Multi-Day Drift Follows a Local Single-Field Evolution Rule (SFER), Not Whole-Cell Plasticity:**
+  * **SFER Rule:** An individual field's transition probability between *active* and *inactive* states across sessions depends solely on its **own activity history**: the longer a field remains continuously *active*, the higher its probability of staying active next session; the longer it remains *inactive*, the lower its probability of reactivating.
+  * **Position-, decision-, and novelty-irrelevant locally:** Individual field rules do not depend on track position, behavioral choice, or environmental novelty. Yet stochastic discrete dynamical simulations prove that **macroscopic population stabilization during novelty exposure emerges naturally** as a collective statistical outcome of SFER.
+  * **Independent Multi-Field Evolution ($\sim 5\%$ Coordination):** Multiple place fields belonging to the *same* dCA1 neuron evolve almost completely asynchronously and independently, with only **$\sim 5\%$ intra-cell coordination** (slightly biased toward synchronized appearance/disappearance when present, modeled via an extended SFER with local inter-field interactions + day-to-day noise).
+* **Departure from Canonical BTSP:**
+  * Canonical BTSP is typically modeled as a **soma/cell-wide instructive plateau potential** that binds active inputs across a seconds-long window. In contrast, Chen et al. show that over multi-day timescales, individual fields on the same neuron ($6\text{–}8+$ per cell) maintain **autonomous lifetimes and drift trajectories** ($\sim 95\%$ uncoordinated), implicating branch-local or synapse-cluster-autonomous stability/plasticity rather than a unified somatic state switch.
+  * In discussing trial-by-trial shifts, the authors also note that while classical NMDAR-STDP models emphasized **backward shifting**, BTSP frameworks capture **both backward and forward shifting** and novelty-dependent recruitment, with plasticity signatures (branch spikes, shifts) subsiding as familiarity increases.
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+* **Evidence Tier:** **Empirically characterized** longitudinally via 1P $\text{Ca}^{2+}$ imaging and **computationally modeled** using RNNs, HMMs, and stochastic discrete dynamical systems (SFER outperformed alternative drift models; no causal plasticity perturbation).
+* **Proposed Mechanism:** Representational drift in dCA1 is governed by a parsimonious, history-dependent **local field-level stabilization/decay law (SFER)** operating semi-independently across distinct synaptic clusters/dendritic branches of multi-field pyramidal cells, allowing network-level memory stabilization in novel contexts to emerge from single-field stochastic dynamics.
+
+---
+
+## Section 4: Interneuron Connectivity, Plateaus, and Novelty-Gated Plasticity
+
+### 4.1 English et al. (2017) — *Neuron*
+
+#### 1. Citation & Verification
+* **Full Citation:** English DF, McKenzie S, Evans T, Kim K, Yoon E, Buzsáki G (2017). "Pyramidal cell-interneuron circuit architecture and dynamics in hippocampal networks." *Neuron* 96(2):505–520.e7.
+* **Identifiers & URL:** DOI: `10.1016/j.neuron.2017.09.033` | PMID: `29024669` | PMCID: `PMC5659748` | URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC5659748/
+* **Verification Scope:** Open-access NIHMS / PMC full text (`PMC5659748`) verified via `search_web`. Experimentally measures rodent hippocampal CA1 pyramidal cells and interneurons *in vivo*.
+
+#### 2. Experimental Preparation & Measurements
+* **Species & Recordings:** High-density silicon probe / micro-LED ($\mu$LED) optrode recordings in freely behaving mice and rats (navigation + rest/sleep), validated with **juxtacellular current injection** and **optogenetic ChR2** stimulation of presynaptic pyramidal cells.
+* **Dataset Scale:** $>400,000$ total neuron pairs analyzed, including **$29,964$ pyramidal-to-interneuron (PYR-INT)** pairs (**$1,754$ monosynaptic connections** identified, $\approx 5.9\%$ connection probability) and **$8,602$ INT-INT** pairs.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures Measured
+* Does **not** measure dendritic plateau potentials or long-term learning/behavioral-timescale plasticity (long-term optogenetic assembly plasticity was examined later in McKenzie et al., 2021). Measures **monosynaptic spike transmission probability** ($0.1\%\text{ to }\sim 20\%$, lognormally skewed with rare hub neurons) via short-latency ($1\text{–}4\text{ ms}$) cross-correlogram (CCG) peaks.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP (Interneuron Plasticity Contrast)
+* **Short-Term Plasticity Filters Instead of Seconds-Long BTSP:**
+  * PYR$\rightarrow$INT synapses display rich **short-term depression (STD)** and **short-term facilitation (STF)** across presynaptic firing frequencies, rather than slow seconds-long potentiation.
+  * **Target- and input-specific heterogeneity:** A single divergent pyramidal cell can simultaneously form facilitating and depressing synapses onto different interneurons ($N = 30$ divergent PCs tested); conversely, a single interneuron receives mixed facilitating/depressing convergent inputs ($N = 39$ INs tested; e.g., an example IN with $21$ presynaptic inputs had $19$ depressing, $1$ facilitating, and $1$ mixed connection).
+  * **Postsynaptic timing & cooperativity:** Spike transmission is strongly gated by the **prior spike timing of the postsynaptic interneuron** and by **convergent synchrony** of pyramidal cell assemblies within gamma-scale ($\sim 8\text{–}30\text{ ms}$) windows.
+* **Laminar Micro-Architecture:** Neighboring pyramidal cells connect more strongly to interneurons, and **superficial CA1 pyramidal cells project more heavily to deep interneurons**.
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+* **Evidence Tier:** **Causally validated** spike-transmission inference using juxtacellular stimulation and $\mu$LED ChR2 optogenetics *in vivo*.
+* **Proposed Mechanism:** Rather than acting as uniform linear integrators or undergoing pyramidal-like BTSP, CA1 interneurons read out pyramidal assemblies through lognormally skewed hub architectures, sub-second STD/STF frequency filters, postsynaptic refractory/state history, and millisecond-scale assembly synchrony.
+
+---
+
+### 4.2 Hagger-Vaughan & Storm (2019) — *Frontiers in Cellular Neuroscience*
+
+#### 1. Citation & Verification
+* **Full Citation:** Hagger-Vaughan N, Storm JF (2019). "Synergy of Glutamatergic and Cholinergic Modulation Induces Plateau Potentials in Hippocampal OLM Interneurons." *Frontiers in Cellular Neuroscience* 13:508.
+* **Identifiers & URL:** DOI: `10.3389/fncel.2019.00508` | PMID: `31780902` | PMCID: `PMC6861217` | URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC6861217/
+* **Verification Scope:** Open-access *Frontiers* / PMC full text (`PMC6861217`) verified via `search_web`. Experimentally measures mouse CA1 OLM interneurons *in vitro*.
+
+#### 2. Experimental Preparation & Measurements
+* **Species & Cell Type:** Acute transverse hippocampal slices ($350\ \mu\text{m}$) from ***Chrna2-Cre* transgenic reporter mice** targeting CA1 **oriens-lacunosum moleculare (OLM) interneurons**.
+* **Recording & Pharmacology:** Whole-cell current-clamp recordings at near-physiological temperature measuring post-burst/post-pulse depolarizing plateau potentials and spontaneous firing.
+  * *Agonists:* **Muscarine** ($10\ \mu\text{M}$ standard; **$4\ \mu\text{M}$** low/subthreshold, $n = 8$); **t-ACPD** ($15\ \mu\text{M}$ standard; **$4\ \mu\text{M}$** low/subthreshold, $n = 8$); synergistic co-application (**$4\ \mu\text{M}$ muscarine $+ 4\ \mu\text{M}$ t-ACPD**, $n = 6\text{–}8$).
+  * *Antagonists/Blockers:* **MPEP** ($60\ \mu\text{M}$, mGluR5), **CPCCOEt** ($100\ \mu\text{M}$, mGluR1), **flufenamic acid (FFA)** ($50\ \mu\text{M}$, non-specific TRP blocker), **BAPTA** (intracellular $\text{Ca}^{2+}$ chelator), **$\text{Ni}^{2+}$**, and **nimodipine** (VGCCs).
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures Measured
+* **Yes—Interneurons DO exhibit plateau potentials**, but of a fundamentally different ionic and functional type than pyramidal BTSP plateaus!
+* Post-burst depolarizing **plateau potentials** in OLM cells lasted **several seconds** with post-pulse depolarizations averaging **$\sim 4.2\text{ mV}$** (muscarine) up to **$\sim 24.9\text{ mV}$** (t-ACPD, reduced to **$\sim 1.9\text{ mV}$** by $50\ \mu\text{M}$ FFA).
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+* **Mechanism Comparison (OLM Plateaus vs. Pyramidal BTSP Plateaus):**
+  * *Pyramidal BTSP plateaus:* Triggered by coincident EC3 + CA3 glutamatergic inputs activating **NMDARs and voltage-gated $\text{Ca}^{2+}$ channels** in distal/apical tufts, driving long-term synaptic weight plasticity (BTSP).
+  * *OLM interneuron plateaus:* Require **$G_q$-coupled neuromodulatory synergy** between **mAChRs** (medial septum cholinergic tone) and **Group I mGluRs** ($\text{mGluR}_1/\text{mGluR}_5$, local pyramidal glutamate). Subthreshold doses ($4\ \mu\text{M}$ each, ineffective alone) synergize to trigger full plateaus.
+  * *Ionic driver:* Mediated by **intracellular $\text{Ca}^{2+}$-dependent TRP/TRPC cation channels** (blocked by $50\ \mu\text{M}$ FFA, BAPTA, $\text{Ni}^{2+}$, nimodipine) rather than NMDAR plateau spikes.
+* **No Synaptic Plasticity Tested:** The study tested **only intrinsic excitability, plateau firing, and sustained spiking mode switches**—not LTP/LTD or BTSP-like synaptic weight changes.
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+* **Evidence Tier:** **Causally tested mechanistically** *in vitro* via receptor agonists/antagonists, TRP blockers, and $\text{Ca}^{2+}$ chelation/channel block.
+* **Proposed Mechanism:** OLM cells act as **cholinergic-glutamatergic coincidence detectors**. Coincident medial septal ACh and local network glutamate engage $G_q$-coupled signaling + spike-evoked $\text{Ca}^{2+}$ influx to open TRP/TRPC channels in a positive feedback loop, locking OLM cells into sustained seconds-long plateau firing that shifts distal dendritic inhibition in *stratum lacunosum-moleculare* (potentially gating EC3 inputs and pyramidal plateau/BTSP induction downstream!).
+
+---
+
+### 4.3 Hainmueller, Cazala, Huang & Bartos (2024) — *Nature Communications*
+
+#### 1. Citation & Verification
+* **Full Citation:** Hainmueller T, Cazala A, Huang LW, Bartos M (2024). "Subfield-specific interneuron circuits govern the hippocampal response to novelty in male mice." *Nature Communications* 15:714.
+* **Identifiers & URL:** DOI: `10.1038/s41467-024-44882-3` | PMID: `38267409` | PMCID: `PMC10808551` | URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC10808551/
+* **Verification Scope:** Open-access *Nature Communications* / PMC full text (`PMC10808551`) verified via `search_web` *(exact cell counts and $p$-values reside in Supplementary Table 1 and Source Data files)*. Experimentally measures mouse DG, CA3, and CA1 interneurons and DG granule cells *in vivo*.
+
+#### 2. Experimental Preparation & Measurements
+* **Species & Lines:** Adult male **PV-Cre** and **SOM-Cre** mice ($n \approx 8\text{–}12$ imaging cohorts per condition).
+* **Recordings & Behavioral Task:** Two-photon (**2P**) $\text{Ca}^{2+}$ imaging (GCaMP) in **DG, CA3, and CA1** during head-fixed **VR** navigation across **familiar** vs. **novel** environments.
+* **Causal Perturbations:** Cre-dependent **hM4Di DREADD + CNO** chemogenetic silencing of **DG PV-INs** vs. **DG SOM-INs** while imaging **dentate granule cells (GCs)** during familiar vs. novel context exposure.
+
+#### 3. BTSP / Plateau / Complex-Spike Signatures Measured
+* Does **not** measure dendritic plateau potentials or intracellular $V_m$ in interneurons or pyramidal cells. Measures **population $\text{Ca}^{2+}$ event rates**, **running-speed modulation**, **spatial tuning**, and **granule cell remapping / representational similarity** between familiar and novel VR tracks.
+
+#### 4. Nuances, Variations & Departures from Canonical BTSP
+* **Interneurons Exhibit Low Spatial Tuning & Distinct Novelty Plasticity/Dynamics:**
+  * Across hippocampal subfields, **PV-INs and SOM-INs exhibit very low spatial selectivity/tuning** compared to principal cells—they do not form sharp pyramidal-like BTSP place fields.
+  * **CA1 & CA3 Disinhibition During Novelty:** In both CA1 and CA3, **PV-INs and SOM-INs scale positively with running speed and *suppress/reduce* their activity upon exposure to a novel environment**, gradually settling as environments become familiar.
+  * **Opposing DG SOM-IN Novelty Activation:** In stark contrast, **DG SOM-INs** increase activity during rest and **robustly *increase* their activity in novel environments** (while DG PV-INs still decrease in novelty).
+* **Causal Dissociation in DG:**
+  * Silencing **DG PV-INs** primarily perturbed network activity in **familiar** contexts.
+  * Silencing **DG SOM-INs** **increased the similarity of granule cell representations between novel and familiar environments** (impairing orthogonalization / pattern separation).
+
+#### 5. Authors' Explanations vs. Empirical Illustration
+* **Evidence Tier:** Observational 2P $\text{Ca}^{2+}$ imaging across DG/CA3/CA1 + **causal chemogenetic DREADD silencing** in DG.
+* **Proposed Mechanism (Link to Pyramidal BTSP):** In **CA1 and CA3**, novelty-induced suppression of perisomatic (PV) and dendritic (SOM/OLM) inhibition creates a transient **disinhibitory window** that lowers the threshold for dendritic $\text{Ca}^{2+}$ spikes/plateau potentials and BTSP-mediated remapping in pyramidal neurons. Conversely, in the **DG**, elevated SOM-IN dendritic inhibition during novelty enforces sparse coding and pattern separation so novel contexts do not collapse onto familiar granule cell ensembles.
+
+---
+
+## Key Takeaways for BTSP Theory
+
+1. **Non-Plasticity & Non-CS Pathways to Place Fields:** Cohen et al. (2017) and Hsu et al. (2018) show that CA1 place fields frequently emerge from preexisting weak $V_m$ inhomogeneities without lap-1 complex spikes ($3/7$ novel epochs) and can be reversibly unmasked/silenced by small ($\sim 4\text{ mV}$) depolarization via **$I_{\text{NaP}}$** without synaptic weight changes.
+2. **Burst vs. Single-Spike Dissociation & Mandatory LTD:** Gao et al. (2021) prove that disrupting $Kcnq3$-mediated theta entrainment expands burst place fields while shrinking single-spike place fields, and Ashby et al. (2021) prove that blocking GluA2-endocytosis LTD accelerates Day 1 stabilization (by lap 2) at the cost of destroying cross-day memory maintenance.
+3. **Field-Autonomous Drift:** Chen et al. (2026) reveal that multi-field CA1 neurons ($>90\%$ of place cells) drift largely field-by-field ($\sim 5\%$ intra-cell coordination) according to a local history-dependent SFER rule, challenging purely somatic/whole-cell plasticity models over weeks-long timescales.
+4. **Interneuron Constraints & Disinhibitory Gating:** Hippocampal interneurons do *not* mirror pyramidal BTSP: they exhibit fast STD/STF assembly filters (English et al., 2017), $G_q$-coupled mAChR/mGluR-TRP intrinsic plateau switching in OLM cells (Hagger-Vaughan & Storm, 2019), and subfield-specific novelty suppression in CA1/CA3 PV/SOM cells (Hainmueller et al., 2024) that gates dendritic excitability and BTSP in principal neurons.

@@ -1,0 +1,189 @@
+---
+title: "Dossier 04: Preexisting Circuit Constraints, Failed Inductions, and Intrinsic Propensity Challenges to Unconstrained Canonical BTSP"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+This dossier analyzes three experimental hippocampal studies that challenge an unconstrained, "blank-slate" view of Behavioral Timescale Synaptic Plasticity (BTSP) by demonstrating that: (1) optogenetic depolarization fails to write arbitrary place fields at the stimulation site and instead unmasks preexisting network-constrained dynamics (McKenzie et al., 2021); (2) even direct single-cell juxtacellular current injection evoking spiking or complex-spike bursts fails to induce or remap place fields in the majority of stimulated CA1/CA3 neurons (Diamantaki et al., 2018); and (3) individual CA1 neurons possess a stable, cell-intrinsic "field propensity" spanning ~10-fold across neighboring cells and conserved over months and contexts, constraining which cells remain silent vs. repeatedly form fields across novelty and reward (Lee et al., 2020).
+
+---
+
+## Summary Comparison Table
+
+| Dimension | McKenzie et al. (2021) | Diamantaki et al. (2018) | Lee et al. (2020) |
+| :--- | :--- | :--- | :--- |
+| **Species & Region** | Mouse dorsal CA1 (PYR & putative INT) | Mouse dorsal CA1 & CA3 principal cells | Mouse dorsal CA1 pyramidal cells |
+| **Behavior** | 1.2 m linear track (water reward at ends) + homecage sleep (REST1/REST2) | Freely moving open-field exploration | Virtual reality (VR) linear tracks (varying contexts & reward contingencies) |
+| **Recording / Manipulation** | $\mu$LED silicon probes in CaMKII$\alpha$-Cre::Ai32 mice (1-s half-sine blue light at fixed track zone) | Head-mounted single-cell juxtacellular recording & current-pulse stimulation | Longitudinal 2P Ca$^{2+}$ imaging (GCaMP6f) over months + intracellular whole-cell recordings |
+| **Success vs. Failure Rate** | **12.3%** ($84$ cells) of stimulated PYR remapped; **10.3%** ($44$ cells) of non-stimulated PYR remapped; **~87.7%** did not remap despite **84.0%** ($N=631$ on shank) increasing rate during light | **38.1%** ($16/42$) overall plasticity (**7/22 [31.8%]** silent cells gained a field; **9/20 [45.0%]** active cells remapped); **61.9%** ($26/42$) failed to form/remap | Heavy-tailed Gamma-Poisson field propensity (~10-fold neighbor variation); low-propensity cells persistently silent across novel environments & reward |
+| **Core Challenge to Canonical BTSP** | Induced fields are **not** clustered at the stimulation zone; instead, preexisting baseline firing, REST1 ripple coactivity, and GLM peer-prediction weights predict future field location; PYR–INT coupling reorganizes | Identical juxtacellular stimulation often fails (~68% of silent cells, 55% of active cells); **3/26** failed cells still fired complex spikes; **5/16** plastic cells lacked detected complex spikes | Intrinsic cellular excitability / propensity acts as a conserved cell-wide gate over months, determining plateau/plasticity probability rather than uniform blank-slate recruitment |
+
+---
+
+## Paper 1: McKenzie et al. (2021)
+
+### 1. Citation & Verification
+- **Authors:** Sam McKenzie, Roman Huszár, Daniel F. English, Kanghwan Kim, Frederik Christensen, Euisik Yoon, György Buzsáki
+- **Year:** 2021
+- **Title:** Preexisting hippocampal network dynamics constrain optogenetically induced place fields
+- **Journal:** *Neuron*, 109(6):1040–1054.e7 (Published online Feb 3, 2021; print March 17, 2021)
+- **Identifiers:**
+  - **PMID:** `33539763`
+  - **PMCID:** `PMC8095399`
+  - **Verified DOI:** `10.1016/j.neuron.2021.01.011` *(Note on prompt verification: the prompt cited `10.1016/j.neuron.2020.12.025`, which resolves to an unrelated *Neuron* paper by Mosher et al., 2021 on human subthalamic nucleus neurons; the true DOI for McKenzie et al., 2021 is `10.1016/j.neuron.2021.01.011`.)*
+  - **URL:** https://pmc.ncbi.nlm.nih.gov/articles/PMC8095399/
+- **Verification Basis:** Full-text open-access article verified via PubMed Central (`PMC8095399`) via `search_web`.
+- **Hippocampal Experimental Classification:** **Yes** — experimentally records and optogenetically perturbs dorsal CA1 pyramidal cells and local interneurons in freely moving mice.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Genetics:** $N = 5$ adult transgenic CaMKII$\alpha$-Cre::Ai32 mice expressing Channelrhodopsin-2 (ChR2) in excitatory pyramidal neurons.
+- **Behavioral Task:** Mice ran back and forth on a **1.2-meter linear track** for water rewards at each end. Standard sessions consisted of homecage pre-experience sleep (**REST1**), a morning track session (**RUN1**, 25–30 trials), post-experience homecage rest (**REST2**), and an afternoon/evening track session (**RUN2**, 25 trials). Control sessions used identical track/rest structure and calibration pulses without track-triggered $\mu$LED illumination.
+- **Region & Cell Types:** Dorsal CA1 pyramidal neurons ($N = 631$ total pyramidal cells on the stimulated shank; $N = 529$ pyramidal cells simultaneously recorded on non-stimulated neighboring shanks) and local putative inhibitory interneurons (fast-spiking and regular-spiking classes separated from pyramidal cells via $k$-means clustering [$k=2$] on spike waveform features).
+- **Recording & Perturbation Techniques:** High-density silicon probes integrated with focal micro-LEDs ($\mu$LEDs) allowing spatially localized optical depolarization of small CA1 pyramidal cohorts on a single shank. Breaking an infrared beam at a fixed track location triggered a **1-second half-sine blue light pulse** calibrated to evoke physiological peak place-field firing rates.
+- **Remapping Quantification:** Log-likelihood (LL) difference/ratio comparing single-cell spike trains against pre-stimulation vs. post-stimulation place-field templates, supplemented by trial-by-trial Pearson rate-map correlations.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Physiological Bursting / Complex Spikes:** The authors report that the first pass through a newly formed/remapped place field was characterized by high-frequency **bursting** (inter-spike intervals of $\sim 5\text{–}7\text{ ms}$, the extracellular signature of complex spike bursts associated with dendritic plateau potentials).
+- **Optogenetic Depolarization Mimicking Instructive Drive:** The 1-s half-sine $\mu$LED pulse was explicitly designed to test whether artificial depolarization of CA1 pyramidal cells at a fixed spatial location—analogous to plateau-driven induction in Bittner et al. (2015, 2017)—imprints arbitrary new place fields at the stimulation zone.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Signatures / Depolarization WITHOUT Learning (~87.7% failure to remap):**
+  - Although **84.0%** of neurons on the stimulated shank ($N = 631$ total) showed a numerical firing rate increase above baseline during light pulses, only **12.3%** of evaluated stimulated pyramidal cells ($N = 84$ neurons) met the remapping criterion. Thus, **~87.7%** of stimulated pyramidal cells failed to stably remap or form a new place field despite direct ChR2 depolarization during track running.
+  - Even among neurons that did remap, post-stimulation vs. RUN2 place-field correlation stability had a median of **$0.75 \pm 0.03$**, which was significantly lower than in control sessions ($p < 10^{-5}$), indicating reduced long-term stability relative to naturally established maps.
+- **Non-Canonical Locus of Learning (Fields Do NOT Cluster at the Stimulation Site):**
+  - In stark contrast to canonical BTSP—where a plateau potential induces a place field anchored immediately around (and slightly backward from) the plateau location—post-stimulation place fields of remapping CA1 neurons were **not clustered around the stimulation zone** on the track (Figure 2C–F): *"Further, for CA1 neurons that 'remapped' (see STAR Methods), the locations of the place fields post-stimulation were not clustered around the stimulation zone on the track (Figure 2C–F), showing a reorganization of the place representation, at least within the small volume of the recorded CA1 circuit."*
+  - Novel place fields appeared and preexisting fields disappeared **both inside and outside** the stimulation zone.
+  - Moreover, **10.3%** ($N = 44$ neurons) of **non-stimulated** pyramidal cells on neighboring shanks also remapped without receiving direct optical depolarization ("learning/remapping without direct cell-autonomous stimulation").
+  - The full text does not report a canonical trial-to-trial **backward COM shift** tied to the optogenetic stimulation site; instead, remapping occurred broadly across the track and forward across post-stimulation epochs.
+- **Preexisting Subthreshold Firing & Network Coactivity Predict the Locus of Learning:**
+  - Future remapped place fields emerged preferentially at track locations where the neuron **already exhibited sparse, weak elevated firing** above its out-of-field median baseline prior to stimulation ("dormant" or subthreshold fields).
+  - Using a RUSBoost binary classifier on pre-stimulation trial-by-trial firing rate and burst proportion, future place-field locations could be predicted significantly above chance in **78.9%** of remapping neurons (Figure 4D).
+  - Using a GLM "peer prediction" model trained on **REST1** (pre-experience sleep/rest), cell pairs that later remapped to nearby locations ($\le 5\text{ cm}$ apart, $N = 200$ pairs) already exhibited significantly higher REST1 peer-prediction weights (median **$0.19 \pm 0.007$**) than pairs whose post-stimulation fields were $> 5\text{ cm}$ apart ($N = 2,098$ pairs, median **$0.11 \pm 0.01$**, $p < 10^{-5}$; Figure 4G). Pairwise REST1 sharp-wave ripple (SPW-R) coactivity likewise predicted post-stimulation spatial proximity.
+  - Remapped neurons achieved a median spatial information score of **$4.94 \pm 0.12$ bits** post-stimulation, higher than stable non-remapped neighbors (**$4.53 \pm 0.10$ bits**, $p = 0.002$) and comparable to control session place cells (**$5.09 \pm 0.17$ bits**, $p = 0.49$).
+- **Circuit Plasticity Involves Interneurons (PYR–INT Coupling & Ripple Recruitment):**
+  - During post-experience sleep (**REST2**), directly stimulated pyramidal cells on the targeted shank did **not** show a net increase in SPW-R recruitment percentage relative to REST1/controls (Figure 5), whereas **local inhibitory interneurons on the stimulated shank significantly increased their SPW-R recruitment** in REST2.
+  - Directional spike transmission (GLM / cross-correlograms) between pyramidal cells and interneurons (**PYR–INT pairs**, Figure 6) underwent persistent, coordinated reorganization across sleep ("synapsembles").
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirically Illustrated:**
+  - Low fraction of stimulated cells remapping (12.3%) despite 84.0% responding to light; parallel remapping in 10.3% of unstimulated neighbors.
+  - Spatial decoupling between stimulation zone and remapped field locations (fields not clustered at stimulation zone).
+  - Predictive power of pre-stimulation sparse firing/bursting (78.9% of remapping cells), REST1 peer-prediction weights, and REST1 SPW-R coactivity.
+  - Post-stimulation increases in interneuron SPW-R recruitment and PYR–INT spike-transmission reorganization.
+- **Proposed Mechanism & Contrast with Canonical BTSP (Discussion / Interpretation):**
+  - Buzsáki and colleagues contrast "outside-in" / "blank-slate" plasticity interpretations of Bittner et al. (2015, 2017)—where dendritic plateau potentials arbitrarily stamp new fields onto silent synapses—with an **"inside-out" preconfigured network model**.
+  - They propose that CA1 operates on a pre-existing, skewed synaptic weight backbone and preconfigured cell assemblies (evidenced by REST1 ripple coactivity and peer prediction). Focal optogenetic depolarization acts primarily to **unmask dormant, subthreshold place fields** already embedded in the network, while simultaneously perturbing **recurrent and lateral feedback inhibition** (PYR–INT coupling). Because inhibitory restructuring redistributes excitation/inhibition across the local recurrent network, remapping propagates non-locally and settles onto pre-existing network attractors rather than pinning exclusively to the physical stimulation coordinate.
+  - *Caveat on perturbation vs. causal test:* While optogenetic stimulation is a causal circuit perturbation demonstrating that depolarization *does* induce remapping constrained by preexisting dynamics, the specific link to PYR–INT coupling as the causal router of non-local remapping is empirically correlated/inferred rather than isolated via interneuron-subtype-specific silencing.
+
+---
+
+## Paper 2: Diamantaki et al. (2018)
+
+### 1. Citation & Verification
+- **Authors:** Maria Diamantaki, Stefano Coletta, Khaled Nasr, Roxana Zeraati, Yuting Zhang, Peter König, Patricia Preston-Ferrer, Andrea Burgalossi
+- **Year:** 2018
+- **Title:** Manipulating Hippocampal Place Cell Activity by Single-Cell Stimulation in Freely Moving Mice
+- **Journal:** *Cell Reports*, 23(1):32–38 (April 3, 2018)
+- **Identifiers:**
+  - **PMID:** `29617670`
+  - **DOI:** `10.1016/j.celrep.2018.03.031`
+  - **PMCID:** None (Cell Reports open-access article; full XML not hosted on PMC).
+- **Verification Basis:** PubMed abstract (`nih.gov`) plus web-verified quantitative details from full-text snippets indexed via ResearchGate and academic summaries (`ucsd.edu`, `burgalossilab.com`). Explicit note: exact open-field arena dimensions, exact pulse train durations/frequencies, and separate CA1 vs. CA3 success-rate tallies were not available verbatim in open snippets and are flagged accordingly.
+- **Hippocampal Experimental Classification:** **Yes** — experimentally records and stimulates single CA1 and CA3 principal neurons in freely moving mice.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Behavior:** Freely moving mice exploring an open-field arena (two-dimensional spatial exploration; exact box dimensions unavailable in open snippets, typically ~50 × 50 cm in this lab's free-foraging setup).
+- **Region & Cell Types:** **$N = 42$ juxtacellularly stimulated hippocampal pyramidal neurons** pooled across dorsal **CA1** ($n = 21$) and **CA3** ($n = 21$). Baseline spatial classification before stimulation: **$22$ silent cells** (no pre-existing place field) and **$20$ active place cells** (with pre-existing place fields).
+- **Recording & Perturbation Techniques:** Head-mounted microdrive enabling **in vivo juxtacellular recording and single-cell current injection** in freely moving mice. Current pulses (on the scale of $\sim 1\text{–}10\text{ nA}$ depending on juxtacellular coupling resistance) were delivered at a targeted spatial location to evoke artificial spike trains and/or complex-spike bursts.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Complex Spikes as Plasticity Predictor:** Juxtacellular recordings resolved somatic **complex spikes** (high-frequency spike bursts with characteristic amplitude decrement, the extracellular correlate of dendritic Ca$^{2+}$/plateau potentials).
+- **Single-Cell Stimulation Paradigm:** Artificially evoking firing at a chosen location in an open field parallels single-cell depolarization paradigms (Lee et al., 2012; Bittner et al., 2015, 2017) to test whether single-cell bursting suffices to create *de novo* place fields in silent cells or remap active place cells to the stimulated locus.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+- **High Failure Rate Despite Single-Cell Burst/Spike Stimulation ("Signatures / Depolarization Without Learning"):**
+  - Across all stimulated hippocampal neurons ($N = 42$), stimulation successfully induced a *de novo* place field or remapped an existing place field in only **16 / 42 cells (38.1%)**, whereas **26 / 42 cells (61.9%) failed** to show spatial plasticity despite receiving single-cell juxtacellular stimulation:
+    - **Silent cells ($n = 22$):** **7 / 22 (31.8%, ~32%)** successfully formed a *de novo* place field at the stimulation site; **15 / 22 (68.2%, ~68%) failed** to form a place field.
+    - **Active place cells ($n = 20$):** **9 / 20 (45.0%)** successfully remapped their place field to the stimulation location (suppressing their original field); **11 / 20 (55.0%) failed** to remap.
+  - **Complex Spikes WITHOUT Learning:** Complex spikes were strongly associated with plasticity—observed in **11 / 16 (68.75%)** successful cells vs. **3 / 26 (11.5%)** non-plastic cells—yet **3 / 26 (11.5%) of failed cells still exhibited complex spikes during stimulation without forming or remapping a place field**. Thus, even somatic complex-spike bursts do not guarantee place-field induction.
+- **Learning WITHOUT Detected Canonical Complex-Spike Signatures:**
+  - Conversely, **5 / 16 (31.25%)** of cells that *did* form or remap a place field did so **without** detected complex spikes during stimulation (though juxtacellular somatic recording cannot rule out subthreshold dendritic plateau potentials that failed to trigger full somatic complex spikes).
+- **Competitive Map Reorganization (Depotentiation/Suppression of Old Fields):**
+  - When stimulation succeeded in active place cells ($9/20$), shifting the field to the new stimulation location **simultaneously suppressed the pre-existing place field** elsewhere in the arena, indicating competitive/homeostatic map dynamics rather than purely additive field insertion.
+- **CA1 vs. CA3 Equivalence:**
+  - The authors reported no significant effect of anatomical subfield (CA1 [$n=21$] vs. CA3 [$n=21$]) on stimulation outcomes in the pooled dataset (separate CA1 vs. CA3 induction percentages are not disaggregated in available open snippets).
+- **Backward Shift:**
+  - Conducted in 2D open-field foraging rather than directional 1D linear-track running; canonical 1D backward COM shift was not reported as a primary feature.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirically Illustrated:**
+  - Exact success vs. failure counts ($7/22$ silent, $9/20$ active; $16/42$ total plastic vs. $26/42$ failed).
+  - Statistical enrichment of complex spikes in plastic cells ($11/16$ vs. $3/26$) alongside incomplete necessity/sufficiency ($3/26$ complex spikes without plasticity; $5/16$ plasticity without detected complex spikes).
+  - Concurrent suppression of prior place fields upon out-of-field induction in active place cells.
+- **Proposed Explanations (Discussion / Interpretation):**
+  - **Requirement for Calcium-Dependent Complex Spikes / Dendritic Plateaus:** The authors emphasize that simple tonic spiking is largely ineffective and that evoking broad, calcium-dependent **complex spikes** (analogous to dendritic plateau potentials in Bittner et al., 2015, 2017) is the primary driver of plasticity; failures occur when juxtacellular current fails to recruit dendritic plateau/burst mechanisms.
+  - **Competitive Network & Pre-existing Connectivity Constraints:** To explain both variability/failures (including the 3/26 complex-spike failures) and the suppression of original place fields during remapping, the authors invoke **competitive place-cell dynamics** and local network/inhibitory constraints, suggesting that artificial depolarization must tap into sufficient pre-existing spatial inputs and overcome local network competition to stabilize a field.
+  - *Methodological note:* Explanations of why $3/26$ complex-spike cells failed or how original fields are suppressed are proposed/interpreted in Discussion rather than tested via intracellular dendritic recordings or inhibitory perturbations.
+
+---
+
+## Paper 3: Lee et al. (2020)
+
+### 1. Citation & Verification
+- **Authors:** Jae Sung Lee, John J. Briguglio, Jeremy D. Cohen, Sandro Romani, Albert K. Lee
+- **Year:** 2020
+- **Title:** The Statistical Structure of the Hippocampal Code for Space as a Function of Time, Context, and Value
+- **Journal:** *Cell*, 183(3):620–635.e22 (Epub Oct 8, 2020; Print Oct 29, 2020)
+- **Identifiers:**
+  - **PMID:** `33035454`
+  - **DOI:** `10.1016/j.cell.2020.09.024`
+  - **Preprint DOI:** `10.1101/612711` (bioRxiv, 2019)
+  - **PMCID:** None (Elsevier *Cell* article without PMC open-access XML).
+- **Verification Basis:** PubMed abstract, Janelia Research Campus summary, bioRxiv metadata (`10.1101/612711`), and citing peer-reviewed literature (`pnas.org`, `elifesciences.org`, `arxiv.org`, `nih.gov`) via `search_web`. *Explicit transparency note:* Because the full Elsevier text and supplementary tables were not directly accessible as open XML, exact cohort totals (mouse $N$, total ROI $N$, exact Gamma shape/scale parameters $\alpha, \beta$, and exact intracellular membrane parameter values) are not reported here to avoid fabrication.
+- **Hippocampal Experimental Classification:** **Yes** — experimentally measures dorsal CA1 pyramidal neurons in mice via longitudinal 2P Ca$^{2+}$ imaging and intracellular whole-cell recordings.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Behavior:** Mice navigating large virtual reality (VR) linear tracks/environments (including ~2-meter and extended multi-meter VR corridors) across different contexts, familiar/novel experiences, and varying reward/value contingencies.
+- **Region & Cell Types:** Dorsal hippocampal CA1 pyramidal cells.
+- **Recording & Perturbation Techniques:**
+  - **Longitudinal Two-Photon (2P) Ca$^{2+}$ Imaging:** GCaMP6f imaging tracking the same individual CA1 pyramidal cells across multiple distinct environments and across **months**.
+  - **Intracellular Whole-Cell Patch-Clamp Recordings:** Used to measure intrinsic cellular excitability and input-output properties (spike threshold / gain / membrane properties) in relation to functional place-field propensity.
+  - **Probabilistic Modeling:** Unified Gamma-Poisson statistical model of place-field counts across space, time, context, and reward value.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Indirect / Mechanistic Link via Excitability & Field Formation Rate:** While Lee et al. (2020) primarily measure population-level place-field formation rates (via 2P Ca$^{2+}$ imaging) and intrinsic cellular excitability (via whole-cell recordings), their framework directly addresses the substrate on which BTSP operates: the cellular probability of crossing threshold to fire dendritic plateau potentials / form place fields per unit of space and reward.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Cell-Intrinsic "Field Propensity" Constrains Plasticity (Persistent Silent Cells vs. Multi-Field Cells):**
+  - Contrary to an unconstrained BTSP model in which every CA1 pyramidal cell is an equipotent blank slate that forms a place field whenever a plateau potential occurs (and in which novel environments or rewards randomly recruit new cells uniformly), Lee et al. (2020) show that CA1 neurons differ dramatically and stably in their **field propensity**—the expected number of place fields formed per unit of space.
+  - **~10-Fold Neighbor Variation ("Salt-and-Pepper" Organization):** Field propensity varies **~10-fold** even between immediately adjacent CA1 pyramidal cells in a salt-and-pepper anatomical arrangement, challenging simple coarse anatomical sublayer dichotomies as the sole explanation.
+  - **Gamma-Poisson Statistical Structure:** Across the CA1 population, individual cell propensities ($\lambda_i$ or $\nu_i$) follow a **highly skewed Gamma distribution**, and the number of place fields expressed by a cell along a track of length $L$ follows a **Poisson process** with rate proportional to its intrinsic propensity (yielding a **Negative Binomial** distribution of field counts across the population).
+  - **Conserved Over Months, Contexts, and Reward:** An individual cell's propensity is remarkably stable across distinct environments and over **months**. Consequently:
+    - **Low-propensity ("silent") cells** sit in the low tail of the Gamma distribution and repeatedly fail to form place fields even across novel environments and reward changes.
+    - **High-propensity cells** repeatedly form multiple place fields across environments and also disproportionately express **reward-related / goal-clustered activity** (predicting value coding without requiring a separate dedicated "reward cell" class).
+- **Relationship to Excitability & BTSP Modeling:**
+  - Intracellular recordings linked higher field propensity directly to higher **intrinsic cellular excitability**.
+  - *Modeling distinction (verified from literature):* In Lee et al. (2020) itself, the authors formulate a **unified probabilistic (Gamma-Poisson) statistical model** in which a conserved cell-intrinsic propensity governs field-formation rate across space, time, context, and reward—rather than simulating a full biophysical synaptic-weight BTSP equation. In subsequent/companion Janelia work (e.g., Milstein, Li, Bittner, Romani, & Magee, 2021, *eLife*), this empirical propensity constraint directly informs how BTSP (plateau-driven bidirectional plasticity) interacts with cell-specific plateau/excitability thresholds to explain why silent cells stay silent and high-propensity cells rapidly turn over and tile space/reward.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirically Illustrated:**
+  - Broad, heavy-tailed heterogeneity of place-field counts across CA1 neurons fitting a Gamma-Poisson process (~10-fold neighbor variation in a salt-and-pepper layout).
+  - Conservation of cell-specific field propensity across environments, over months, and across reward/value manipulations (predicting goal/reward-related activity).
+  - Direct physiological correlation between functional field propensity and **intrinsic cellular excitability** measured via intracellular whole-cell recordings.
+- **Computational Modeling:**
+  - Formalized as a unified **Gamma-Poisson probabilistic model** parameterized by cell-specific propensity, unifying sparse-to-dense spatial codes, remapping statistics, temporal stability, and reward coding under one latent cellular variable.
+- **Proposed Biological Origins & Interaction with BTSP (Discussion / Synthesis):**
+  - Lee et al. propose that stable, cell-specific propensity likely arises from persistent **developmental, transcriptional, morphological, or anatomical differences** that set each neuron's intrinsic excitability and synaptic/dendritic integration gain.
+  - In the context of BTSP, fixed intrinsic excitability acts as a **cell-wide upstream gate on plateau probability**: low-propensity cells rarely reach the dendritic/somatic threshold needed to trigger plateau potentials or stabilize BTSP-potentiated inputs, keeping them silent even during novelty or reward; high-propensity cells readily cross threshold to trigger plateaus and form fields across contexts and around rewards.
+  - *Causal test note:* The paper establishes correlational and intracellular physiological links (excitability $\leftrightarrow$ propensity) and predictive statistical modeling across months, rather than genetically or optogenetically clamping intrinsic excitability over months to test whether propensity shifts causally.
+
+---
+
+## Cross-Paper Synthesis: How These Three Studies Constrain Canonical BTSP
+
+Taken together, McKenzie et al. (2021), Diamantaki et al. (2018), and Lee et al. (2020) reveal three converging levels of constraint on canonical single-trial BTSP:
+
+1. **Circuit & Preconfigured Network Constraint (McKenzie et al., 2021):** Even when ChR2 depolarization drives physiological firing rates on a linear track, **~87.7%** of stimulated CA1 pyramidal cells fail to remap, and the **12.3%** that do remap do **not** anchor fields at the stimulation site. Instead, preexisting subthreshold firing, REST1 ripple coactivity, and PYR–INT inhibitory coupling dictate where fields emerge—meaning instructive depolarization primarily **unmasks** preexisting circuit structure rather than freely writing arbitrary fields.
+2. **Single-Cell Induction Failure & Complex-Spike Non-Sufficiency (Diamantaki et al., 2018):** Even with direct single-cell juxtacellular current injection in freely moving mice, **68.2% (15/22)** of silent cells and **55.0% (11/20)** of active place cells fail to form or remap a place field, including **3/26** failed cells that fired somatic complex spikes—while **5/16** successful cells lacked detected complex spikes, and successful remapping actively suppressed original fields. Thus, somatic complex-spike bursts are neither strictly sufficient nor always detectable when plasticity occurs, and map changes are constrained by competitive circuit dynamics.
+3. **Cell-Intrinsic Excitability / Propensity Constraint (Lee et al., 2020):** Over months and across novel contexts and reward contingencies, CA1 pyramidal cells do not have uniform plastic potential. A conserved, ~10-fold heterogeneous **field propensity** (Gamma-Poisson) rooted in intrinsic excitability determines which neurons remain persistently silent vs. repeatedly form spatial and reward-related fields, setting an intrinsic cell-specific ceiling/gate on how often BTSP can recruit any given neuron.

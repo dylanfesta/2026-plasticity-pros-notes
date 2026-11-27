@@ -1,0 +1,197 @@
+---
+title: "Dossier 05: Inhibitory Microcircuit Gating of BTSP and Hippocampal Representations (Rolotti, Campbell/OLM, Neubrandt & Dhanerawala/VIP)"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+**Scope & Verification Note**: This dossier analyzes four primary experimental studies (plus one companion *Neuron* paper by Rolotti et al., 2022) examining how local inhibitory and disinhibitory microcircuits gate Behavioral Timescale Synaptic Plasticity (BTSP), dendritic plateau generation, place field formation, and goal/novelty remapping in dorsal hippocampal area CA1. Verification relied on:
+- Local full-text review context: `Wilmerding_2026_PMC13587816.txt` (lines 85–98, citing Rolotti et al., 2022; Campbell et al., 2026; Neubrandt et al., 2025).
+- Open-access full-text extracts via web search from PMC (`PMC8897257` for Rolotti et al., 2022) and bioRxiv (`10.64898/2025.12.21.695825` for Campbell et al., 2025; `10.1101/2025.02.01.636072` for Neubrandt et al., 2025).
+- PubMed abstract/metadata (`PMID: 42612640`) and institutional summary (`wustl.edu`) for Dhanerawala et al. (2026), whose *Current Biology* full text is paywalled (exact opsin identities, figure numbers, and any Discussion-level mentions of BTSP in Dhanerawala et al. are explicitly flagged as unavailable in open text).
+
+---
+
+## Executive Synthesis: How Local Inhibition & Disinhibition Gate BTSP
+
+Canonical single-cell BTSP models treat dendritic $\mathrm{Ca}^{2+}$ plateau potentials—driven by coincident CA3 input and entorhinal cortex layer 3 (EC3) instructive drive—as the sufficient trigger for one-shot place field formation. Together, these papers demonstrate that **local CA1 inhibitory microcircuits act as multi-layered, dynamic gatekeepers** that determine whether excitatory/instructive drive actually produces a plateau and stable plasticity:
+
+1. **Ensemble Sparsity & Lateral/Feedback Braking (Rolotti et al., 2022)**: Strong optogenetic depolarization of an *individual* CA1 pyramidal cell (CA1PC) reliably induces a BTSP-like place field (**77.8%** success), whereas co-activating a *population* of CA1PCs recruits proportional **local feedback inhibition** that suppresses induction across most stimulated cells (dropping to **42.6%** in small 2P multi-cell groups and **no net SZ bias** in medium-density widefield groups, or epileptiform shutdown at high density). Chemogenetic/optogenetic silencing of local GABAergic interneurons rescues large-ensemble one-shot place field induction (**34 ± 8%**) and enhances spatial reward learning. This is a direct causal demonstration of **depolarizing/spiking drive WITHOUT learning** due to recruited feedback inhibition.
+2. **Learning-Dependent Apical-Tuft Braking (Campbell et al., 2025/2026)**: Persistent EC3 instructive signals stop inducing new BTSP place fields late in learning because **$\text{Chrna2}^\alpha$-positive OLM interneurons** exhibit learning-dependent reorganization—increasing activity and shifting peak firing toward behaviorally salient/reward locations (**73.7%** shift closer by **$13.3 \pm 3.1\text{ cm}$**). Activating OLM interneurons early blocks BTSP, whereas silencing OLM interneurons late re-opens BTSP and plateau-mediated place field formation.
+3. **Novelty-Triggered Transient Disinhibition (Neubrandt et al., 2025)**: Entering a novel environment drives a **transient surge in VIP+ interneurons** (**85/149, ~57%** positively modulated, decaying exponentially), which disinhibits CA1PC dendrites (via suppression of dendrite-targeting interneurons such as OLM/bistratified cells) to open a temporal BTSP/remapping window. Silencing VIP cells (`ArchT`) slows place field formation >4-fold ($\tau = 24.51$ vs. $5.91$ trials), while hyperactivating them (`ChrimsonR`) accelerates formation ($\tau = 2.76$ trials) yet *both* manipulations impair novel reward-seeking behavior—proving that transient, bounded disinhibition is required.
+4. **Dissociation of Reward vs. Spatial Map Plasticity (Dhanerawala et al., 2026)**: In a VR reward-translocation task, VIP+ interneuron activity selectively controls the formation and stability of **reward cells** (goal-distance coding) and goal-directed behavior while leaving baseline spatial **place cells** and spatial decoding intact—indicating circuit-level separation between VIP-gated goal remapping and the spatial scaffold.
+
+| Study | Microcircuit Node | Experimental Perturbation | Effect on BTSP / Place Field Plasticity | Causal Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Rolotti et al. (2022)** | Broad local CA1 GABAergic interneurons | `h56D-hM4Di` + CNO; `Arch` silencing during `ChRmine` CA1PC co-activation | Rescues failed population induction (to **34 ± 8%**); enhances 24-h goal learning | **Causally tested** |
+| **Campbell et al. (2025/2026)** | $\text{Chrna2}^\alpha$ OLM interneurons (apical tuft) | `ReaChR` activation (early); `Arch` silencing (late) | Early activation suppresses BTSP/plateaus; late silencing re-opens BTSP despite persistent EC3 signal | **Causally tested** |
+| **Neubrandt et al. (2025)** | VIP+ disinhibitory interneurons (novelty) | `ArchT` silencing; `ChrimsonR` activation during novel VR entry | `ArchT` delays PF formation ($\tau = 24.51$ vs $5.91$ trials); `ChrimsonR` accelerates ($\tau = 2.76$); both impair novel reward-seeking | **Causally tested** |
+| **Dhanerawala et al. (2026)** | VIP+ interneurons (reward translocation) | Optogenetic inhibition & activation during hidden reward shifts | Bidirectionally controls **reward cell** count & goal behavior while sparing baseline spatial place cells | **Causally tested** (reward vs. space; BTSP not in abstract) |
+
+---
+
+## Paper 1: Rolotti et al. (2022) — Local Feedback Inhibition Controls Ensemble BTSP
+
+### 1. Citation & Verification
+- **Primary Paper**: Rolotti SV, Ahmed MS, Szoboszlay M, Geiller T, Negrean A, Blockus H, Gonzalez KC, Sparks FT, Solis Canales AS, Tuttman AL, Peterka DS, Zemelman BV, Polleux F, Losonczy A (2022). "Local feedback inhibition tightly controls rapid formation of hippocampal place fields." *Neuron* 110(5):783–794.e6. DOI: `10.1016/j.neuron.2021.12.003`. PMID: `34990571`. PMCID: `PMC8897257`. URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC8897257/
+- **Companion Paper**: Rolotti SV, Blockus H, Sparks FT, Priestley JB, Losonczy A (2022). "Reorganization of CA1 dendritic dynamics by hippocampal sharp-wave ripples during learning." *Neuron* 110(6):977–991.e4. PMID: `35041805`. URL: https://pubmed.ncbi.nlm.nih.gov/35041805/
+- **Verification Basis**: Open-access PMC text snippets (`PMC8897257`) + PubMed abstract (`35041805`) + `Wilmerding_2026_PMC13587816.txt` (line 91).
+- **Experimental Classification**: Experimental *in vivo* dorsal hippocampal CA1 study in mice.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Task**: Head-fixed mice navigating virtual reality (VR) / linear treadmill environments, including spatial goal/reward association learning tasks.
+- **Region & Cell Types**: Dorsal hippocampal CA1 pyramidal cells (CA1PCs) and local GABAergic interneurons (including *stratum oriens* interneurons imaged via 2P $\mathrm{Ca}^{2+}$ imaging).
+- **Recording & Perturbation Techniques**:
+  - **All-optical 2-photon $\mathrm{Ca}^{2+}$ imaging & photostimulation**: GCaMP6f/GCaMP7b imaging paired with red-shifted excitatory opsin **ChRmine** expressed in CA1PCs (with tamoxifen titration to vary expression sparsity, and **VGAT-Flp** intersectional controls to prevent direct opsin expression/stimulation in interneurons).
+  - **Single-cell & Multi-cell 2P stimulation vs. Widefield LED stimulation**: Targeted 2P spiraling/holographic stimulation of isolated single cells or small multi-cell groups vs. widefield optogenetic co-activation of larger subpopulations at a defined spatial stimulation zone (SZ).
+  - **Interneuron Silencing**: Chemogenetic silencing using interneuron-specific inhibitory DREADD (**h56D-GiDREADD / hM4Di** + CNO), and optogenetic silencing using **Archaerhodopsin-3 (Arch)** via an intersectional viral strategy (`ChRmine + Arch` vs. `ChRmine-only` controls) in behavioral goal-learning experiments.
+  - **Companion Paper (`PMID: 35041805`)**: Longitudinal 2P $\mathrm{Ca}^{2+}$ imaging of CA1PC somata and basal dendrites + simultaneous LFP recordings of sharp-wave ripples (SWRs) during immobility and goal learning.
+
+### 3. BTSP / Plateau Signatures Measured or Induced
+- Optogenetic place field induction (`opto-PFi`) in single or sparse CA1PCs at an SZ reproduced canonical BTSP signatures:
+  - Rapid (single/few-lap) emergence of spatially tuned firing fields near the SZ.
+  - Characteristic **backward shift** of the induced place field center-of-mass relative to the photostimulation location.
+  - Decreased activity at track locations far from the SZ (consistent with the depressive/inhibitory component of the BTSP plasticity kernel).
+  - Long-term stabilization: **~67%** of optogenetically induced place cells retained their fields 24 hours later (statistically comparable to **~77%** retention in natural place cells).
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Core Non-Canonical Phenomenon — Excitatory/Depolarizing Drive WITHOUT Learning in Populations**:
+  - Canonical single-cell BTSP shows that strong somatic/dendritic depolarization at a track location reliably induces a place field. Rolotti et al. (2022) show that **induction efficacy collapses as co-activated ensemble density increases**:
+    - **2P Single-cell stimulation**: **77.8%** of stimulated single CA1PCs formed stable place fields near the SZ (**8/9** induction experiments succeeded).
+    - **2P Multi-cell stimulation** (median 2 cells, range 1–3, or small groups): efficacy dropped to **42.6%** of stimulated cells forming place fields near the SZ (only **5/9** experiments resulted in any stimulated cell forming a field).
+    - **Widefield `ChRmine` stimulation** (median split at **2.86%** of identified CA1PCs):
+      - *Low-density group* (**0.75%–2.78%** of CA1PCs; mean **~4.78 cells**, range 2–13): robust place field induction biased toward the SZ.
+      - *Medium-density group* (**2.93%–8.90%** of CA1PCs; mean **~22.67 cells**, range 4–49): induction failed, showing **no significant activity bias toward the SZ** compared to chance or neighboring unstimulated cells.
+      - *Dense widefield stimulation*: triggered **epileptiform-like hypersynchronous $\mathrm{Ca}^{2+}$ waves** followed by profound network suppression, failing to form clean place fields.
+  - **Competitive Lateral Suppression of Unstimulated Neighbors**: When single/sparse cells successfully formed induced place fields, **neighboring unstimulated cells showed no SZ place field induction**, and local feedback/lateral inhibition created a winner-take-all constraint keeping ensemble recruitment sparse.
+- **Rescue by Silencing Local Feedback Inhibition**:
+  - Chemogenetic suppression of local CA1 interneurons (`h56D-hM4Di + CNO`) during larger-ensemble optogenetic stimulation **restored `opto-PFi` efficacy to 34 ± 8%** in populations that otherwise failed.
+  - Optogenetic suppression of interneurons (`ChRmine + Arch` post-tamoxifen vs. `ChRmine-only` controls) unlocked multi-cell place field formation at a reward location and **significantly enhanced behavioral reward learning** (increased peri-reward zone lick fraction and 24-hour recall in Sessions 3–4; e.g., $z = -2.312, p = 0.021$).
+- **Companion Paper (`PMID: 35041805`) Context**: During offline immobility, dendritic $\mathrm{Ca}^{2+}$ activity concentrates inside SWRs; coincident somatic-dendritic activation during SWRs predicts stronger coupling during subsequent novel exploration, and somatic-dendritic coupling reorganizes as a function of tuning distance to reward—showing that network state (online theta vs. offline SWRs) dynamically restructures dendritic-somatic integration.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Classification**: **Causally tested** mechanism (via density titration + bidirectional interneuron silencing with `hM4Di` and `Arch`, plus 2P imaging of *stratum oriens* interneurons).
+- **Proposed Mechanism**: Co-activation of multiple CA1PCs recruits proportional **local recurrent feedback and lateral inhibition**, which hyperpolarizes and shunts pyramidal somata and dendrites. This recruited inhibition prevents stimulated ensembles from reaching the dendritic $\mathrm{Ca}^{2+}$ plateau / depolarization threshold required for BTSP induction, enforcing a **strict sparsity constraint** on how many CA1 neurons can be simultaneously recruited into a spatial memory engram.
+- **Scope Limitation**: Rolotti et al. (2022) silenced local GABAergic interneurons broadly (`h56D`, `VGAT-Flp` controls) without genetically isolating which interneuron subtype (e.g., PV vs. SST/OLM) mediates dendritic vs. somatic gating.
+
+---
+
+## Paper 2: Campbell, Martin, Magee & Grienberger (2025/2026) — Learning-Dependent OLM Feedback Gates Apical-Tuft BTSP
+
+### 1. Citation & Verification
+- **Citation**: Campbell EP, Martin L, Magee JC, Grienberger C (2025/2026). "Learning-dependent feedback by OLM interneurons shapes CA1 representations" (also indexed as *Dendrite-targeting OLM interneurons regulate the formation of learning-related CA1 place cell representations*). *bioRxiv* preprint (posted Dec 21, 2025). DOI: `10.64898/2025.12.21.695825`. EuropePMC ID: `PPR1224261`. URL: https://doi.org/10.64898/2025.12.21.695825 (cited as Campbell et al., 2026 in `Wilmerding_2026_PMC13587816.txt`).
+- **Verification Basis**: `Wilmerding_2026_PMC13587816.txt` (lines 93, 97) + bioRxiv/Brandeis summary extracts via `search_web`. Note: Exact optogenetic effect percentages on place cell fractions and exact statistical p-values for every manipulation were not fully extractable from open web summaries alone.
+- **Experimental Classification**: Experimental *in vivo* dorsal hippocampal CA1 study in behaving mice.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Task**: Head-fixed mice running on a **180-cm linear treadmill** with tactile/sensory cues and a fixed **10% sucrose water reward** (set near ~50 cm), tracked across learning blocks/sessions (e.g., $n = 9$ mice in behavioral cohorts; example place-cell block $n = 1,188$ cells).
+- **Region & Cell Types**: Dorsal CA1 pyramidal neurons and genetically defined **$\text{Chrna2}^\alpha$-positive oriens–lacunosum moleculare (OLM) interneurons** (Leão et al., 2012), whose axons project to *stratum lacunosum-moleculare* (SLM) to inhibit CA1PC distal apical tuft dendrites where EC3 axons terminate.
+- **Recording & Perturbation Techniques**:
+  - *In vivo* 2-photon $\mathrm{Ca}^{2+}$ imaging (**GCaMP6f** in CA1PCs, plus somatic and axonal OLM imaging).
+  - Bidirectional optogenetic manipulation of $\text{Chrna2}^\alpha$ OLM interneurons:
+    - **Activation early in learning** via **ReaChR** (`Chrna2α:ReaChR` mice).
+    - **Silencing late in learning** via **Arch-tdTomato** (`Chrna2α:Arch` mice).
+
+### 3. BTSP / Plateau Signatures Measured or Induced
+- Tracks learning-dependent CA1 place field formation and **overrepresentation of behaviorally salient / reward locations** driven by BTSP and dendritic $\mathrm{Ca}^{2+}$ plateau potentials (building on Grienberger & Magee 2022's finding that EC3 provides a target-like instructive signal to CA1 apical tufts).
+- Also quantifies spatial shifting of OLM interneuron tuning profiles across learning.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Core Non-Canonical Departure — Persistent EC3 Instructive Signals WITHOUT BTSP Late in Learning**:
+  - In canonical BTSP, EC3 instructive inputs to the distal apical tuft drive plateau potentials and place field formation. However, during spatial reward learning, **EC3 target signals persist late in learning even after CA1 place field overrepresentation plateaus and BTSP rate declines**.
+  - **Learning-Dependent OLM Plasticity**:
+    - OLM interneurons dynamically reorganize during learning: their activity increases at behaviorally salient/reward-associated locations in alignment with environment-specific CA1 representations and EC3 target signals.
+    - Across learning, **73.7%** of the recorded OLM population shifted their peak activity closer to the reward location by an average of **$13.3 \pm 3.1\text{ cm}$** (with OLM cells initially peaking farther from reward exhibiting larger shifts).
+  - **Causal Bidirectional Gating of BTSP Windows**:
+    - *Early OLM activation (`Chrna2α:ReaChR`)*: prematurely suppresses dendritic plateau generation and **blocks/reduces BTSP-mediated place field formation** early in learning, when plasticity is normally high.
+    - *Late OLM silencing (`Chrna2α:Arch`)*: removes accumulated apical-tuft inhibitory feedback, **enhances dendritic plateau potentials, and re-opens BTSP / additional place field formation** late in learning despite prior stabilization.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Classification**: **Causally tested** bidirectional circuit mechanism (`Chrna2α:ReaChR` early activation + `Chrna2α:Arch` late silencing + longitudinal 2P imaging of OLM somata/axons and CA1PCs).
+- **Proposed Mechanism**: OLM interneurons form a **bidirectional, learning-dependent feedback loop** with CA1 pyramidal cells (Chamberland et al., 2024; Wilmerding et al., 2026). As CA1 representations consolidate around salient/reward locations, local CA1 drive onto OLM cells increases and shifts OLM firing toward those locations. Because OLM axons directly inhibit the **distal apical tuft dendrites** in SLM, this growing feedback inhibition progressively counteracts the persistent EC3 instructive signal, raising the threshold for dendritic $\mathrm{Ca}^{2+}$ plateau initiation. This provides an adaptive brake that terminates further BTSP once a stable cognitive map is built—maintaining memory sparsity and stability while remaining reversible if OLM inhibition is lifted.
+
+---
+
+## Paper 3: Neubrandt, Lenkey & Vervaeke (2025) — Transient VIP+ Disinhibition Gates Novelty BTSP & Remapping
+
+### 1. Citation & Verification
+- **Citation**: Neubrandt M, Lenkey N, Vervaeke K (2025). "VIP interneurons control hippocampal place cell remapping through transient disinhibition in novel environments." *bioRxiv* (posted Feb 2025). DOI: `10.1101/2025.02.01.636072`. EuropePMC ID: `PPR998307`. URL: https://doi.org/10.1101/2025.02.01.636072
+- **Verification Basis**: BioRxiv abstract/results extracts via `search_web` + `Wilmerding_2026_PMC13587816.txt` (lines 91, 93). Note: Exact per-trial plateau event rates and exact backward-shift centimeter averages were not separately isolated in open extracts beyond trial-by-trial formation kinetics and PV correlations.
+- **Experimental Classification**: Experimental *in vivo* dorsal hippocampal CA1 study in mice.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Task**: Head-fixed mice navigating linear/circular **virtual reality (VR) tracks** with visual cues and water rewards. Mice were familiarized in a baseline VR track for 1–2 weeks and then transitioned into **novel VR environments** (Novel 1, Novel 2, Novel 3 blocks) to trigger global remapping and map formation.
+- **Region & Cell Types**: Dorsal CA1 pyramidal neurons and **VIP-expressing (VIP+) disinhibitory interneurons**.
+- **Recording & Perturbation Techniques**:
+  - 2-photon $\mathrm{Ca}^{2+}$ imaging (**GCaMP6s**, e.g. Thy1-GCaMP6s / viral) of CA1PCs and VIP interneurons.
+  - Bidirectional optogenetics in VIP interneurons: **ArchT** for silencing ($n = 5$ mice) and **ChrimsonR** for activation ($n = 4$ mice) vs. controls ($n = 6$ mice).
+
+### 3. BTSP / Plateau Signatures Measured or Induced
+- Tracks rapid trial-by-trial emergence of new place fields during novel exploration (fitted with exponential formation time constants $\tau$ across trials), population vector (PV) remapping across Novel blocks, and BTSP-consistent rapid plasticity dynamics (including backward-shifted field development and dendritic plateau-gated plasticity windows).
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Why BTSP Rate Changes Dramatically Between Familiar vs. Novel Environments**:
+  - **Transient Novelty Surge in VIP Interneurons**: Upon entry into a novel environment, **85 out of 149 (~57%)** recorded VIP interneurons (6 mice, 10 sessions; 64/149 or ~43% unmodulated) exhibited a rapid surge in activity that **decayed exponentially** back toward baseline as the environment became familiar.
+  - **Bidirectional Control of Place Field Formation Speed ($\tau$ in Novel 1 block)**:
+    - *Control*: $\tau = \mathbf{5.91\text{ trials}}$.
+    - *VIP Silencing (`VIP-ArchT`)*: severely **delayed** new place field formation ($\tau = \mathbf{24.51\text{ trials}}$; Novel 1 fraction KS $p = 0.0082$; Novel 1–2 PV correlation KS $p = 2.6 \times 10^{-8}$, Wilcoxon $p = 6.3 \times 10^{-6}$; mouse-level remapping altered $p = 0.031$).
+    - *VIP Activation (`VIP-ChrimsonR`)*: **accelerated** place field formation ($\tau = \mathbf{2.76\text{ trials}}$; Novel 2 fraction KS $p = 0.0082$; Novel 1–2 PV correlation KS $p = 0.0049$, Wilcoxon $p = 0.0012$; decreased remapping vs. control $p = 0.0092$; `ArchT` vs. `ChrimsonR` $p = 0.017$).
+  - **Non-Monotonic (Inverted-U) Behavioral Requirement**: Crucially, **both insufficient (`ArchT`) and excessive (`ChrimsonR`) VIP activity impaired reward-seeking behavior specifically in novel environments**—demonstrating that excessive/prolonged disinhibition degrades spatial map precision and memory utility just as silencing impairs map formation.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Classification**: **Causally tested** with bidirectional optogenetics (`ArchT` and `ChrimsonR`) and dual-population 2P $\mathrm{Ca}^{2+}$ imaging.
+- **Proposed Mechanism**: VIP interneurons preferentially inhibit other CA1 interneurons—especially **dendrite-targeting SST/OLM interneurons and bistratified cells** (Turi et al., 2019; Wilmerding et al., 2026). Environmental novelty triggers a transient VIP surge that disinhibits CA1 pyramidal dendrites, lowering the threshold for dendritic $\mathrm{Ca}^{2+}$ plateaus and opening a **bounded temporal window for BTSP and global remapping**. Once VIP activity decays back to baseline (and OLM feedback rises, cf. Campbell et al.), the plasticity window closes, stabilizing the newly formed cognitive map.
+
+---
+
+## Paper 4: Dhanerawala et al. (2026) — VIP+ Control of Reward Cells vs. Spatial Map
+
+### 1. Citation & Verification
+- **Citation**: Dhanerawala Z, Jiang B, Molina G, Bano E, Pacozzi L, Wang H, Han EB (2026). "VIP+ interneuron control of the hippocampal cognitive map." *Current Biology* 36(17):4399–4414.e9 (online Aug 2026; print Sept 2026). DOI: `10.1016/j.cub.2026.07.050`. PMID: `42612640`. URL: https://pubmed.ncbi.nlm.nih.gov/42612640/
+- **Verification Basis**: PubMed abstract/metadata (`nih.gov`) and WashU Medicine institutional report (`wustl.edu`). *Current Biology* full text is paywalled; therefore, exact opsin constructs, exact cell counts/percentages, and whether BTSP/plateaus are discussed in the full text cannot be verified from open text.
+- **Experimental Classification**: Experimental *in vivo* hippocampal CA1 study in behaving mice.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Task**: Mice navigating a **virtual reality (VR) environment with multiple translocations (shifts) of a hidden reward zone** across days/sessions.
+- **Region & Cell Types**: Hippocampal CA1 pyramidal neurons (classified into spatial **place cells** vs. goal-relative **reward cells**) and **VIP+ interneurons**.
+- **Recording & Perturbation Techniques**:
+  - Longitudinal **2-photon $\mathrm{Ca}^{2+}$ imaging** across multiple reward translocations and days.
+  - Bidirectional **optogenetic inhibition and activation** of VIP+ interneurons.
+
+### 3. BTSP / Plateau Signatures Measured or Induced
+- **Open-Text Verification**: The PubMed abstract (`PMID: 42612640`) **does NOT mention BTSP or dendritic plateau potentials** directly. Rather, it quantifies the emergence, turnover/lifespan, and population decoding of **reward cells** (firing at consistent distances relative to a shifting reward) versus classic **place cells**.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+- **Dissociation of Goal/Reward Remapping from the Spatial Map**:
+  - Pyramidal neurons segregate into spatial place cells and reward cells; while both turn over across reward translocations, **reward cells persist longer across days than standard place cells**.
+  - **Selective VIP+ Gating of Reward Representation**:
+    - *Optogenetic inhibition of VIP+ interneurons* **reduces reward cell numbers, weakens goal representation, and impairs goal-directed behavior** (mice recognize the spatial context and run normally, but search for rewards at the wrong locations).
+    - *Optogenetic activation of VIP+ interneurons* enhances reward-related memory/goal representation.
+    - **Crucial Dissociation**: Manipulating VIP+ interneurons leaves **baseline spatial place cells (place cell numbers, positions, and spatial position decoding) intact**.
+- **Synthesis with Neubrandt et al. (2025) & Campbell et al. (2025/2026)**:
+  - Whereas Neubrandt et al. (2025) examine *de novo* **environmental novelty** (showing VIP+ transient disinhibition gates global spatial remapping and BTSP formation speed), Dhanerawala et al. (2026) examine **reward-location shifts within a familiar spatial context**, showing that VIP+ interneurons selectively gate **goal/reward-anchored reorganization** without destabilizing the spatial place-cell scaffold.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Classification**: **Causally tested** (bidirectional optogenetic inhibition and activation of VIP+ interneurons during VR reward shifts).
+- **Proposed Mechanism**: VIP+ interneurons provide pathway/task-selective disinhibitory control over hippocampal ensembles encoding behaviorally salient goal information (reward cells), allowing flexible updating of reward memory without erasing the stable spatial map. (Any specific Discussion-level hypotheses linking reward-cell recruitment to BTSP or specific downstream SST/PV targets were not verifiable without paywalled full text.)
+
+---
+
+## Comparative Summary & Conceptual Takeaways for BTSP Theory
+
+1. **Depolarization Alone Is Not Sufficient ("Drive Without Learning")**: Rolotti et al. (2022) prove that synchronous excitation of >~3% of CA1PCs fails to induce BTSP place fields because local feedback inhibition scales with ensemble activity, enforcing sparsity.
+2. **Instructive EC3 Input Alone Is Not Sufficient ("Input Without Learning")**: Campbell et al. (2025/2026) explain why constant/persistent EC3 target signals cease generating new BTSP fields late in learning: learning-dependent OLM feedback increases onto the apical tuft and cancels the instructive signal.
+3. **Plasticity Windows Are Opened and Closed by VIP–OLM Disinhibition**: Combining Neubrandt et al. (2025) and Campbell et al. (2025/2026) yields a unified three-stage temporal cycle for CA1 BTSP:
+   - *Novelty / Task Shift*: VIP+ surge disinhibits dendrites (Neubrandt 2025; reward-selective gating in Dhanerawala 2026) $\to$ low plateau threshold $\to$ rapid BTSP remapping.
+   - *Spatial Consolidation*: VIP+ activity decays exponentially ($\tau$ of a few laps), while OLM interneurons shift toward salient locations and increase apical-tuft feedback inhibition (Campbell 2025/2026) $\to$ plateau threshold rises $\to$ BTSP turns off despite persistent EC3 input.
+   - *Perturbation Fragility*: Too little disinhibition (VIP silencing, early OLM activation, or dense co-activation without disinhibition) blocks BTSP; too much disinhibition (chronic VIP hyperactivation) speeds up field formation at the cost of degraded remapping specificity and impaired goal behavior.
+
+---
+
+## Sources & Verified Identifiers
+- Rolotti et al. (2022a): *Neuron* 110(5):783–794.e6 — PMID: `34990571`, PMCID: `PMC8897257`, DOI: `10.1016/j.neuron.2021.12.003` (https://pmc.ncbi.nlm.nih.gov/articles/PMC8897257/)
+- Rolotti et al. (2022b): *Neuron* 110(6):977–991.e4 — PMID: `35041805` (https://pubmed.ncbi.nlm.nih.gov/35041805/)
+- Campbell et al. (2025/2026): *bioRxiv* — DOI: `10.64898/2025.12.21.695825`, EuropePMC: `PPR1224261` (https://doi.org/10.64898/2025.12.21.695825)
+- Neubrandt et al. (2025): *bioRxiv* — DOI: `10.1101/2025.02.01.636072`, EuropePMC: `PPR998307` (https://doi.org/10.1101/2025.02.01.636072)
+- Dhanerawala et al. (2026): *Current Biology* 36(17):4399–4414.e9 — PMID: `42612640`, DOI: `10.1016/j.cub.2026.07.050` (https://pubmed.ncbi.nlm.nih.gov/42612640/)
+- Context review: `Wilmerding_2026_PMC13587816.txt` (lines 85–98).

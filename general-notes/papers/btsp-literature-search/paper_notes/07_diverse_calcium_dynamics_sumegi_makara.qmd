@@ -1,0 +1,167 @@
+---
+title: "Dossier 07: Diverse Calcium Dynamics, Synaptic Structure, and Dendritic Currents in CA1 Place Field Formation (Makara, Nusser & Ujfalussy Groups)"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+This dossier synthesizes three complementary studies from the HUN-REN Institute of Experimental Medicine (Judit K. Makara, Zoltán Nusser, and Balázs B. Ujfalussy groups) examining the cellular, structural, and biophysical diversity of hippocampal CA1 place field formation (PFF) relative to canonical Behavioral Timescale Synaptic Plasticity (BTSP):
+
+1. **Sumegi et al. (2025)** — *eLife* (Primary full-text analysis)
+2. **Heredi et al. (2025)** — *PNAS* (Abstract + web-verified details)
+3. **Fogel & Ujfalussy (2026)** — *eLife* (Abstract + web-verified details; computational biophysical model)
+
+---
+
+## Paper 1: Sumegi et al. (2025)
+
+### 1. Citation & Verification
+- **Authors**: Mate Sumegi, Gaspar Olah, Istvan Paul Lukacs, Mate Blazsek, Judit K. Makara, Zoltán Nusser
+- **Year**: 2025
+- **Title**: Diverse calcium dynamics underlie place field formation in hippocampal CA1 pyramidal cells
+- **Journal**: *eLife* (2025; 13:RP103676)
+- **Identifiers**: PMID: `41025505` | PMCID: `PMC12483510` | DOI: `10.7554/elife.103676`
+- **Analysis Basis**: **Full text** (Europe PMC open-access full text `PMC12483510`).
+- **Experimental Hippocampal Measurement**: **Yes** — *in vivo* two-photon (2P) somatic $\text{[Ca}^{2+}\text{]}$ imaging of dorsal hippocampal CA1 pyramidal cells (CA1PCs) in awake, head-restrained mice.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Genetics**: Mice ($n = 45$ total: 23 male, 22 female), Ai9 $\times$ GP4.3 double-transgenic (Thy1-GCaMP6s in excitatory neurons + Cre-dependent tdTomato, sparsely labeled via diluted `pENN.AAV.hSyn.Cre.WPRE.hGH` injection into left dorsal CA1).
+- **Behavioral Task (Virtual Reality Treadmill)**:
+  - Head-fixed mice ran on a treadmill through an ~8-m-long (832-cm) linear virtual corridor for a 5% sucrose water reward at a reward zone (RZ) near the end, followed by teleportation to the start (~30–40 cm/s running speed, slowing and anticipatory licking before RZ; typically 50 laps/session).
+  - **Standard familiar VR corridor**: Low-contrast random checkerboard background with 6 discrete, high-contrast visual landmarks ($n = 163$ imaging sessions across 45 mice; 22,325 place cells total; new PFF analyses drawn from 80 sessions in 29 mice).
+  - **Visually complex VR corridor**: Overlapping visual shapes without dominant discrete landmarks ($n = 12$ sessions in 4 mice; 2,578 place cells).
+  - **Novel maze extension**: Familiar 8-m corridor extended by a 6-m novel segment containing never-seen visual landmarks (14-m total; $n = 6$ mice).
+- **Region & Cell Type**: Dorsal hippocampal CA1 pyramidal cells (~1,000 somata per field of view; excitatory Thy1-expressing neurons; no deep vs. superficial layer stratification or interneuron recordings).
+- **Recording & Analysis Techniques**:
+  - *In vivo* 2P somatic $\text{[Ca}^{2+}\text{]}$ imaging (920 nm, ~31 Hz, $512 \times 505$ px, $0.89 \times 0.89\ \mu\text{m}/\text{px}$).
+  - Motion correction, ROI extraction, neuropil subtraction ($F = F_{\text{raw}} - 0.7 \times F_{\text{neu}}$), and spike inference (`spks` filtered by local and global fluorescence noise) via Suite2p.
+  - Strict manual/automated pixel-correlation spatial footprint quality control (QC) to discard multi-cell contaminated ROIs.
+  - **No perturbations or dendritic recordings**: Purely observational somatic imaging (no patch-clamp, dendritic/spine $\text{Ca}^{2+}$ imaging, optogenetics, or pharmacology).
+
+### 3. Canonical BTSP Signatures Measured
+Sumegi et al. operationally probed three canonical somatic $\text{[Ca}^{2+}\text{]}$ signatures of BTSP (following Bittner et al., 2017; Grienberger & Magee, 2022; Priestley et al., 2022):
+1. **Formation-lap gain (large initial somatic $\text{Ca}^{2+}$ transient)**: Peak inferred activity on the formation lap (FL) exceeds the mean peak activity across the subsequent three active laps (reflecting the prolonged plateau-driven complex spike burst [CSB] on FL followed by weaker PF firing).
+2. **Initial backward COM shift**: Mean smoothed center-of-mass (COM) across the first three post-formation active laps shifts backward relative to the FL COM (reflecting the asymmetric ~2-s BTSP plasticity kernel favoring inputs preceding the plateau).
+3. **Lack of continuous backward drift**: Exclusion of fields showing continuous monotonic backward drift from the 4th active lap onward.
+4. **Formation-lap velocity–width scaling** (tested post hoc across classified populations): PF width proportional to running speed during FL.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Quantitative Classification of Newly Formed Place Fields (PFFs)
+For standard familiar-corridor analysis, PFFs were required to appear after $\ge 17$ silent laps ($\le 10\%$ of prior laps having $>1\%$ of FL mean activity), persist for $\ge 9$ laps, and have $\le 8$ silent laps (normalized peak $<10\%$).
+
+- **Initial Categorization (before pixel-correlation visual QC; $N = 1,563$ candidate PFFs)**:
+  - **Candidate BTSP-like**: **806 / 1,563 (52%)** — satisfied all three criteria (formation-lap gain + initial backward shift + no continuous drift).
+  - **Candidate non-BTSP-like**: **164 / 1,563 (10%)** — lacked **both** formation-lap gain **and** initial backward shift (regardless of subsequent drift).
+  - **Partial-criteria / Excluded intermediate PFs**: **593 / 1,563 (38%)** fell between the conservative definitions and were excluded from primary group comparisons:
+    - **238 / 1,563 (15%)**: Formation-lap gain **without** backward shift.
+    - **315 / 1,563 (20%)**: **No** formation-lap gain, **with** backward shift.
+    - **40 / 1,563 (3%)**: Formation-lap gain + backward shift, **with** significant continuous backward drift.
+  - *(Note: The authors explicitly caution in Methods that excluding intermediate cases is conservative and that true BTSP could still occur without positive gain—e.g., if CSBs recur on post-formation laps—or without negative shift, citing Madar et al., 2025).*
+
+- **Post-QC Analyzed Population (Standard Familiar Maze; $n = 29$ mice)**:
+  - **BTSP-like**: **$n = 311$ events** (**84.3%** of the 369 QC-passed events).
+  - **Non-BTSP-like**: **$n = 58$ events** (**15.7%**, reported in text as "~15%"); non-BTSP / BTSP ratio = **0.19** ($58/311$).
+  - Bootstrap misclassification control: For **88%** of non-BTSP-like events, random pre-formation $\text{Ca}^{2+}$ activity before a true BTSP event was statistically unlikely ($p < 0.05$).
+
+- **Visually Complex Familiar VR (no dominant landmarks; 12 sessions, 4 mice, 2,578 place cells)**:
+  - **BTSP-like**: **$n = 117$**; **Non-BTSP-like**: **$n = 18$** (**13.3%** of classified; ratio = **0.15**), statistically indistinguishable from the landmark-dominated VR ($\chi^2$ test, $p = 0.507$).
+
+#### B. Learning WITHOUT Canonical BTSP Signatures (Non-BTSP-like PFFs)
+1. **Absence of large formation-lap $\text{Ca}^{2+}$ transient**:
+   - On FL, non-BTSP-like PFFs had dramatically smaller $\Delta F/F$ amplitudes than BTSP-like PFFs (mixed ANOVA: group $p = 0.038$, lap $p < 0.001$, interaction $p < 0.001$; Tukey post hoc FL: $p < 0.001$).
+   - By FL+1 through FL+4, $\Delta F/F$ amplitudes were **identical** between BTSP-like and non-BTSP-like PFFs (Tukey post hoc all other laps: $p > 0.711$).
+2. **Stabilized PF properties are indistinguishable**:
+   - Fraction of active laps (15-lap average): $p = 0.871$ (unpaired $t$-test).
+   - PF width: BTSP $46.4 \pm 24.4\ \text{cm}$ vs. non-BTSP $50.4 \pm 32.5\ \text{cm}$ ($p = 0.28$).
+   - Peak inferred rate: BTSP $19.0 \pm 14.7\ \text{a.u./s}$ vs. non-BTSP $21.4 \pm 16.8\ \text{a.u./s}$ ($p = 0.27$).
+   - Out-of-field rate: BTSP $0.64 \pm 0.68\ \text{a.u./s}$ vs. non-BTSP $0.83 \pm 1.25\ \text{a.u./s}$ ($p = 0.09$).
+   - Both tiled the entire corridor with higher density near visual landmarks.
+3. **Absence of velocity–width scaling in non-BTSP-like PFFs**:
+   - **BTSP-like ($n = 261$)**: Formation-lap speed significantly correlated with PF width (Spearman $R = 0.29$, $p = 2.7 \times 10^{-6}$).
+   - **Non-BTSP-like ($n = 47$)**: **No correlation** between FL speed and PF width (Spearman $R = 0.015$, $p = 0.92$; confirmed outside the 95% CI of $10{,}000\times$ bootstrapped BTSP subsamples).
+   - Instead, **distance to the nearest visual landmark** strongly correlated with PF width in **both** groups (BTSP: $R = 0.59$, $p = 1.4 \times 10^{-25}$; non-BTSP: $R = 0.67$, $p = 2.4 \times 10^{-7}$) and explained a large fraction of PF width variance in both.
+4. **Enrichment of non-BTSP-like PFFs during Rapid Remapping ("Surges" & Novelty)**:
+   - **Spontaneous PFF "surges" / representational switches (familiar invariant VR)**: In 3 outlier sessions, $>20$ PFFs occurred within 3–10 laps alongside an abrupt global remapping of the CA1 population (only **5.4%** of CA1PCs retained their pre-switch tuning curve; no change in speed or licking; sometimes persistent across days or reversible within-session). During surges, **BTSP-like = 40**, **non-BTSP-like = 22** (non-BTSP/BTSP ratio = **0.55**, i.e., **35.5%** non-BTSP vs. **11.7%** / ratio **0.13** outside surges: 36 non-BTSP vs. 271 BTSP). Switch-associated non-BTSP PFFs had larger FL+1 $\Delta F/F$ than non-switch non-BTSP PFFs ($p < 0.001$).
+   - **Novel corridor extension (laps 1–2 vs. later laps; $n = 6$ mice)**: Many PFs emerged on lap 1. In **laps 1–2** of the novel 6-m segment, **non-BTSP-like = 26**, **BTSP-like = 43**, yielding a non-BTSP/BTSP ratio of **0.60** (**37.7%** non-BTSP), significantly higher than in the familiar corridor (**0.19**, $\chi^2$ test $p < 0.001$). In **laps 3–31** of the novel segment, BTSP-like PFFs dominated again (non-BTSP/BTSP ratio = **0.15**). $\Delta F/F$ waveforms did not differ between novel and familiar corridors (Figure 4C, D).
+
+#### C. Signatures WITHOUT Learning ("Solitary Events")
+- **Definition & Design**: Within cells that formed $\ge 1$ BTSP-like PF in a familiar-maze session, the authors searched outside all existing/new PFs for somatic $\text{Ca}^{2+}$ transients with peak $\Delta F/F \ge$ the peak $\Delta F/F$ that successfully induced the cell's BTSP-like PF in that same session, and lacking activity in the $\pm 5$ surrounding laps and $\pm 5$ spatial bins.
+- **Exact Prevalence**: In **approximately one quarter (~25%) of sessions** containing a BTSP-like PFF, the BTSP-inducing event could be matched to **at least one larger somatic $\text{Ca}^{2+}$ transient ("solitary event")** in the same neuron that **failed to induce a new PF** ($n = 59$ matched BTSP–solitary pairs across $n = 22$ mice; Methods notes that many cells exhibited *multiple* qualifying solitary events in the same session, though only the largest was used for waveform averaging).
+- **Amplitude Dynamics**: Solitary events had **significantly larger** peak $\Delta F/F$ on the Event Lap than the BTSP-inducing transient in the same cell (mixed ANOVA interaction $p < 0.001$; Tukey post hoc Event Lap: $p < 0.001$), yet on EL+1 their amplitude collapsed to baseline (significantly smaller than BTSP FL+1, Tukey $p < 0.001$).
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirical vs. Mechanistic Status**: Sumegi et al. (2025) **primarily demonstrate empirically** that canonical BTSP is only one of multiple modes of CA1 PFF and that large somatic $\text{Ca}^{2+}$ transients are neither necessary nor sufficient for PFF. They **do not** perform causal perturbations (no pharmacology, optogenetics, or intracellular manipulation) and **do not** build a computational model. All mechanistic proposals are **speculative Discussion hypotheses**.
+- **Proposed Mechanisms (Discussion)**:
+  1. *For non-BTSP-like PFFs*:
+     - **Non-plastic / upstream input reconfiguration**: Global remapping of upstream EC or CA3 inputs (in novel environments or during spontaneous internal-state representational switches—referencing EC switches in Low et al., 2021) or changes in local inhibition can unmask a PF without CA1 excitatory plasticity (or via pre-existing *ab ovo* tuned inputs on lap 1).
+     - **Alternative local dendritic plasticity without global plateaus/CSBs**: Clustered Schaffer collateral activation (Adoff et al., 2021; Sheffield et al., 2017) generating **local dendritic $\text{Na}^+$ and/or NMDA spikes (d-spikes)**, which can induce LTP in one or a few repetitions (Remy & Spruston, 2007; Magó et al., 2020) without large somatic $\text{Ca}^{2+}$ bursts, potentially followed by conventional Hebbian STDP once somatic spiking commences (though pure subthreshold cooperative LTP or STDP alone is noted as likely too slow for single-lap onset).
+  2. *For solitary events (large somatic $\text{Ca}^{2+}$ transients without PFF)*:
+     - **Measurement caveat**: Somatic $\text{Ca}^{2+}$ imaging cannot confirm whether a large somatic transient corresponds to a true dendritic $\text{Ca}^{2+}$ plateau potential vs. non-plateau high-frequency spiking.
+     - **Subthreshold plasticity or state-gating**: Even if CSBs/plateaus occurred, either (a) induced synaptic potentiation remained subthreshold (possibly influenced by diminished sensory cues in head-fixed VR), or (b) **BTSP induction/expression is gated by additional factors**, such as **neuromodulatory signals or local/lateral inhibition** (citing Rolotti et al., 2022), while emphasizing that the molecular cascade underlying BTSP remains largely unknown.
+
+---
+
+## Paper 2: Heredi et al. (2025)
+
+### 1. Citation & Verification
+- **Authors**: Judit Heredi, Gaspar Olah, Mate Sumegi, Istvan Paul Lukacs, Mohammad Aldahabi, Balázs B. Újfalussy, Judit K. Makara, Zoltán Nusser
+- **Year**: 2025 (June 2025)
+- **Title**: Increased excitatory synapse size in hippocampal place cells compared to silent cells
+- **Journal**: *Proceedings of the National Academy of Sciences (PNAS)*, 122(23): e2505322122
+- **Identifiers**: PMID: `40472030` | PMCID: `PMC12167973` | DOI: `10.1073/pnas.2505322122`
+- **Analysis Basis**: **Abstract + web-verified details** (via `search_web` against PubMed/PMC/PNAS; full text not locally cached, and detailed raw micron/morphometry tables were not retrievable due to transient search capacity limits).
+- **Experimental Hippocampal Measurement**: **Yes** — dorsal CA1 pyramidal cells in mice (*in vivo* 2P $\text{Ca}^{2+}$ imaging followed by *ex vivo* patch-clamp and post-hoc anatomy).
+
+### 2. Experimental Preparation & Measurements
+- **Behavioral Task & *In Vivo* Recording**: *In vivo* 2P $\text{[Ca}^{2+}\text{]}$ imaging of dorsal CA1PCs in head-restrained mice navigating a VR corridor across multiple days, classifying neurons as **place cells**, **active non-place cells**, or **silent cells**.
+- **Ex Vivo Follow-up & Anatomical Assays**:
+  - Targeted *in vitro* whole-cell patch-clamp recordings of previously *in vivo*-imaged CA1PCs to measure passive and active intrinsic electrical properties (input resistance, resting membrane potential, action potential threshold).
+  - Post-hoc morphological reconstruction of dendritic spines across **$n = 22$ identified CA1PCs** (~10 terminal dendritic segments per cell sampled across **basal, apical oblique, and tuft** domains) to measure spine density and spine head area (structural proxy for excitatory postsynaptic density / synaptic strength).
+  - Super-resolution STED microscopy for perisomatic inhibitory synapse density (VGAT, $\text{GABA}_\text{A}\text{R}\beta3$, Bassoon).
+
+### 3. Key Findings & Relevance to BTSP / Place vs. Silent Cells
+- **No difference in intrinsic excitability or perisomatic inhibition**: Active/passive membrane properties and perisomatic inhibitory synapse densities showed no significant correlation with prior *in vivo* activity levels or place-cell vs. silent-cell status.
+- **No difference in dendritic spine density**: Spine density across basal, apical oblique, and tuft terminal branches did not correlate with *in vivo* activity or functional cell category.
+- **Increased excitatory synapse size in place cells**:
+  - Mean **dendritic spine head area** was **significantly larger in place cells compared to silent cells** (Kruskal–Wallis $P = 0.026$; Dunn's post-hoc place vs. silent $P = 0.022$).
+  - Active non-place cells exhibited intermediate spine head areas that did not differ significantly from either silent cells ($P = 1$) or place cells ($P = 0.128$).
+  - Mean spine head area across all sampled segments did not linearly correlate with mean *in vivo* activity rate across the full population continuum.
+- **Mechanistic Interpretation (Empirical Correlate)**:
+  - Provides direct structural evidence that **excitatory synaptic potentiation** (structural spine enlargement), rather than baseline intrinsic excitability or perisomatic inhibitory density, differentiates functional CA1 place cells from silent neurons.
+  - Because spine measurements are performed *ex vivo* after multi-day VR navigation, they represent the cumulative structural signature of excitatory plasticity (consistent with LTP and/or BTSP-induced potentiation) without directly dissociating BTSP- vs. non-BTSP-formed fields. Exact absolute spine head areas ($\mu\text{m}^2$) and compartment-specific effect sizes are unavailable in the web-verified open summary.
+
+---
+
+## Paper 3: Fogel & Ujfalussy (2026)
+
+### 1. Citation & Verification
+- **Authors**: Bence Fogel, Balázs B. Ujfalussy
+- **Year**: 2026 (published July 2026; *eLife* 14:RP108352)
+- **Title**: Analysis of dendritic input currents during place field dynamics
+- **Journal**: *eLife*
+- **Identifiers**: PMID: `42397126` | PMCID: `PMC13331480` | DOI: `10.7554/eLife.108352`
+- **Analysis Basis**: **Abstract + web-verified details** (via `search_web` against PMC/eLife; full text not locally cached, so exact model conductance parameters and quantitative burst-current distributions are unavailable).
+- **Experimental Hippocampal Measurement**: **No — purely computational/biophysical modeling study** (multi-compartmental biophysical models of hippocampal CA1 pyramidal neurons driven by *in vivo*-like spatial inputs).
+
+### 2. Modeling Framework & Key Findings
+- **Extended "Currentscape" Method**: Introduces a graph-theoretical / iterative axial-current decomposition algorithm that partitions axial currents flowing between neighboring dendritic compartments in proportion to underlying membrane and synaptic conductances, mapping how distributed dendritic currents propagate to drive somatic voltage responses.
+- **Application to CA1 Place Cell Dynamics**: Applied to biophysically detailed CA1 pyramidal cell models receiving *in vivo*-like spatially tuned inputs across basal, apical oblique, and distal tuft dendrites during place-field traversal, contrasting subthreshold potentials, single action potentials, and **complex spike bursts (CSBs)**.
+- **Mechanistic Findings on Spiking vs. Complex Spike Bursts**:
+  1. Both **single spikes and CSBs can arise across highly variable levels of proximal dendritic input** (basal and oblique branches).
+  2. **Strong distal (tuft) inputs facilitate—rather than strictly control/deterministically gate—the generation of CSBs.**
+  3. Local dendritic events ($\text{Na}^+$ or $\text{Ca}^{2+}$ spikes) interact nonlinearly with back-propagating action potentials (bAPs) and variable proximal tuning.
+
+### 3. Relevance to Sumegi et al. (2025) & Non-Canonical BTSP
+- **Proximal-driven place firing without CSBs**: Demonstrating that variable proximal (basal/oblique) inputs can drive regular somatic spiking without obligatorily triggering CSBs provides a biophysical basis for **non-BTSP-like PFF** (e.g., driven by Schaffer collateral input reorganization or local dendritic $\text{Na}^+$/NMDA spikes without somatic plateau bursts).
+- **Non-deterministic distal–CSB coupling**: Showing that distal inputs *facilitate* rather than strictly command CSBs helps explain why somatic CSB-like events and dendritic plateau plasticity are not in a rigid 1:1 relationship—aligning with Sumegi et al.'s finding that large somatic $\text{Ca}^{2+}$ transients ("solitary events") do not reliably equate to plasticity-inducing dendritic plateaus.
+
+---
+
+## Cross-Study Synthesis
+
+| Study | Approach | Key Empirical / Model Result | Relation to Canonical BTSP | Mechanistic Evidence Level |
+| :--- | :--- | :--- | :--- | :--- |
+| **Sumegi et al. (2025)** | *In vivo* 2P somatic $\text{Ca}^{2+}$ imaging (CA1PCs, VR) | **52%** initial / **84.3%** QC-clean PFFs are BTSP-like; **10%** initial / **15.7%** QC-clean are non-BTSP-like (38% partial-criteria); non-BTSP/BTSP rises from **0.19** (familiar) to **0.55** (switches) & **0.60** (novel laps 1–2). **~25%** of BTSP-PFF sessions have larger **solitary** $\text{Ca}^{2+}$ transients without PFF. | **Non-exclusive & non-sufficient**: BTSP is common during drift, but PFF occurs without large FL $\text{Ca}^{2+}$ bursts, backward shifts, or speed–width scaling; large somatic bursts often fail to form PFs. | **Empirical illustration + Discussion speculation** (no perturbations or dendritic recordings). |
+| **Heredi et al. (2025)** | *In vivo* 2P $\text{Ca}^{2+}$ imaging + *ex vivo* patch + spine morphometry / STED | Place cells have **larger dendritic spine head area** than silent cells ($P=0.022$); no difference in intrinsic excitability, perisomatic inhibitory density, or spine density. | Supports **excitatory synaptic enlargement** (LTP/BTSP-like strengthening) as the structural differentiator between place and silent cells. | **Correlative structure–function** (post-hoc anatomy; does not separate BTSP vs. non-BTSP history). |
+| **Fogel & Ujfalussy (2026)** | Multicompartmental CA1 biophysical modeling (extended currentscape) | Single spikes and CSBs occur across variable proximal (basal/oblique) inputs; strong distal inputs **facilitate** rather than strictly control CSBs. | Explains how proximal inputs can drive firing without CSBs (non-BTSP) and why distal/plateau/CSB coupling is probabilistic rather than 1:1. | **Biophysical computational modeling** (no *in vivo* perturbation). |

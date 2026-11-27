@@ -1,0 +1,180 @@
+---
+title: "Dossier: 2026 *In Vivo* Hippocampal Voltage Imaging Studies (Kipper et al., 2026; Yang et al., 2026)"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+**Scope & Relevance to BTSP Nuances:**  
+These two complementary 2026 *in vivo* genetically encoded voltage indicator (GEVI) studies from the Yoav Adam laboratory (Hebrew University of Jerusalem) provide high-temporal-resolution intracellular access to CA1 pyramidal neurons (PNs/PCs) and genetically defined GABAergic interneuron classes (SST+, PV+, VIP+) in behaving mice. Neither study directly measures the single-trial conversion probability of spontaneous dendritic plateau potentials into new place fields; however, both reveal critical microcircuit, subthreshold, and firing-mode mechanisms that challenge simplified canonical BTSP assumptions—specifically regarding **dendritic inhibition during novelty**, **selective divisive gain control of PC bursting/complex spikes vs. simple spikes**, and **non-BTSP (symmetric, theta-flat) subthreshold dynamics underlying interneuron spatial tuning**.
+
+---
+
+## Paper 1: Kipper et al. (2026) — *Nature Communications*
+
+### 1. Citation & Verification
+- **Full Citation:** Kipper R, Melamed Y, Yang Q, Shturm G, [et al.; Baror-Sebban S acknowledged in Author Contributions], Adam Y (2026). "Voltage imaging of CA1 pyramidal cells and SST+ interneurons reveals stability and plasticity mechanisms of spatial firing." *Nature Communications*.
+- **Identifiers:** PMID: `42386780` | PMCID: `PMC13462144` | DOI: `10.1038/s41467-026-74834-y`
+- **Data / Code Repositories:** Raw traces, inferred spikes, and behavioral data at `https://zenodo.org/records/20252591`; analysis/VR code at `https://github.com/yoavadamlab`.
+- **Verification Basis:** **Full text read completely** from local PMC full-text file (`Kipper_2026_PMC13462144.txt`, lines 1–471: Abstract, Introduction, Results, Discussion, Methods). *(Note: Supplementary Figures S1–S8 are referenced in the text, but their figure files/tables were not included in the plain-text full-text file.)*
+- **Experimental Hippocampal Verification:** **Yes** — direct *in vivo* 1-photon voltage imaging of dorsal hippocampal CA1 pyramidal neurons (PNs) and somatostatin-expressing (SST+) interneurons in awake, behaving mice.
+
+---
+
+### 2. Experimental Preparation & Measurements
+- **Species & Genotypes:** Male and female heterozygous mice (12–18 weeks old, C57BL/6 background):
+  - **9 CaMKII-Cre (`CKII-Cre`, Jax #005359)** mice for PNs.
+  - **5 SST-Cre (Jax #013044)** mice for SST+ interneurons (somata imaged in *stratum oriens*, likely predominantly OLM cells alongside bistratified/projecting subtypes).
+- **Behavioral Task & Paradigm:**
+  - Head-fixed mice running on a 14-cm-diameter 3D-printed wheel in a 160-cm 1D virtual reality (VR) linear track (ViRMEn) for 10% sucrose water rewards at a fixed reward zone (RZ), preceded by a 20-cm anticipation zone (AZ).
+  - **Training:** 2–3 weeks daily training until achieving >10 rewards/min (and ~10 laps/min).
+  - **Recording Trials:** 3 min per FOV (`24.37 ± 0.28` laps/trial; first and last laps excluded).
+  - **Longitudinal Tracking (W0 vs. W2):** Same FOVs revisited `13 ± 2` days apart using blood-vessel landmarks and saved SLM masks.
+  - **Context Switch / Remapping:** Mid-trial (~1.5 min, upon lap completion) abrupt "teleportation" from the familiar VR track to a novel VR track (different visual cues, same reward zone location and reward cue) for the remaining ~1.5 min. (FR-shift analyses in Fig. 8 restricted to the first 5 novel exposures with ≥10 laps in each context.)
+- **GEVI Viral Targeting & Optical Setup:**
+  - **PNs (sparse intersectional labeling):** `hSyn-fDio-somArchon-GFP` (`6 × 10¹²` GC/ml) + low-titer `EF1a-DIO-FlpO` (`1.72 × 10¹⁰` GC/ml).
+  - **SST+ INs:** `hSyn-DIO-somArchon1-P2A-somCheRiff-HA` (`9 × 10¹²` GC/ml) *(co-expresses somCheRiff, but no optogenetic stimulation was applied in this study)*.
+  - **Imaging:** 3-mm imaging cannula over left dorsal CA1 (ML 1.8 mm, AP 2.3 mm; overlying cortex aspirated). 1-photon near-infrared imaging via SLM-patterned 639-nm holographic illumination (`24 W/mm²`), 16× 0.8 NA objective (20.1× effective magnification), Hamamatsu ORCA-Fusion sCMOS camera at **500 Hz** (subset of `n = 7` PNs and `6` SSTs at **1 kHz**).
+- **Sample Sizes:**
+  - **Week 0 (W0):** 118 PN FOVs (`226` active PNs across 9 mice; `12.78 ± 3.53` FOVs and `25.11 ± 6.20` cells/mouse) and 77 SST FOVs (`187` active SSTs across 5 mice; `15.40 ± 2.92` FOVs and `37.40 ± 7.44` cells/mouse).
+  - **Longitudinal (W0–W2):** `42` PNs and `44` SSTs reported in Results text (line 93); note Fig. 5b caption states `n = 44 PNs and 42 SSTs`.
+  - **Remapping:** `n = 267` control and `180` remapping cells across both strains for behavioral speed analysis (Fig. 8f); `n = 80` remapping SST cells in speed-binned FR analysis (Fig. 8g).
+
+---
+
+### 3. GEVI Measurement of Subthreshold Vm, Simple Spikes, and Complex Spikes / Bursts
+- **Spike Extraction Differences (Complex Spikes Complicate Template Matching):**
+  - **SST+ INs:** Extracted with VolPy whitened-matched-filter template matching.
+  - **PNs:** Template matching failed to perform reliably because *"PNs exhibit less uniform spike shapes due to bursting and complex spikes"* (Methods). Thus, PNs were extracted using a 30-ms median-filter high-pass trace and manual-GUI-curated SNR thresholding (split into trial halves to compensate for photobleaching).
+- **Spiking & Bursting Signatures:**
+  - **Mean Firing Rate:** PNs `4.92 ± 0.30 Hz` vs. SSTs `18.23 ± 0.54 Hz` (`p = 4.16 × 10⁻⁵⁵`, Wilcoxon rank-sum).
+  - **Burstiness (`% ISIs ≤ 10 ms`):** PNs `26.69 ± 1.16%` vs. SSTs `13.06 ± 0.71%` (`p = 1.36 × 10⁻¹⁹`, Wilcoxon rank-sum).
+  - **Cell-Type Classification:** A Random Forest classifier using 5 physiological features (mean FR, CV2 of ISIs, autocorrelogram burst index [max 0–10 ms / mean 40–50 ms], spike waveform asymmetry [pre-peak/post-peak], and intracellular theta phase-locking MRL) achieved **98% accuracy for PNs** and **96% accuracy for SSTs** (top features: burstiness, spike asymmetry, mean FR).
+- **Subthreshold Vm & Theta Extraction:**
+  - Spikes removed via 30-ms median filter; slow Vm extracted with `<3 Hz` Butterworth low-pass filter; intracellular theta extracted with `4–12 Hz` Butterworth band-pass filter (`6–10 Hz` for spike phase-locking MRL).
+  - All subthreshold amplitudes were normalized to the local average isolated spike height (spikes with ISIs > 10 ms on both sides) within 15-s segments to correct for photobleaching and express subthreshold deflections on a physiological scale.
+  - Both populations showed a prominent population-averaged subthreshold PSD theta peak at **`~7.3 Hz`** (Fig. 1j).
+- **Canonical BTSP-Like Signatures in PN Place Fields (`32%` of PNs):**
+  - **Slow asymmetric depolarization ramp:** Positive skewness (`0.087 ± 0.086`), consistent with Bittner et al. (2015, 2017) asymmetric BTSP plasticity kernel.
+  - **In-field theta power elevation:** In-field theta amplitude (`0.132 ± 0.007`) was significantly higher than out-of-field theta amplitude (`0.108 ± 0.004`; `p = 9.93 × 10⁻¹¹`, paired t-test).
+
+---
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Signatures WITHOUT Learning (and Explicit Measurement Scope)
+1. **No Direct Quantification of Spontaneous Plateau-to-Place-Field Conversion Rate:**
+   - **Important negative/scope finding:** Kipper et al. (2026) do **not** segment individual dendritic plateau potentials or complex-spike events from simple spikes, nor do they track single-trial place-field emergence following spontaneous bursts/plateaus. Thus, an exact fraction of complex spikes that form vs. fail to form place fields is **not measured** in this paper.
+   - Indirectly, although PNs exhibit abundant burst firing (`26.69 ± 1.16%` of ISIs ≤ 10 ms across all PNs), only **`32%`** (`~72/226`, 95% CI: `0.27–0.39`) of active PNs qualify as place cells, and even within established place fields, firing reliability is only **`58.76 ± 1.69%` of laps**.
+2. **Novelty Induces SST+ Hyperactivity and PN Suppression (Opposite to Canonical Dendritic Disinhibition Model):**
+   - Canonical BTSP/novelty models (e.g., Sheffield et al., 2017; Geiller et al., 2020; Priestley et al., 2022; Rolotti et al., 2022) posit that novel environments trigger a *decrease* in SST+ dendritic inhibition, disinhibiting CA1 PN distal dendrites to facilitate EC3-driven plateau potentials and rapid BTSP place-field formation.
+   - **Departure observed here:** Upon mid-trial teleportation from familiar to novel VR, **SST+ somatic firing transiently increased** across tuning types and decayed back to baseline over `~7 laps`, mirrored by a **decrease in PN firing rate**:
+     - **SST Nov/Fam FR ratio:** `1.08 ± 0.03` (remapping) vs. `1.00 ± 0.01` (control; `p = 0.005`, Wilcoxon rank-sum). Single-cell level (first 10 novel vs. last 10 familiar laps): **`22.5%` of SSTs significantly increased FR vs. only `2.5%` decreased** (`p < 0.001`; control: `4.3%` vs. `8.7%`, `p = 0.14`).
+     - **PN Nov/Fam FR ratio:** `0.97 ± 0.07` (remapping) vs. `1.11 ± 0.07` (control; `p = 0.009`, Wilcoxon rank-sum). Single-cell level: **`19%` of PNs significantly decreased FR vs. `5%` increased** (`p = 0.002`; control: `7%` vs. `10%`, `p = 0.37`).
+     - **Control for locomotion speed:** Mice slowed down in the novel VR, which would *reduce* firing in speed-tuned SSTs; instead, SST firing was significantly higher in novel vs. familiar across running speeds (`10–20 cm/s`: `p = 2 × 10⁻⁵`; `20–30`: `p = 0.01`; `30–40`: `p = 0.02`; `40–50`: `p = 0.033`).
+     - **Place-cell recruitment:** The fraction of spatially tuned PNs did not surge in novelty (actually edged downward slightly from `0.29` to `0.24`, `p = 0.31`), whereas spatially tuned SSTs tended to increase (`0.13` to `0.23`, `p = 0.052` [caption] / `0.051` [text]), particularly around the reward zone. PN place-field width slightly increased in novel context (Fig. S7d–g).
+
+#### B. Learning / Spatial Firing WITHOUT Canonical BTSP Signatures
+1. **SST+ Interneuron Place Fields Lack Canonical BTSP Subthreshold Signatures:**
+   - **`20%`** of SST+ cells (`~37/187`, 95% CI: `0.15–0.26`; vs. `32%` PNs, `p = 0.004`) exhibited significant spatial tuning with **similar place-field width** (`38.29 ± 2.03 cm` vs. PNs `38.49 ± 1.67 cm`, `p = 0.98`) and **similar lap-to-lap reliability** (`56.75 ± 1.94%` vs. PNs `58.76 ± 1.69%`, `p = 0.47`), though lower spatial information (`0.076 ± 0.012` vs. `0.213 ± 0.023` bits/spike, `p = 1.32 × 10⁻⁶`) and lower in/out FR ratio (`2.68 ± 0.14` vs. `3.88 ± 0.27`, `p = 4.2 × 10⁻⁵`).
+   - Crucially, SST place fields departed from canonical PN BTSP signatures in two ways:
+     - **Symmetric slow Vm ramp:** SSTs showed a symmetric (slightly negatively skewed) slow Vm depolarization inside the place field (skewness **`-0.212 ± 0.103`** vs. PN **`+0.087 ± 0.086`**, `p = 0.0287`, independent t-test).
+     - **No in-field theta amplitude increase:** SST in-field vs. out-of-field theta amplitude was flat (`0.157 ± 0.009` vs. `0.154 ± 0.008`, `p = 0.45` [caption] / `0.6` [text]), in stark contrast to PNs (`p = 9.93 × 10⁻¹¹`).
+   - **Opposite spatial distribution:** PNs overrepresented the reward zone, whereas SSTs underrepresented it in the familiar track.
+2. **Non-Spatial Functional Tuning in SST+ Interneurons:**
+   - **`~40%`** of SSTs were positively **speed-tuned** (`+2.5 Hz` per `10 cm/s` on average; `16/83` speed-modulated SSTs were also spatially tuned, vs. `~10%` of PNs speed-tuned).
+   - **`~30%`** fired **uniformly** across space (>3 Hz without spatial modulation).
+   - Across context switch, SST spatial tuning decorrelated less than PNs (`F1–F2` vs `F–N` correlation: SSTs `0.562 ± 0.033` → `0.367 ± 0.049`, `p = 0.002`; PNs `0.518 ± 0.027` → `0.202 ± 0.050`, `p = 2.03 × 10⁻⁸`), and SST speed tuning (`p = 0.49`) and tuning-class identity remained stable.
+3. **Dissociation Between Excitability/Subthreshold Stability and Spatial Representational Drift (2-Week Tracking):**
+   - **Intrinsic/subthreshold stability:** Across 2 weeks (`13 ± 2` days), SST+ interneurons had markedly higher stability than PNs in firing rate (cross-week FDR-adjusted `p = 8.10 × 10⁻⁷`; sampling-corrected `ΔS` `p = 0.013`), ISI CV (`p = 6.65 × 10⁻⁵`), and intracellular theta amplitude (`p = 2.44 × 10⁻⁶`; `ΔS` `p = 2.2 × 10⁻⁵`).
+   - **Representational drift despite stability:** Despite stable firing rates and theta amplitudes in SSTs, **both PNs and SSTs drifted in spatial tuning across weeks**:
+     - COM shift (W0–W0 half-split vs. W0–W2): PNs `6.99 ± 1.35` → `12.41 ± 1.71 cm` (`p = 0.01`); SSTs `7.39 ± 1.50` → `12.66 ± 2.69 cm` (`p = 0.04`).
+     - Spatial tuning correlation: PNs `0.43 ± 0.07` → `0.29 ± 0.07` (`p = 0.13`); SSTs `0.52 ± 0.04` → `0.23 ± 0.07` (`p = 6.63 × 10⁻³`).
+     - SST speed-tuning correlation also drifted across weeks (`0.115 ± 0.013` → `0.172 ± 0.026`, `p = 0.03`), while overall SST class identity (space/speed/uniform) remained mostly preserved.
+
+---
+
+### 5. Authors' Explanations vs. Empirical Illustration (Kipper et al., 2026)
+- **Empirically Demonstrated (No Causal Perturbations Used):**
+  - All conclusions in Kipper et al. (2026) come from **observational longitudinal and context-switch GEVI recordings** without optogenetic/pharmacological perturbations or computational modeling.
+  - They empirically establish: (1) symmetric slow Vm ramps and flat theta amplitude in SST place fields vs. asymmetric ramps and elevated theta in PN place fields; (2) transient ~7-lap surge in SST somatic firing and PN suppression during mid-trial VR context switching; and (3) dissociation between high 2-week stability of SST firing/theta and spatial drift in both SSTs and PNs.
+- **Proposed Explanations (Speculated in Discussion):**
+  1. **Why SST+ place fields are symmetric and theta-flat:** Authors propose SSTs do not form place fields via canonical BTSP on uniform CA3 inputs; instead, they either have a distinct postsynaptic plasticity rule or integrate spatially heterogeneous local CA1 PN subnetworks whose overlapping/adjacent place fields sum into a symmetric Vm ramp (referencing Geiller et al., 2021 on E→I plasticity), while alternative theta sources dominate SST subthreshold dynamics.
+  2. **Why SST+ firing increases in novel VR (reconciling prior Ca²⁺ imaging literature):**
+     - *Compartment/subtype difference:* Prior 2P Ca²⁺ studies reporting decreased SST activity (e.g., Sheffield et al., 2017) often imaged SST **axons** in *stratum oriens* (likely bistratified cells targeting basal dendrites), whereas Kipper et al. imaged SST **somata** in *stratum oriens* (predominantly **OLM cells** targeting apical tufts).
+     - *Medial septum cholinergic drive & ensemble sparsening:* Mid-trial teleportation while actively running for rewards likely recruits medial septum cholinergic excitation of OLM cells (shifting CA1 into an encoding state). Rather than globally disinhibiting dendrites for BTSP, transient OLM activation may **sparsen the active PN ensemble** (consistent with Stefanelli et al., 2016) because most CA1 PNs do *not* form place fields in any given novel environment.
+     - *Timescale & paradigm:* Analyzing the first ~7–10 laps immediately after abrupt mid-trial teleportation differs from whole-session averages or initial entry into a new physical arena.
+  3. **Drivers of CA1 PN representational drift:** Because SST firing rate and theta power remain stable over 2 weeks (and CA3 is reported to be more stable than CA1), authors infer PN drift is not driven by global SST excitability failure, but by synaptic weight changes, other interneuron classes (e.g., PV/VIP), or entorhinal inputs—while SST spatial tuning drift could secondarily contribute to PN map drift.
+
+---
+---
+
+## Paper 2: Yang et al. (2026) — *Neuron*
+
+### 1. Citation & Verification
+- **Full Citation:** Yang Q, Baror-Sebban S, Kipper R, London M, Adam Y (2026). "All-optical electrophysiology reveals behavior-dependent dynamics of excitation and inhibition in the hippocampus." *Neuron*, 114(9), 1635–1650.e7 (Epub Feb 2026; bioRxiv preprint `10.1101/2025.03.20.644347`, March 20, 2025).
+- **Identifiers:** PMID: `41722566` | DOI: `10.1016/j.neuron.2025.12.040` | bioRxiv: `10.1101/2025.03.20.644347` (preprint ID `PPR992920`).
+- **Verification Basis:** **Abstract + web-verified methods/results summaries** via `search_web` (PubMed, bioRxiv, Europe PMC, and Moonlight structured paper summaries). **Full text was not locally cached**, so exact per-group sample sizes (`n`), exact firing rates, and exact p-values are not available from open search summaries and are explicitly omitted rather than estimated.
+- **Experimental Hippocampal Verification:** **Yes** — direct *in vivo* all-optical electrophysiology in dorsal CA1 of awake mice across 4 genetically defined cell classes (PCs, VIP+, SST+, PV+ interneurons), paired with a two-compartment biophysical model.
+
+---
+
+### 2. Experimental Preparation & Measurements
+- **Species & Behavioral Task:** Awake, head-fixed mice on a motorized treadmill transitioning between **quiet rest** and **controlled locomotion** (walking at `10 cm/s`). *(Crucially, this is a behavioral-state / locomotion-gating paradigm rather than a spatial VR navigation or place-field learning task.)*
+- **Hippocampal Region & Cell Types:** Dorsal CA1, targeting 4 genetically defined populations via Cre/Flp intersectional viral strategies:
+  1. **Pyramidal cells (PCs)**
+  2. **VIP+ interneurons** (disinhibitory)
+  3. **SST+ interneurons** (dendrite-targeting, e.g., OLM/bistratified)
+  4. **PV+ interneurons** (perisomatic-targeting)
+- **Recording & Perturbation Techniques (All-Optical Electrophysiology / Optopatch):**
+  - **GEVIs:** `somArchon1` (expressed in PCs, VIP+, and SST+ cells) and the faster GEVI `QuasAr6b` (in fast-spiking PV+ interneurons), imaged at **1,000 Hz (1 kHz)** using SLM-patterned 640-nm red laser illumination.
+  - **Optogenetic Perturbation:** Co-expressed blue-shifted channelrhodopsin `somCheRiff` activated with independently SLM-patterned 488-nm blue light targeted to individual recorded cells.
+  - **Protocols:**
+    1. Spontaneous voltage recording across rest vs. locomotion.
+    2. **Step-wise optical depolarization (`F–I` curves):** Increasing 488-nm laser intensities during rest vs. locomotion to measure input–output gain and threshold across simple spikes vs. bursts.
+    3. **Prolonged optical depolarization:** Used to probe membrane conductance/driving force and isolate inhibitory vs. excitatory contributions to intracellular theta oscillations.
+
+---
+
+### 3. BTSP / Complex-Spike / Bursting & Subthreshold Signatures Measured
+- **Simple Spikes vs. Bursting (Complex Spikes) in CA1 PCs:** Using 1-kHz optical electrophysiology combined with targeted optogenetic current injection, Yang et al. explicitly separated **PC bursting (complex spikes)** from **simple spikes** in $F$–$I$ input–output curves across behavioral states.
+- **Intracellular Subthreshold Theta Oscillations:** Measured directly during spontaneous behavior and during prolonged optogenetic depolarization in both PCs and interneurons (VIP, SST, PV).
+- **No Direct Place-Field / BTSP Induction Assay:** Because mice were on a motorized treadmill without a spatial navigation/VR learning task, canonical spatial BTSP signatures (place field formation, asymmetric Vm ramps, backward COM shifts) were **not** tested.
+
+---
+
+### 4. Nuances, Variations & Departures Relevant to Canonical BTSP
+
+#### A. Signatures WITHOUT Learning / Behavioral-State Gating of Complex-Spike Bursting
+1. **Selective Divisive Gain Reduction of PC Bursting (Complex Spikes) During Locomotion:**
+   - During active locomotion (vs. quiet rest), **spontaneous firing rates decreased in CA1 PCs and VIP+ interneurons**, while **increasing in SST+ and PV+ interneurons**.
+   - Optogenetic $F$–$I$ curves revealed **output-specific gain modulation**: locomotion produced a **divisive gain reduction selectively on pyramidal cell bursting**, while **simple spikes remained unaffected**.
+   - *Relevance to BTSP:* In canonical BTSP, dendritic plateau potentials and somatic complex-spike bursts are required to bridge behavioral timescales and trigger potentiation. Yang et al. demonstrate that the transition to active locomotion engages an inhibitory circuit state (elevated SST+ and PV+ activity, reduced VIP+ disinhibition) that **selectively suppresses burst/complex-spike gain divisively** without shutting down simple-spike output. Consequently, the same excitatory drive that evokes bursts/complex spikes at rest generates fewer bursts during locomotion—providing a direct biophysical mechanism by which behavioral state and dendritic/somatic inhibition gate burst-dependent plasticity.
+2. **Inhibitory Drive of Intracellular Theta Oscillations:**
+   - Prolonged optogenetic depolarization protocols combined with modeling showed that **intracellular theta oscillations in PCs and VIP+ cells are predominantly driven by inhibitory synaptic inputs** (rather than purely rhythmic excitatory drive).
+
+#### B. Learning / Plasticity WITHOUT Canonical Signatures
+- *Not directly applicable / not tested:* Yang et al. (2026) did not track place-field emergence or spatial learning; their findings address state-dependent E/I balance, theta generation, and spike-mode gain control rather than spatial tuning curves.
+
+---
+
+### 5. Authors' Explanations vs. Empirical Illustration (Yang et al., 2026)
+- **Causally Tested via Direct Single-Cell Perturbation (`somCheRiff` Optogenetics):**
+  - Unlike purely observational imaging studies, Yang et al. **causally perturbed membrane depolarization** at the single-cell level using SLM-targeted `somCheRiff` photostimulation during rest vs. locomotion to measure true input–output ($F$–$I$) gain curves and voltage-dependent theta oscillations under controlled depolarization.
+- **Mechanistically Modeled (Two-Compartment Biophysical Model):**
+  - To explain why locomotion reduces spontaneous PC firing and **divisively suppresses PC bursting while sparing simple spikes**, the authors constructed a **two-compartment biophysical model** (coupled somatic and dendritic compartments).
+  - **Proposed Mechanism:** The observed divisive gain reduction in PC bursting is **not** simply pure inhibition overriding excitation; rather, it stems from a **coordinated, balanced increase in both excitatory (E) and inhibitory (I) synaptic inputs** delivered onto **both somatic and dendritic compartments** during locomotion. Increased balanced conductance (shunting) plus enhanced SST+/PV+ inhibition dampens dendritic electrogenesis/burst amplification while preserving the linear simple-spike $F$–$I$ relationship.
+
+---
+
+## Comparative Synthesis: Implications for BTSP Nuances Across Both 2026 Studies
+
+| Dimension | Kipper et al. (2026) (*Nat. Commun.*) | Yang et al. (2026) (*Neuron*) | Relevance to Non-Canonical BTSP |
+| :--- | :--- | :--- | :--- |
+| **Core Modality** | 1P GEVI (`somArchon1`, 500 Hz) | All-optical 1P GEVI (`somArchon1`/`QuasAr6b`, 1 kHz) + `somCheRiff` optogenetics | Direct intracellular Vm + spike-mode resolution in genetically defined CA1 cells |
+| **Behavior** | 160-cm VR track (familiar, 2-wk longitudinal, novel teleportation) | Treadmill rest vs. controlled locomotion (`10 cm/s`) | Navigation/remapping vs. behavioral-state E/I gating |
+| **Cell Types** | CA1 PNs, SST+ INs | CA1 PCs, VIP+, SST+, PV+ INs | Dissects local inhibitory microcircuit around PNs |
+| **PC vs. SST Activity During Active/Novel State** | Novel VR teleportation: **↑ SST** (~7 laps), **↓ PN** | Locomotion vs. rest: **↑ SST, ↑ PV**, **↓ VIP, ↓ PC** | Challenges simple "SST drops to disinhibit dendrites for BTSP"; SST/PV increase to sparsen/gate PCs |
+| **Burst / Complex-Spike Findings** | PN `% ISIs ≤ 10 ms` = `26.7%`, but only `32%` are place cells; no direct plateau-to-PF tracking | Locomotion causes **divisive gain reduction selectively on PC bursting**, **sparing simple spikes** | Explains how high balanced E/I + SST/PV inhibition selectively gates burst/plateau generation |
+| **Subthreshold Place-Field Signatures** | PN PFs: **asymmetric Vm ramp** + **↑ theta**; SST PFs (`20%`): **symmetric Vm ramp** + **flat theta** | Prolonged depolarization shows **PC & VIP theta driven largely by inhibition** | Shows interneuron spatial tuning arises without canonical asymmetric BTSP kernels |
+| **Evidence Level** | Observational + longitudinal/remapping; circuit explanations speculated | Observational + single-cell optogenetic perturbation + 2-compartment biophysical model | Mechanistically tests balanced somatic/dendritic E/I scaling for burst gain control |

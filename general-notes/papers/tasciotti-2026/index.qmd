@@ -1,0 +1,69 @@
+---
+title: "Notes on the Tasciotti 2026 paper"
+---
+
+Tasciotti, S. et al. (2026). “Clustered inputs engage dendritic nonlinearities and calcium signaling to support efficient place-field formation in CA1 pyramidal neurons.” *Cell Reports*, **45**(8), 117793. [doi:10.1016/j.celrep.2026.117793](https://doi.org/10.1016/j.celrep.2026.117793).
+
+## Why it is interesting {#sec-tasciotti-paper}
+
+The paper connects realistic synapse placement to dendritic computation: clustering excitatory inputs helps CA1 neurons form stable place fields with fewer active synapses and stronger local calcium signaling. For our project, the particularly interesting finding is that recovering somatic excitability after disrupting clustering does not recover the dendritic calcium dynamics. Matching a neuron's firing output may therefore miss differences in the signals that drive plasticity.
+
+This makes synapse location a useful modeling constraint alongside channel dynamics and synaptic strength. It also raises a question for our work on plateaus and inhibition: how does the spatial arrangement of inputs change which dendritic events occur and which synapses become eligible for plasticity? This is our interpretation of the supplied abstract, rather than an additional result from the paper.
+
+## Notes from Discord {#sec-tasciotti-discord}
+
+Amalya's concrete suggestion was to **rerun the Fogel model using the realistic synaptic locations mapped by Tasciotti et al.** She had been exploring the contributions of different currents to complex spikes in that model and was interested in how anatomical placement might affect the results. The rerun remains a proposal in the available discussion. [Amalya's suggestion](https://discord.com/channels/1539979397027729482/1560005923475562667/1560254013130416159).
+
+Karim also listed synaptic clustering and its possible molecular substrates as a candidate research direction, although that discussion did not explicitly name this paper. The group initially chose to focus on molecular eligibility traces. [Meeting notes](https://discord.com/channels/1539979397027729482/1542559804344762429/1545093338171047987).
+
+The dedicated paper thread contains Amalya's citation and Dylan's article link. Most of the substantive discussion is in the Fogel thread; there is no detailed critique or completed reproduction of Tasciotti's results in the messages retrieved.
+
+## Amalya's questions and expectations {#sec-tasciotti-amalya}
+
+In a separate message to Dylan, Amalya outlined what she wants to understand and test:
+
+- **Event waveforms:** the paper discusses nonlinear dendritic events without calling them plateaus. She wants membrane-potential ($V_m$) traces extracted to clarify the events' shape; her request specifically says traces of “linear dendritic events.”
+- **Sequence of events:** what happens around the nonlinear dendritic events? In particular, do somatic action potentials and back-propagating action potentials (bAPs) precede them?
+- **Dependence on calcium channels:** her reading is that clustering does not affect calcium dynamics, and she suspects this reflects the model's calcium conductances—the channel types and their distribution along the trunk. This interpretation needs checking against the specific conditions and readouts in the paper, since the supplied abstract reports clustering-dependent calcium effects.
+- **Channel perturbations:** she asks whether additional simulations could add or remove ion channels to test how those modeling choices affect the results.
+
+These are her initial questions and proposed tests; she offered to follow up with a more detailed list.
+
+## Ion-channel modeling {#sec-tasciotti-ion-channels}
+
+The paper models membrane currents using ion-channel mechanisms written in **NMODL**, NEURON's mechanism-description language. The methods passage copied from the paper lists eleven currents: transient and persistent sodium currents; delayed-rectifier, A-type, and muscarinic potassium currents; a hyperpolarization-activated current; T-, L-, and R-type calcium currents; and slow and medium calcium-dependent potassium currents. @tbl-tasciotti-ion-channels summarizes this inventory.
+
+The authors state that they made **minor modifications to the kinetics and distribution of some channels**. The supplied passage does not identify the affected channels, give their kinetic equations or parameters, or specify their spatial distributions. Those details need to be checked in the methods and implementation before assessing how calcium-channel placement might influence the dendritic events raised in Amalya's questions.
+
+| Current | Channel/current description | Distinguishing property named in the passage |
+|:--|:--|:--|
+| $I_{\mathrm{Na}}$ | Inward transient sodium current | Transient |
+| $I_{\mathrm{Kdr}}$ | Outward delayed-rectifier potassium current | Delayed rectifier |
+| $I_{\mathrm{A}}$ | A-type potassium current | A-type |
+| $I_{\mathrm{Nap}}$ | Persistent sodium current | Persistent |
+| $I_{\mathrm{h}}$ | Hyperpolarization-activated current | Activated by hyperpolarization |
+| $I_{\mathrm{m}}$ | Slowly activating muscarinic potassium current | Slow activation; muscarinic |
+| $I_{\mathrm{CaT}}$ | T-type calcium current | T-type channel |
+| $I_{\mathrm{CaL}}$ | L-type calcium current | L-type channel |
+| $I_{\mathrm{CaR}}$ | R-type calcium current | R-type channel |
+| $I_{\mathrm{sAHP}}$ | Slow calcium-dependent potassium current | Calcium-dependent; slow |
+| $I_{\mathrm{mAHP}}$ | Medium calcium-dependent potassium current | Calcium-dependent; medium |
+
+: Ion-channel currents listed in the paper passage supplied for these notes. {#tbl-tasciotti-ion-channels}
+
+## Notes on github repository {#sec-tasciotti-github}
+
+[Poirazi-Lab/Tasciotti_et_al_2026](https://github.com/Poirazi-Lab/Tasciotti_et_al_2026/)
+
+The workflow is **reconstructed anatomy → electrical cell model + synaptic inputs → NEURON simulation controlled by Python → analysis and figures**:
+
+1. **Load reconstructed neurons.** SWC/ESWC files describe the branching geometry, radii, and connections; extended files also carry synapse locations and sizes. The code processes existing reconstructions.
+2. **Build a multicompartment electrical model.** The `Cell` class in `Code_data_generation/Class_CA1_Pyr_standardized.py` imports the morphology into NEURON, divides branches into computational segments, and provides methods to assign membrane properties, ion channels, and calcium dynamics.
+3. **Assign synaptic inputs.** Connectivity scripts map place-related, background, and inhibitory spike trains onto synapses, comparing clustered and shuffled configurations. Here, “connectivity” mainly means input targeting on a single reconstructed cell.
+4. **Simulate and record.** `Code_data_generation/Cluster_stimulation.py` assembles the experiment and records voltage, calcium, and currents. Calls such as `h.finitialize(...)` and `h.continuerun(...)` invoke NEURON's simulation engine from Python.
+
+Python assembles and controls the experiment; NEURON solves the cell dynamics. Channel and synapse equations also live in NMODL `.mod` files under `Code_data_generation/mechanisms`, which must be compiled before running simulations. For example, `ampa_nmda.mod` defines the excitatory mechanism instantiated as `h.AmpaNmda(...)`.
+
+Brian2 is used in some spike-train generation code. SciPy's `dendrogram` in `Figure_2.py` plots hierarchical synapse clusters; it does not construct the neuron.
+
+[Raw notes](raw-notes.qmd) contain the full discussion summaries, source links, and search coverage.

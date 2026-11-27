@@ -1,0 +1,189 @@
+---
+title: "Dossier 02: Novelty, Familiarization, and CA1 vs. CA3 Population-Level BTSP Dynamics"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+This dossier synthesizes two landmark population two-photon (2P) $\mathrm{Ca}^{2+}$ imaging and modeling studies investigating how Behavioral Timescale Synaptic Plasticity (BTSP) manifests across hippocampal pyramidal populations during novelty, familiarization, and subfield-specific circuit processing (CA1 vs. CA3):
+
+1. **Priestley et al. (2022)** (*Neuron*) — Novelty-gated enrichment of BTSP-like signatures vs. non-BTSP ("Other") place field formation in CA1.
+2. **Madar et al. (2025)** (*Nature Neuroscience*; bioRxiv preprint 2023) — Spiking-model comparison of BTSP vs. STDP across CA1 and CA3 during familiarization, uncovering dynamic plateau probabilities, abrupt jumps vs. drift, and CA3-specific kernel symmetry.
+
+---
+
+## Paper 1: Priestley et al. (2022)
+
+### 1. Citation & Verification
+* **Authors:** James B. Priestley, John C. Bowler, Sebi V. Rolotti, Stefano Fusi, Attila Losonczy
+* **Year:** 2022 (bioRxiv preprint July 2021)
+* **Title:** *Signatures of rapid plasticity in hippocampal CA1 representations during novel experiences* (bioRxiv title: *Signatures of rapid synaptic learning in the hippocampus during novel experiences*)
+* **Journal:** *Neuron*, 110(12): 1978–1992.e6
+* **DOI:** `10.1016/j.neuron.2022.03.026` (bioRxiv DOI: `10.1101/2021.07.02.450956`)
+* **PMID / PMCID:** PMID `35447088` / PMCID `PMC9233041`
+* **URL:** `https://pmc.ncbi.nlm.nih.gov/articles/PMC9233041/`
+* **Verification Basis:** Full-text open-access verification via `PMC9233041` (STAR Methods, Results, Discussion) and bioRxiv preprint metadata.
+* **Classification:** Experimental *in vivo* hippocampal CA1 population 2P $\mathrm{Ca}^{2+}$ imaging study paired with single-neuron computational (LNP) simulation.
+
+---
+
+### 2. Experimental Preparation & Measurements
+* **Species / Strain:** Adult male wild-type C57BL/6J mice (8–16 weeks old; Jackson Laboratory Stock No. 000664).
+* **Hippocampal Region / Cell Type:** Dorsal hippocampal area **CA1** pyramidal neurons (pan-neuronal synapsin promoter expression in the CA1 pyramidal cell layer).
+* **Recording & Labeling Technique:**
+  * **2P $\mathrm{Ca}^{2+}$ imaging** through a 3 mm glass-bottomed stainless-steel imaging cannula implanted over dorsal CA1 following aspiration of overlying cortex.
+  * Viral indicator: **rAAV1-Syn-GCaMP6f-WPRE-SV40** (500 nL injected at AP $-2.0\text{ mm}$, ML $-1.5\text{ mm}$, DV $-1.2\text{ mm}$ relative to bregma).
+  * **No acute circuit/pharmacological perturbations** were performed; this is an observational/longitudinal imaging and computational analysis study.
+* **Behavioral Task & Apparatus:**
+  * Head-fixed mice (water-deprived to 85–90% baseline weight) running on a low-friction wheel coupled via rotary encoder to a **5-LCD virtual reality (VR) linear track** ($3\text{ m}$ / $300\text{ cm}$ track length; $2\text{ s}$ blank-screen inter-trial interval teleportation at track end).
+  * Fixed sucrose water rewards delivered at ~1.2 m and ~2.7 m along the 3 m track.
+  * **Context-Switch Paradigm:** Mice were pre-trained on a **Familiar** 3 m VR track, then imaged over **3 consecutive days** during alternating blocks/switches between the Familiar track and a **Novel** VR track (e.g., **Switch 1 on Day 1** = first exposure to the novel context). Each mouse underwent two 3-day experiment sequences using two distinct novel contexts (same familiar context).
+* **Dataset Scale:** **6 mice**, **35 imaging sessions** from **12 experiments**, averaging **$391 \pm 39$ CA1 neurons per session**.
+
+---
+
+### 3. BTSP / Plateau / Complex-Spike Signatures Quantified
+Because somatic 2P $\mathrm{Ca}^{2+}$ imaging does not directly resolve subthreshold dendritic plateau potentials, Priestley et al. operationalized **population-level spatiotemporal signatures** of BTSP starting from each place field's **formation trial** (requiring $\ge 10$ active trials from onset, analyzed in a $150\text{ cm}$ spatial window centered on the field):
+
+1. **Unsupervised NMF + K-means Classification:**
+   * Non-Negative Matrix Factorization (NMF) decomposed the first 10 trials of every newly formed place field into **11 components**: 10 components representing centered place fields on individual trials, plus **1 component explicitly capturing a forward-shifted spatial profile exclusively on Trial 1 (the formation trial)**.
+   * **K-means clustering ($k = 2$)** in NMF weight space partitioned newly formed fields into **"BTSP-like"** vs. **"Other"** clusters.
+   * A post-hoc linear classifier trained on formation trial gain, initial shift, field width, and trial-to-trial stability decoded the cluster label with **85% average accuracy**.
+2. **Formation Trial Gain (Putative Plateau/Burst Proxy):**
+   * Defined as peak $\mathrm{Ca}^{2+}$ activity on the formation trial divided by the mean peak activity across the remaining trials.
+   * BTSP-like fields exhibited dramatically higher formation trial gain than "Other" fields (Kolmogorov–Smirnov test, **$p = 1.86 \times 10^{-77}$**; $p < 6.68 \times 10^{-41}$ in pooled subset checks), matching the large somatic burst / dendritic plateau $\mathrm{Ca}^{2+}$ transient on the induction trial followed by lower maintenance amplitudes.
+3. **Initial COM / Backward Shift:**
+   * BTSP-like fields showed a pronounced **forward-shifted spatial profile on the formation trial** relative to subsequent trials—i.e., a **backward shift** of the place field COM on subsequent traversals against the direction of running (KS test on initial shift separation, **$p = 0$**).
+   * At the population level, Novel Day 1 early trials exhibited a transient backward drift across $\pm 75\text{ cm}$ spatial cross-correlation windows.
+4. **Velocity-Dependent Field Width & Velocity Filtering:**
+   * Consistent with BTSP's seconds-long temporal eligibility window, **running velocity on the formation trial positively correlated with subsequent place field width** in both familiar and novel environments ($p < 0.05$ across switches), with steeper linear coupling slopes in novel vs. familiar contexts.
+   * Spatial velocity filter models revealed that **BTSP-like field density is positively predicted by running velocity** across longer spatial lags.
+
+---
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Novelty Enrichment vs. Decay in Familiar Contexts
+* **Novelty surge & decay:** During the very first exposure to a novel context (**Day 1, Switch 1**), the fraction of newly formed fields classified as **BTSP-like** surged to **nearly 60% on average**. Across subsequent trial blocks, Days 2–3, and **familiar contexts**, this fraction decayed to **below 40%** of fields.
+* **Why BTSP signatures wane in familiarity:** Place fields continue to exist and form in familiar environments, *not* solely because bursts fail, but because **novelty acts as a global modulator of effective learning rate / plasticity mode**, upregulating rapid plateau-driven BTSP during initial exploration and shifting toward non-BTSP ("Other") formation and stable maintenance as familiarity accumulates.
+
+#### B. Learning WITHOUT Canonical BTSP Signatures ("Other" Place Fields)
+* **Substantial non-BTSP population:** Even in novel environments (~40%+) and especially in familiar blocks (>60%), a large fraction of newly formed CA1 place fields fall into the **"Other"** cluster and **lack canonical BTSP signatures**:
+  * Lower formation-trial gain (no large induction-lap amplitude overshoot).
+  * Absence of the forward-shifted formation-trial profile / backward COM shift.
+  * **Narrower** spatial field widths on later trials.
+  * **Higher trial-to-trial stability** after formation than BTSP-like fields.
+* **Opposing spatial & behavioral tuning:**
+  * **"Other" fields** are **strongly enriched near reward zones** (~1.2 m and ~2.7 m, where mice reliably decelerate) and their density is **negatively predicted by current running velocity** on a short spatial scale.
+  * **BTSP-like fields** accumulate preferentially in **inter-reward regions** (where running velocity is higher and steadier).
+  * Context-invariant cells (coding reward/end-tunnel cues identically across contexts) are very rare (~**1%**, Fig. S1H).
+* **Prior-literature departures explicitly acknowledged:** The Discussion notes that new place fields can appear in familiar or novel environments **without plateau-associated complex spiking** (citing Cohen et al., 2017; Lee et al., 2012; McKenzie et al., 2021) or via amplification of **latent subthreshold spatial tuning**.
+
+#### C. Signatures WITHOUT Long-Term Stability / Methodological Scope Boundaries
+* **Lower stability & post-formation amplitude decay:** Even among successfully formed BTSP-like fields, trial-to-trial stability is **lower** than that of "Other" fields, and activity amplitude drops sharply after the formation lap.
+* **Methodological caveat on "bursts without fields":** Because Priestley et al.'s NMF/clustering pipeline requires place fields to persist for **at least 10 active trials from onset**, the main quantitative analysis characterizes BTSP signatures *conditioned on successful field formation* rather than directly quantifying the conversion probability of isolated large $\mathrm{Ca}^{2+}$ transients that fail to produce a $\ge 10$-trial place field.
+
+---
+
+### 5. Authors' Explanations vs. Empirical Illustration
+* **What is empirically shown:**
+  1. Unsupervised decomposition cleanly separates newly formed CA1 fields into BTSP-like and non-BTSP ("Other") phenotypes.
+  2. BTSP-like formation is enriched on initial novel exposure (~60%) and decays with familiarity (<40%).
+  3. BTSP-like and "Other" fields are spatially and behaviorally dissociated (inter-reward high-velocity enrichment vs. reward-zone low-velocity enrichment).
+* **What is computationally modeled (Clarification on Cascade Models):**
+  * **Important distinction:** Priestley et al. (2022) **cite** cascade/multi-timescale synaptic memory theories (*Roxin & Fusi, 2013*; *Benna & Fusi, 2016*) in the Introduction and Discussion to frame the stability–plasticity trade-off, **but they do NOT implement a multi-state Benna–Fusi cascade synapse model**.
+  * Instead, they simulate a **single-neuron Linear–Nonlinear–Poisson (LNP) model** of CA1 receiving **300 Gaussian CA3 place-cell inputs** ($A = 30\text{ Hz}$, $\sigma = 10\text{ cm}$, $x(t) \in [0, 3]\text{ m}$) with a $0.5\text{ s}$ plateau-mediated burst step function on Trial 0 undergoing BTSP (including tests of bidirectional/weight-dependent dynamics and learning-rate modulation) to verify that NMF + K-means accurately recovers BTSP signatures under 2P $\mathrm{Ca}^{2+}$ imaging noise and dynamics.
+* **What is speculated in the Discussion (No causal perturbations tested):**
+  * Novelty is proposed to act as a **state-dependent modulator of the effective CA1 learning rate**, potentially mediated by neuromodulators (**ACh**, **DA**, **NE / locus coeruleus**) and local inhibitory/disinhibitory microcircuits (**PV**, **VIP**, dendritic inhibition) that gate dendritic plateau probability and instructive plasticity signals.
+  * "Other" fields near rewards are proposed to arise from alternative plasticity rules (e.g., Hebbian/non-plateau mechanisms) or potentiation/amplification of pre-existing latent subthreshold inputs.
+
+---
+
+## Paper 2: Madar et al. (2025)
+
+### 1. Citation & Verification
+* **Authors:** Antoine D. Madar, Anqi Jiang, Can Dong, Mark E. J. Sheffield
+* **Year:** 2025 (Epub March 20, 2025; bioRxiv preprint October 17, 2023 by Madar, Dong, & Sheffield)
+* **Title:** *Synaptic plasticity rules driving representational shifting in the hippocampus* (bioRxiv preprint title: *BTSP, not STDP, Drives Shifts in Hippocampal Representations During Familiarization*)
+* **Journal:** *Nature Neuroscience*, 28: 848–860
+* **DOI:** `10.1038/s41593-025-01894-6` (bioRxiv DOI: `10.1101/2023.10.17.562791`)
+* **PMID / PMCID:** PMID `40113934`; preprint archived at PMCID `PMC10614909`
+* **URL:** `https://pmc.ncbi.nlm.nih.gov/articles/PMC10614909/` (preprint full text) and `https://pubmed.ncbi.nlm.nih.gov/40113934/`
+* **Verification Basis:** Full-text open-access analysis of `PMC10614909` (Methods, Results, Tables 1–3, Discussion) cross-checked against 2025 *Nature Neuroscience* metadata (`PMID: 40113934`). *(Note: Any publisher-paywalled 2025 revisions beyond `PMC10614909`—such as additional analyses contributed by second author Anqi Jiang—are not accessible in full text via open search and are noted as such where exact 2025-only figures are unavailable.)*
+* **Classification:** Experimental *in vivo* hippocampal **CA1 and CA3** 2P $\mathrm{Ca}^{2+}$ dataset re-analysis (originating from Dong, Madar, & Sheffield, 2021, *Nature Communications*) combined with extensive **spiking neuron network modeling** comparing STDP and BTSP.
+
+---
+
+### 2. Experimental Preparation & Measurements
+* **Species / Strain:** Adult wild-type C57BL/6 mice.
+* **Hippocampal Regions / Cell Types:** Pyramidal neurons in both **CA1** ($n = 4$ mice) and **CA3** ($n = 7$ mice).
+* **Recording Technique:** In vivo **2P $\mathrm{Ca}^{2+}$ imaging** using **GCaMP6f** (no acute pharmacological/optogenetic perturbations).
+* **Behavioral Task:** Head-fixed mice running unidirectionally on a spherical treadmill along a **2–3 m VR linear track** with water rewards at track end, across **Familiar (F)** and **Novel (N)** environments.
+* **Dataset Scale (Place Fields tracked $\ge 15$ laps from onset):**
+  * **CA1 Novel (CA1N):** **1,167 PFs**
+  * **CA1 Familiar (CA1F):** **1,068 PFs** (total CA1: **2,235 PFs**)
+  * **CA3 Novel (CA3N):** **235 PFs**
+  * **CA3 Familiar (CA3F):** **179 PFs** (total CA3: **414 PFs**)
+
+---
+
+### 3. BTSP / Plateau / Complex-Spike Signatures Quantified
+Unlike Priestley et al. (2022), Madar et al. in `PMC10614909` **did not quantify individual $\mathrm{Ca}^{2+}$ transient amplitudes** on putative induction laps; instead, they inferred plasticity rules from **trial-by-trial spatial Center-of-Mass (COM) trajectories** of place fields:
+
+1. **Onset-Centered Linear Regression of COM:**
+   * Each PF's COM trajectory was aligned to its **onset lap** (first lap of emergence, spanning $\ge 15$ laps) and fit by linear regression ($F$-test, $p < 0.05$) to classify fields as:
+     * **Backward-shifting** (significant negative slope; COM moves opposite to running direction)
+     * **Forward-shifting** (significant positive slope; COM moves along running direction)
+     * **Non-shifting** ($p \ge 0.05$)
+2. **Non-linear Jumps, Plateauing Exponentials & MSD Random-Walk Analysis:**
+   * Individual PF trajectories exhibit **abrupt lap-by-lap COM jumps and zigzags** interspersed with flat periods, well-fit by plateauing exponential curves rather than smooth monotonic ramps.
+   * Mean Squared Displacement (MSD) across later laps (laps 4–30) tested whether ongoing drift behaves like a stochastic diffusion process (random walk with constant diffusion coefficient $D$) driven by sporadic plasticity events:
+     * **CA1N:** $R^2 = 94.2\%$ ($p < 0.0001$)
+     * **CA1F:** $R^2 = 80.1\%$ ($p < 0.0001$)
+     * **CA3N:** $R^2 = 43.1\%$ ($p = 0.0002$)
+     * **CA3F:** $R^2 = 20.1\%$ ($p = 0.019$)
+
+---
+
+### 4. Nuances, Variations & Departures from Canonical BTSP (CA1 vs. CA3; Novel vs. Familiar)
+
+#### A. Coexistence of Backward Shifts, Forward Shifts, Non-Shifting Fields, and Lap-1 Appearance
+* **Not all fields shift backward:** Across both CA1 and CA3, PFs span a continuum: roughly **half** of CA1 PFs shift significantly, while the remainder are **non-shifting** ($p \ge 0.05$). Among shifting fields, **backward shifts** predominate in novelty, while a substantial minority exhibit **forward shifts**. *(Exact numerical percentage values for each individual bar in Fig. 1 are plotted graphically rather than tabulated in open text of `PMC10614909`.)*
+* **Lap-1 vs. delayed onset & post-onset decay:** PFs can emerge immediately on **Lap 1** or after a delay; critically, the probability of shift-inducing BTSP events ($p(\mathrm{CS})$) is **maximal at PF onset** and **decays rapidly** over subsequent laps to a low, persistent baseline rate. Thus, early/novel laps exhibit abrupt initial shifts, whereas later laps exhibit rare sporadic jumps driving steady-state random-walk drift.
+* **Familiarization suppresses backward shifting:** Transitioning from Novel to Familiar environments causes a **significant decrease in backward-shifting PFs** in both **CA1** ($p = 0.020$, paired $t$-test across mice) and **CA3** ($p = 0.008$).
+
+#### B. CA1 vs. CA3 Differences in Direction, Magnitude, and Timescale
+1. **Lower shifting prevalence in CA3:** CA3 displays a **significantly lower proportion of shifting PFs** than CA1 (~1/3 in CA3N vs. ~1/2 in CA1N).
+2. **Slower shifting speed in CA3:** Linear regression slopes (cm/lap) are **smaller (slower)** in CA3 than in CA1, particularly in novel environments, and random-walk MSD diffusion ($R^2$) is dramatically lower in CA3 ($43.1\%$ in CA3N, $20.1\%$ in CA3F vs. $94.2\%$ and $80.1\%$ in CA1).
+3. **Opposite familiarity effect on forward shifts in CA3:** While backward shifts decrease sharply in both regions during familiarization, **forward-shifting PFs increase in CA3F** ($p = 0.051$; vs. CA1 forward shift $p = 0.057$), making the **fraction of forward-shifting PFs higher in familiar CA3 than in familiar CA1**.
+
+---
+
+### 5. Authors' Explanations vs. Empirical Illustration: Spiking Network Models (BTSP vs. STDP)
+
+Madar et al. go far beyond empirical description by constructing **conductance/current-based LIF spiking models** (baseline **Model 1**, Tables 1–3) to test competing synaptic plasticity rules against the empirical CA1 and CA3 distributions:
+
+* **Baseline Model Setup (Tables 1–2):** $N = 100$ Poisson-spiking CA3 inputs with Gaussian place fields ($\sigma = 12.7\text{ cm}$), animal speed $15\text{ cm/s}$, $200\text{ cm}$ baseline track ($300\text{ cm}$ in Table 2 comparison to Mehta et al. 2000 / Yu et al. 2006), $R_m = 100\text{ M}\Omega$, simulated over 30 unidirectional laps ($n = 100$ simulations).
+* **Why Hebbian STDP Fails (Fig. 2):**
+  * Tested anti-symmetric pairwise STDP ($\mathcal{P}_1, \mathcal{P}_2$, $\tau_{\text{weight}} = 5\text{ s}$), with parameter sweeps and with added **spike-frequency/spike-rate adaptation (SFA)**.
+  * **Failure mode:** Under unidirectional traversal, STDP enforces a **rigid, uniform backward shift** across nearly all PFs and produces smooth, deterministic shifts rather than abrupt lap-by-lap jumps. It **cannot** reproduce the empirical coexistence of backward-shifting, forward-shifting, and stable/randomly-drifting PFs, nor can it explain single-lap formation (millisecond window vs. behavioral timescale). Adding SFA does not rescue STDP.
+* **Why BTSP Succeeds (Figs. 3–7; Table 3):**
+  * Implemented an eligibility trace $\mathcal{P}_{1,j}$ ($\tau_1 = 1.31\text{ s}$) and a complex-spike/plateau instructive trace $\mathcal{P}_2$ ($\tau_2 = 0.69\text{ s}$) triggered stochastically at probability **$p(\mathrm{CS})$** (tested around $0.002$–$0.005$ per spike), with $\eta_{\text{BTSP}} = 20\text{ pA}$, scaling constant $b = 1.1$, unbounded raw weights regularized by **homeostatic multiplicative synaptic normalization** ($\sum_j w_j(t) = \text{const}$), and instantaneous weight updates (and compared against Milstein-style weight-dependent bidirectional BTSP).
+  * **Three key mechanistic predictions accounting for all empirical departures:**
+    1. **Dynamic, rare $p(\mathrm{CS})$:** High $p(\mathrm{CS})$ at PF onset and during novelty drives rapid early shifts, then decays across laps to a rare stochastic baseline that produces **abrupt intermittent jumps** and **MSD random-walk drift** (explaining why many fields do not shift on most laps).
+    2. **Forward vs. Backward shifts from plateau timing & kernel shape:** Backward shifts occur when a plateau/CS fires inside or late in the current field (potentiating earlier-firing inputs via $\tau_1 > \tau_2$ asymmetry). Forward shifts emerge when a CS triggers early/near field entry, or when the BTSP kernel is symmetric/less asymmetric combined with synaptic normalization/depotentiation of trailing weights.
+    3. **CA3 vs. CA1 kernel & rate differences:** CA3 dynamics are explained by a **lower baseline $p(\mathrm{CS})$** than CA1 and an experience-dependent **transition from an asymmetric BTSP kernel in CA3N to a nearly symmetric BTSP kernel in CA3F**—which eliminates the net backward bias and elevates the fraction of forward-shifting PFs in familiar CA3.
+* **Mechanistic Evidence Boundary:** The plasticity rules and parameter differences ($p(\mathrm{CS})$ decay, CA3 kernel symmetrization) are **computationally inferred and quantitatively matched** to empirical population statistics; biological circuit causes (such as CA3 recurrent collateral dynamics, mossy fiber/EC3 input differences, dendritic inhibition, or neuromodulation regulating $p(\mathrm{CS})$) are **proposed in the Discussion** without causal circuit perturbations.
+
+---
+
+## Cross-Paper Synthesis
+
+| Dimension | Priestley et al. (2022) — CA1 Only | Madar et al. (2025 / `PMC10614909`) — CA1 vs. CA3 |
+| :--- | :--- | :--- |
+| **Core Observable** | First 10 trials post-formation via NMF + K-means (gain, initial shift, velocity-width scaling) | Post-onset COM trajectories ($\ge 15$ laps): linear slope, abrupt jumps, MSD drift |
+| **Canonical BTSP Prevalence** | **~60%** on Novel Day 1 (Switch 1); decays to **<40%** in familiar/later blocks | ~1/2 of CA1 PFs shift (mostly backward in novelty); ~1/3 in CA3N; drops in familiarity |
+| **Non-Canonical / Non-BTSP Mode** | **"Other" fields** (~40%+ novel, >60% familiar): low gain, no backward shift, narrower, more stable, reward-zone enriched, negative local velocity coupling | **Non-shifting** (~50%+), **forward-shifting** (especially **CA3F > CA1F**), abrupt intermittent jumps + random-walk diffusion |
+| **Why Signatures Wane with Familiarity** | Novelty globally upregulates effective learning rate / BTSP recruitment; familiarity shifts toward non-BTSP / stable coding | $p(\mathrm{CS})$ is maximal at PF onset & in novelty, then decays; in CA3, BTSP kernel also symmetrizes with familiarity |
+| **Computational Model Built** | **LNP CA1 single-neuron BTSP model** (300 CA3 inputs) to validate detection *(Benna–Fusi cascade cited only, not simulated)* | **LIF spiking models** comparing **STDP** (fails) vs. **BTSP** ($\tau_1=1.31\text{ s}, \tau_2=0.69\text{ s}$, dynamic $p(\mathrm{CS})$, multiplicative normalization, asymmetric vs. symmetric kernels) |
+| **Causal Perturbations?** | None (observational 2P imaging + LNP modeling) | None (re-analysis of 2P imaging + spiking model inference) |

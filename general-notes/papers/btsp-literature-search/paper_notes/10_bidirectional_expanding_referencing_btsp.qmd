@@ -1,0 +1,202 @@
+---
+title: "Deep Literature Dossier: Bidirectional, Expanding, and Reference-Frame BTSP (Magee & Romani Labs)"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+**Scope**: Full-text analysis of three open-access papers from the Magee and Romani laboratories examining how Behavioral Timescale Synaptic Plasticity (BTSP) operates beyond single-shot *de novo* place field formation in silent cells—specifically addressing (1) bidirectional depression/translocation in active place cells, (2) multi-day expansion, overnight decay, and daily BTSP reconstitution of stable memory representations, and (3) dual-input referencing vs. plateau-driven BTSP during goal/reward-switch remapping.
+
+---
+
+## Comparative Summary Matrix
+
+| Study | Model / Task / Region | Primary Recording & Perturbation | Core Departure from Canonical Single-Shot Potentiating BTSP | Mechanistic Evidence Level |
+| :--- | :--- | :--- | :--- | :--- |
+| **Milstein et al. (2021)** (*eLife*) | Head-fixed mouse; circular treadmill (~185–187 cm) with cues + fixed sucrose reward; dorsal CA1 pyramidal cells | *In vivo* whole-cell patch-clamp ($V_m$) + LFP; somatic step current plateaus (700 pA, 300 ms) & subthreshold/suprathreshold $V_m$ perturbations; biophysical & network modeling | Purely potentiating BTSP fails when plateaus occur in cells with pre-existing place fields: plateaus induce **bidirectional plasticity** (potentiation near plateau + **behavioral-timescale synaptic depression** over ±2 to ±6 s near the prior field), translocating/erasing the original field via **inverse initial synaptic weight-dependence** ($W$), not postsynaptic $V_m$ or spiking. | **Causal perturbation** ($V_m$ depolarization/hyperpolarization rules out postsynaptic activation state) + **quantitative mathematical & network modeling**. |
+| **Vaidya et al. (2025)** (*Nature Neuroscience*) | Head-fixed mouse; 7-day longitudinal cue-rich treadmill (180 cm) with alternating light-cued reward locations (RL1=100 cm, RL2=160 cm); dorsal CA1 pyramidal cells | 7-day 2P $\text{Ca}^{2+}$ imaging (2,511 GP5.17 neurons, 10 mice); *ex vivo* slice patch + 2P GCaMP6f calibration; reanalyzed *in vivo* whole-cell $V_m$; three-pool & cascade state modeling | Multi-day memory stability is **not** maintained by permanent Day-1 Schaffer collateral weight stabilization: even "sustained" PCs (>2 days) show weak residual activity at session start (only 52% meet PC criteria pre-BTSP) and are **reconstituted daily by BTSP**, while putative plateau probability increases with prior active-day history ($R^2 = 0.76$). | **Empirical longitudinal observation** + *ex vivo*/*in vivo* plateau calibration + **computational cascade-state modeling** (mechanism of history-dependent plateau enhancement proposed/modeled, not causally perturbed). |
+| **Qian, Li & Magee (2025)** (*Nature Neuroscience*) | Head-fixed mouse; cue-rich linear treadmill (180–184 cm) with reward location switch (50→140 cm or 184→92 cm), familiar vs. novel belts; dorsal CA1 pyramidal cells | Multi-day 2P $\text{Ca}^{2+}$ imaging (GP5.17); *in vivo* whole-cell $V_m$ recordings ($n=26$ cells) with initial plateau induction followed by reward switch | Remapping after reward switch is **heterogeneous and partially BTSP-independent**: CA1 splits into space-, goal-, and intermediate-referenced PCs (shifting to ~10× goal dominance on a second belt). Individual cells simultaneously receive **pre-existing space- and goal-referenced synaptic inputs** whose ratio predicts initial PF shift *before* any plateaus ($R^2=0.72$), while reward switch elevates spontaneous plateaus 50-fold (0.003→0.15 per 100 spikes) to overwrite/reinforce fields via BTSP in a subset (~63.5% space, ~74.1% goal in imaging). | **Empirical intracellular dissection** ($V_m$ subtraction before spontaneous plateaus) + longitudinal 2P imaging + observational tracking of spontaneous plateaus (**no causal circuit perturbation** of EC3/CA3/interneurons). |
+
+---
+
+## Paper 1: Milstein et al. (2021)
+
+### 1. Citation & Verification
+- **Full Citation**: Milstein AD, Li Y, Bittner KC, Grienberger C, Soltesz I, Magee JC, Romani S (2021). "Bidirectional synaptic plasticity rapidly modifies hippocampal representations." *eLife* 10:e73046.
+- **Identifiers**: DOI: `10.7554/eLife.73046` | PMID: `34882093` | PMCID: `PMC8776257`
+- **Verification Basis**: Complete full text read from disk (`Milstein_2021_PMC8776257.txt`), including Results, Discussion, Materials & Methods, Equations (1)–(21), and all figure/supplement captions.
+- **Experimental Hippocampal Measurement**: **Yes** — *in vivo* intracellular whole-cell recordings from mouse dorsal hippocampal CA1 pyramidal neurons (combined with biophysical single-cell and 500-neuron CA1 network modeling).
+
+### 2. Experimental Preparation & Measurements
+- **Species & Task**: Adult mice (6–12 weeks old, either sex) head-fixed and water-restricted, running laps for a dilute sucrose reward at a fixed location on a cue-enriched circular/linear treadmill (~185–187 cm belt with visual and tactile cues).
+- **Hippocampal Region & Cell Type**: Dorsal CA1 pyramidal neurons (*in vivo* blind whole-cell patch-clamp guided by an extracellular LFP electrode detecting theta-modulated spiking and ripple amplitude at 1.0–1.2 mm depth).
+- **Recording & Perturbation Techniques**:
+  - *In vivo* current-clamp whole-cell recordings ($V_m$ digitized at 20 kHz; 134 mM K-gluconate internal; silent-cell comparison pool $n=29$ inductions, of which 17 were previously reported in Bittner et al., 2017).
+  - **Plateau induction**: Brief somatic step currents (700 pA, 300 ms) injected at a fixed spatial location for consecutive laps (typically ~5 laps, range 1 to >5 laps; 26 plasticity inductions in 24 place cells: 8 with natural pre-existing place fields, 16 with an initial place field experimentally induced via Induction 1, and 2 cells tested with a 3rd induction at another location; plus $n=5$ separate recordings with spontaneous naturally occurring plateaus modifying pre-existing place fields).
+  - **Somatic $V_m$ perturbations during plasticity induction**:
+    - *Silent cell + artificial depolarization* ($n=8$): ~+100 pA current injection during induction laps to depolarize $V_m$ by ~+10 mV and increase spiking (baseline AP rate $0.26 \pm 0.25$ Hz $\rightarrow$ first induction lap $4.8 \pm 1.4$ Hz).
+    - *Place cell + artificial hyperpolarization* ($n=5$): ~−150 pA current injection around the initial place field during induction laps to hyperpolarize $V_m$ by ~−15 mV and suppress spiking (baseline in-field AP rate $10.66 \pm 0.93$ Hz $\rightarrow$ first induction lap $0.06 \pm 0.06$ Hz).
+    - *Silent cell + large hyperpolarization* (Fig 4—figure supplement 2): −500 pA current injection (~−40 to −50 mV hyperpolarization for ~3 s ending 500 ms before the +700 pA plateau).
+  - **Modeling**: (a) Biophysical/morphological CA1 pyramidal neuron simulation (based on Grienberger et al., 2017) to verify dendritic/spine $V_m$ effects of somatic perturbations; (b) single-cell mathematical weight-dependent BTSP model (200 CA3 inputs, 9 free parameters fit via simulated annealing across 30,000 configurations); (c) 500-neuron CA1 firing-rate network model with feedback inhibition.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+- Canonical plateau potentials (300 ms evoked, or spontaneous plateaus up to ~800 ms) are measured directly in $V_m$ and used to induce BTSP.
+- In silent cells, plateaus induce pure potentiation: an asymmetric subthreshold $V_m$ ramp depolarization peaking near the plateau location (ratio of potentiation duration before vs. after plateau onset = 2.2 in place cells, similar to silent cells), with spatial width linearly proportional to the animal's running velocity during induction laps ($p = 1.8 \times 10^{-6}$).
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Why Canonical Purely-Potentiating BTSP Fails in Pre-Existing Place Cells (Bidirectional Plasticity & Translocation)
+- **Empirical failure of monotonic potentiation**: If BTSP were purely potentiating, evoking a plateau at a new location in an active place cell would simply add a second place field. Instead, evoking plateaus 0–150 cm from an existing place field **translocates** the place field toward the new plateau location (average distance of new $V_m$ ramp peak to plateau = $19.5 \pm 4.7$ cm, $n=26$; also observed with $n=5$ spontaneous natural plateaus).
+- **Bidirectional $\Delta V_m$ measurements**: Subtracting pre-induction from post-induction spatially binned $V_m$ ramps reveals both positive (potentiating) and negative (depressing/hyperpolarizing) changes:
+  - Peak positive $\Delta V_m$ near the plateau: **$6.73 \pm 0.73$ mV** (mean $\pm$ SEM, $n=26$).
+  - Peak negative $\Delta V_m$ near the initial place field: **$-3.89 \pm 0.32$ mV** (magnitude $3.89 \pm 0.32$ mV; paired two-way Student's $t$-test comparing peak positive vs. negative magnitude: $p = 0.0001$).
+  - **Behavioral-timescale depression window**: Hyperpolarizing $\Delta V_m$ occurs over an extended seconds-long window, peaking at intermediate temporal offsets of **$\pm 2$ to $\pm 6$ s** from the plateau onset. When the temporal separation between the plateau and the initial place field exceeded **4–5 s**, hyperpolarization was greatly reduced or absent (Fig. 2E,F; Fig. 2—figure supplement 1C–F).
+  - **Target equilibrium $V_m$ shape**: $\Delta V_m$ shows a strong inverse linear correlation with initial $V_m$ prior to plasticity (**slope $m = -0.91$**, $p < 0.00001$), whereas final $V_m$ after plasticity shows almost no correlation with initial $V_m$ (**slope $m = 0.04$**, $p < 0.014$). Thus, BTSP drives any initial $V_m$ profile toward a common asymmetric target ramp centered near the plateau. However, depression appeared somewhat slower/weaker than potentiation, leaving slight residual depolarization at distant positions (Fig. 3F).
+
+#### B. Causal Rule: Inverse Dependence on Synaptic Weight ($W$), NOT Postsynaptic $V_m$ or Spiking
+- **Apparent paradox**: The inverse correlation between $\Delta V_m$ and initial $V_m$ could reflect either (i) a postsynaptic voltage/spiking rule (opposite to standard BCM/STDP rules in CA1, where high depolarization usually potentiates) or (ii) an initial synaptic weight rule (strong weights depress, weak weights potentiate).
+- **Voltage perturbations falsify the postsynaptic activation hypothesis**:
+  - Depolarizing silent cells (+100 pA, ~+10 mV, raising AP rate to $4.8 \pm 1.4$ Hz, $n=8$) **never** produced negative $\Delta V_m$; instead, plateaus produced full positive $\Delta V_m$ (slightly *larger* than control silent cells in certain time bins, $p < 0.05$).
+  - Hyperpolarizing active place cells within their existing field (−150 pA, ~−15 mV, abolishing spiking from $10.66 \pm 0.93$ Hz to $0.06 \pm 0.06$ Hz, $n=5$) **failed to prevent** synaptic depression: full-amplitude negative $\Delta V_m$ still occurred at the original place field.
+  - Only an extreme, non-physiological hyperpolarization of silent cells (~−40 to −50 mV via −500 pA for ~3 s before the plateau, Fig. 4—figure supplement 2) reduced synaptic potentiation, consistent with local spine NMDAR voltage-dependence rather than somatic/dendritic activation state.
+
+#### C. Signatures WITHOUT Learning / Learning WITHOUT Canonical Signatures
+- **Signatures WITHOUT net potentiation (erasure/depression)**: In pre-existing place cells, strong synapses active 2–6 s away from a plateau experience overlapping eligibility trace (ET) and instructive signal (IS) *yet undergo depression/erasure rather than potentiation*.
+- **Network-level inhibition blocking plateau generation**: In the 500-cell network model (Fig. 7), as active CA1 place cells accumulate, rising local feedback inhibition suppresses dendritic plateau probability to zero once target population activity ($\alpha_{\text{basal}} = 0.5$) is reached, preventing runaway plasticity until a goal signal boosts EC feedback ($\alpha_{\text{goal}} = 1.0$).
+
+#### D. Kernel / Sign / Circuit Variations
+- The bidirectional BTSP kernel is **weight-dependent and non-monotonic with signal overlap**:
+  - Weak synapses ($W \approx 1$ or $< W_{\text{eq}}$): strictly potentiate.
+  - Strong synapses ($W > W_{\text{eq}}$): undergo maximum depression at *intermediate* temporal offsets (±2 to ±6 s, producing intermediate $ET \cdot IS$ overlap), because the depression process $q_-$ has a lower activation threshold ($\alpha_- = 0.09 \pm 0.04$) than the potentiation process $q_+$ ($\alpha_+ = 0.24 \pm 0.05$), whereas at very short intervals (high $ET \cdot IS$), potentiation dominates or equilibrates.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Causally Tested**:
+  - *Postsynaptic activation state independence*: Causally tested via somatic depolarizing ($n=8$) and hyperpolarizing ($n=5$, plus strong −500 pA hyperpolarization) current injections during plateau induction, paired with biophysical spine/dendrite compartmental simulations showing that somatic manipulations alter bAPs/dendritic $V_m$ without flipping plasticity sign.
+- **Computationally Modeled (Quantitative Fit to *In Vivo* Data + Network Theory)**:
+  - **Two-state finite-resource kinetic model** (Equations 1, 14–16): Each synapse $i$ has active state occupancy $A \in [0, 1]$ and weight $W_i = A \cdot W_{\max}$:
+    $$\frac{dW_i}{dt} = (W_{\max} - W_i) \cdot k_+ \cdot q_+(ET_i \cdot IS) - W_i \cdot k_- \cdot q_-(ET_i \cdot IS)$$
+  - **Biochemical intermediates**:
+    - Presynaptic firing $R_i(t)$ generates a single-factor (input-dependent, not postsynaptic-spike-dependent) local **eligibility trace** $ET_i$ decaying with $\tau_{ET} = 863.91 \pm 113.93$ ms (9-parameter fit to $n=26$ inductions; note single-spike illustration in Fig. 5 used $\tau_{ET}=2500$ ms, $\tau_{IS}=1500$ ms).
+    - Plateau potential $P(t_p, d)$ generates a cell-wide **instructive signal** $IS$ decaying with $\tau_{IS} = 542.76 \pm 95.47$ ms.
+  - **Sigmoidal nonlinearities**: $q_+(ET_i \cdot IS)$ and $q_-(ET_i \cdot IS)$ are normalized sigmoids with fitted parameters: $\alpha_+ = 0.24 \pm 0.05$, $\beta_+ = 30.32 \pm 6.50$, $\alpha_- = 0.09 \pm 0.04$, $\beta_- = 2260.61 \pm 1529.97$, $k_+ = 2.27 \pm 0.49\text{ s}^{-1}$, $k_- = 0.33 \pm 0.11\text{ s}^{-1}$, $W_{\max} = 4.02 \pm 0.17$.
+  - **Equilibrium weight** (Equation 5): $W_{\text{eq}} = W_{\max} \cdot \frac{k_+ \Delta Q_+}{k_+ \Delta Q_+ + k_- \Delta Q_-}$, producing a timing-dependent asymmetric target weight profile.
+  - **Falsified model variants**: Constraining $\tau_{ET}, \tau_{IS} < 50$ ms failed to capture the depression component; making $q_\pm$ linear functions of $ET \cdot IS$ predicted a single flat $W_{\text{eq}}$ independent of spike-plateau timing, failing to reproduce place field shapes (Fig. 5D,E; Fig. 6—figure supplement 2).
+  - **Network model**: 500 CA1 cells + feedback inhibition + EC goal input demonstrates non-autonomous objective-based learning: rapid initial tiling, saturation by feedback inhibition, and goal-directed field acquisition + translocation (with predictive backward-shifted goal over-representation) without Hebbian pairwise correlation rules.
+- **Speculated in Discussion**:
+  - Molecular identity of $q_+/q_-$ (e.g., phosphokinases like CaMKII vs. phosphatases like calcineurin acting on finite AMPAR substrates), local spine NMDAR voltage-dependence gating ET generation for appropriately clustered/bursty presynaptic inputs (Fig. 6—figure supplement 3), and how EC feedback could compute a mismatch/teaching signal for objective-based learning.
+
+---
+
+## Paper 2: Vaidya et al. (2025)
+
+### 1. Citation & Verification
+- **Full Citation**: Vaidya SP, Li G, Chitwood RA, Li Y, Magee JC (2025). "Formation of an expanding memory representation in the hippocampus." *Nature Neuroscience*, 2025.
+- **Identifiers**: DOI: `10.1038/s41593-025-01986-3` | PMID: `40467863` | PMCID: `PMC12229897`
+- **Verification Basis**: Complete full text read from disk (`Vaidya_2025_PMC12229897.txt`), including Main, Methods, Extended Data captions, and modeling equations.
+- **Experimental Hippocampal Measurement**: **Yes** — longitudinal 2-photon $\text{Ca}^{2+}$ imaging of dorsal CA1 pyramidal cells in behaving mice, *ex vivo* hippocampal CA1 slice whole-cell + 2P imaging calibration, and reanalyzed *in vivo* CA1 whole-cell $V_m$ recordings (from Qian et al., 2025).
+
+### 2. Experimental Preparation & Measurements
+- **Species & Task**: Adult GP5.17 mice (>10 weeks, either sex, transgenic GCaMP6f in CA1; $n=10$ mice longitudinally imaged over 7 days; $n=29$ total GP5.17 mice across experiments). After habituation on a blank belt, mice learned a 7-day task on a 180-cm cue-rich linear treadmill with 2 alternating reward locations (RL1 = 100 cm, RL2 = 160 cm) presented in random 12–18 lap blocks, cued at 40 cm by a left vs. right blue LED flash (10 Hz, 500 ms). Avg $126 \pm 5$ laps/session, 70 sessions total, **2,511 pyramidal neurons** tracked across all 7 days.
+- **Hippocampal Region & Cell Type**: Dorsal CA1 pyramidal neurons (imaging FOV registered daily over 7 days; manual ROI tracking on composite images).
+- **Recording & Calibration Techniques**:
+  - *In vivo* 2P $\text{Ca}^{2+}$ imaging (~30 Hz, 920 nm).
+  - *Ex vivo* transverse hippocampal slices (400 $\mu$m, GP5.17 mice, $n=9$ cells, with 250 nM muscarine): whole-cell current clamp + 2P GCaMP6f imaging comparing high-rate PF-like AP trains (max 172 Hz, avg 37 Hz for 500 ms) with vs. without a 400–600 pA, 500-ms plateau step—showing a **~4-fold** $\Delta F/F$ increase with plateaus (matching the **~3-fold** ratio observed *in vivo* between putative plateau events [$3.14 \pm 0.008\ \Delta F/F$] and standard PF events [$1.16 \pm 0.001\ \Delta F/F$]).
+  - *In vivo* whole-cell $V_m$ reanalysis ($n=22$ CA1 neurons from Qian et al.): spontaneous long-duration plateaus ($V_m > -35$ mV for $>150$ ms single or cumulative across consecutive theta cycles) occurred at **$0.08 \pm 0.02$ plateaus/lap**, closely matching the *in vivo* 2P imaging putative plateau rate (**$0.06 \pm 0.001$ plateaus/lap**, $n=10,743$ active PCs across contexts/days).
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+- Putative BTSP events in 2P $\text{Ca}^{2+}$ imaging were defined by four criteria: (1) strong $\text{Ca}^{2+}$ event in the top 20th percentile of session events ($\ge 1\ \Delta F/F$); (2) peak within 45 cm of event peak; (3) active firing on 3 of 5 subsequent laps; (4) negative (backward) shift in post-event COM relative to the putative BTSP event.
+- Independently verified canonical BTSP signatures after these events: (i) abrupt transition from low/no activity to robust PF firing, (ii) backward COM shift vs. random firing laps (first appearance: sustained $P = 4.65 \times 10^{-17}$, transient $P = 5.57 \times 10^{-42}$; reconstitution of sustained PCs: $P = 8.1 \times 10^{-62}$, KS tests), and (iii) linear correlation between running velocity on the onset/BTSP lap and resulting PF width (first day sustained: $y = 0.80x + 18.95$, $P = 1.13 \times 10^{-32}$; transient: $y = 0.64x + 18.23$, $P = 2.1 \times 10^{-62}$; sustained reconstitution: $y = 1.02x + 17.27$, $P = 9.61 \times 10^{-155}$).
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Multi-Day Expansion of a "Sustained" Representation via History-Dependent Reconstitution (Not Permanent Weight Stabilization)
+- **Two decay timescales & expansion**: Total active PCs per day stayed constant ($767 \pm 8$ PCs/day, 30.5% of 2,511 neurons). The fraction maintaining a consistent PF (within $\pm 30$ cm) from Day 1 decayed from ~35% on Day 2 to ~6% on Day 7, well fit by a double exponential ($\tau_{\text{fast}} = 0.67 \pm 0.02$ days; $\tau_{\text{slow}} = 4.6 \pm 0.19$ days). Separating **transient PCs** ($\le 2$ consecutive days) from **sustained PCs** ($> 2$ consecutive days) revealed that sustained PCs accumulated nearly **3-fold** over 5 days while newly appearing PCs declined (total past PCs = 2,284 vs. 490 expected from a memoryless random process).
+- **Task enrichment & behavioral link**: Sustained PCs showed stronger spatial over-representation at salient reward/cue zones, nearly 2× higher reward-context discriminability (mean CDI: $0.172 \pm 0.003$ vs. $0.089 \pm 0.002$, $P \le 1.0 \times 10^{-7}$; mean PDI: $0.14 \pm 0.02$ vs. $0.09 \pm 0.01$, $P = 1.0 \times 10^{-3}$), earlier onset laps on subsequent days (days 2–7 KS $P = 3.63 \times 10^{-6}$, vs. $P = 0.9541$ on first day of appearance), and strong correlation between sustained-PC fraction and anticipatory licking selectivity.
+- **Core departure from classical memory stabilization (Daily BTSP Reconstitution)**:
+  - Classical models assume Day-1 BTSP permanently stabilizes Schaffer collateral weights to drive stable place firing on Days 2–7 without further plasticity.
+  - **Instead**, at the beginning of subsequent sessions (prior to a new BTSP event), sustained PCs exhibited **only weak residual PF activity** ($n = 3,016$ events across 10 mice):
+    - Pre-BTSP event amplitude: **$0.54 \pm 0.01\ \Delta F/F$** vs. post-BTSP: **$1.38 \pm 0.02\ \Delta F/F$**.
+    - Pre-BTSP reliability: **$0.50 \pm 0.006$** vs. post-BTSP: **$0.86 \pm 0.003$**.
+    - Fraction meeting PC criteria *before* the day's BTSP event: **0.52 (52%)** vs. **1.00 (100%)** post-BTSP.
+  - Nearly all sustained PCs displayed prominent BTSP signatures on *every* subsequent day they were active (Fig. 4b,c), producing a population-wide **backward predictive skew in day-to-day PF location shifts** (Fig. 4d; Extended Data Fig. 3c). Thus, overnight weight decay/overwriting occurs even in "stable" cells, and daily retrieval requires **re-formation/reconstitution of the PF by new BTSP** at the same location.
+
+#### B. History-Dependent Escalation of Plateau Probability (and Signatures With vs. Without BTSP)
+- **Plateau rates increase with prior PC history**: On their first day of appearance, sustained PCs already had higher putative plateau counts per session than transient PCs ($5.40 \pm 0.27$ vs. $3.55 \pm 0.17$ plateaus/session, $n=100$ sessions, $P \le 1.0 \times 10^{-15}$). Across days, the rate of putative plateau potentials **increased with the number of prior days a neuron had been a PC**, strongly correlating with the history-dependent increase in PF formation probability ($R^2 = 0.76$, $P \approx 0.00$; Extended Data Fig. 6a,b), alongside a history-dependent rise in pre-event residual $\Delta F/F$ amplitude (Extended Data Fig. 6c,d).
+- **Fraction of PCs WITHOUT detected BTSP**: The Discussion notes that the fraction of PCs exhibiting detected BTSP signatures (~55% across the process, comparable to ~75% in earlier work) leaves a substantial minority (~45% in some conditions/days, and ~52% of sustained cells already showing weak sub-threshold/low-reliability PC criteria before their daily BTSP event) in which either residual weights suffice, plateaus fell below the strict imaging threshold, or non-BTSP reactivation occurred.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirically Demonstrated (Observation + Calibration)**:
+  - Progressive 3-fold buildup of sustained PCs; correlation with behavior; weak pre-BTSP residual activity and daily BTSP reconstitution signatures in sustained PCs; and history-dependent increase in putative plateau rate ($R^2 = 0.76$) and reappearance probability.
+- **Computationally Modeled**:
+  - **Three-pool kinetic model** (available $\leftrightarrow$ transient / sustained, $\tau_{\text{trans}} = 0.67$ d, $\tau_{\text{sust}} = 4.6$ d, with 1 h on-track activation and 23 h off-track decay) predicted population counts (MSE = 182) but failed single-cell history statistics (distribution of active days and reappearance after missed days).
+  - **Cascade-type state model** (Fig. 5c; Extended Data Fig. 6e–h): Cells progress through integer history states $i$ (days active) and rest between sessions in either an "unreliable" (probabilistically recruited, $q_i$) or "reliable" (reconstituted at the same location with $f_i=1$, $1-q_i$) pool. Increasing state $i$ lowers $q_i$ (less dropout to unreliable pool), increases reactivation probability $\alpha_i$, and enhances location specificity $\gamma_i$ (modulated by salience $\delta=1.7$ and global homeostatic scaling $\beta_k$ keeping daily PC counts constant). Unlike a progressive-stabilization decay model ($q_i = 0.67^i$, Extended Data Fig. 8), the cascade model captured both the multi-day active-day distribution and post-gap reappearance probability.
+- **Speculated in Discussion (Not Causally Tested)**:
+  - **Sparse weight stabilization for plateau gating rather than direct firing**: The authors propose that overnight synaptic decay/overwriting clears most Schaffer collateral weights (preserving continual learning capacity), while memory is stored sparsely in mechanisms that **increase neuron-specific and location-specific plateau initiation probability**—specifically proposing (1) weak residual Schaffer collateral $V_m$ depolarization (Extended Data Fig. 5a,b; 6c,d) biasing dendritic plateau initiation, (2) **stabilization within sparse perforant path (entorhinal cortex) distal dendritic inputs** that gate CA1 plateaus, and/or (3) neuron-specific dendritic disinhibition or neuromodulation. None of these circuit/molecular loci were perturbed experimentally.
+
+---
+
+## Paper 3: Qian, Li & Magee (2025)
+
+### 1. Citation & Verification
+- **Full Citation**: Qian FK, Li Y, Magee JC (2025). "Mechanisms of experience-dependent place-cell referencing in hippocampal area CA1." *Nature Neuroscience*, 2025.
+- **Identifiers**: DOI: `10.1038/s41593-025-01930-5` | PMID: `40169932` | PMCID: `PMC12229891`
+- **Verification Basis**: Complete full text read from disk (`Qian_2025_PMC12229891.txt`), including Main, Methods, and Extended Data captions.
+- **Experimental Hippocampal Measurement**: **Yes** — longitudinal 2-photon $\text{Ca}^{2+}$ imaging and *in vivo* whole-cell $V_m$ recordings from dorsal hippocampal CA1 pyramidal neurons in behaving mice.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Task**: Adult GP5.17 mice ($n=22$, $\ge 8$ weeks, either sex) for 2P imaging and wild-type male C57BL/6 mice ($n=16$, 8–12 weeks) for whole-cell patch recordings. Head-fixed mice ran for 10% sucrose water on 180-cm (imaging) or 184-cm (whole-cell) tactile-cue linear treadmills (belt A: 3 cue zones of 60 cm; belt B: 6 cue zones of 30 cm).
+  - *Reward-switch paradigm*: After $\ge 4$ days (typically 6 days, ~700 laps) with reward fixed at 50 cm (184 cm for patch), on Day 1 reward was delivered at 50 cm for 100 laps ("pre") and switched by half a belt to 140 cm ("post", 100 laps; or 184 cm $\rightarrow$ 92 cm in patch recordings).
+  - *Experience/novelty manipulations*: Familiar belt A (`aA`) vs. novel second belt B (`aB`); extended 4-day training on belt B (`abB`); counterbalanced order (`bBA` vs. `aAB`); longitudinal 2-day cell tracking (`F→F` vs. `F→N`).
+- **Hippocampal Region & Cell Type**: Dorsal CA1 pyramidal neurons (imaging FOV ~300×300 $\mu$m; whole-cell at 1.0–1.2 mm depth guided by LFP).
+- **Recording & Perturbation Techniques**:
+  - 2P $\text{Ca}^{2+}$ imaging (~30 Hz, 920 nm; ~40% of ROIs discarded for cross-contamination; PC criteria: spatial information $>95$th percentile of shuffles, onset lap with 3/5 active laps, $>20\%$ post-onset reliability).
+  - *In vivo* whole-cell $V_m$ recordings ($n=26$ cells): PFs were first induced in all recorded cells via intracellular plateau-evoking current injection, then the reward site was switched from 184 cm to 92 cm while monitoring $V_m$ ramps, firing rates, and spontaneous plateaus ($V_m > -35$ mV lasting $>100$ ms).
+  - **Analytical $V_m$ decomposition**: $\Delta V_m = V_{m,\text{post}} - V_{m,\text{pre}}$ (using pre-switch trials and post-switch trials *prior to any spontaneous plateaus*, $n=25$ cells) was computed in two coordinate frames: (i) physical belt location (0 cm) to isolate the shifted **Goal $V_m$** ($\pm 30$ cm around 92 cm from original PF) and (ii) running-start-aligned frame to isolate the shifted **Space $V_m$** ($\pm 30$ cm), yielding a **Goal/Space index** $(G - S)/(G + S)$.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+- **2P Imaging BTSP criteria**: (1) strong $\text{Ca}^{2+}$ transient in top 10th percentile of session events ($\text{peak } \Delta F/F > 2$); (2) peak within $\pm 45$ cm; (3) 4/5 subsequent laps active; (4) >100% $\Delta F/F$ increase in next 5 laps vs. preceding 5 laps. Verified canonical signatures in pre-switch data ($n=416$ events, Fig. 5a–c): abrupt amplitude jump, linear PF width vs. induction velocity, and median backward COM shift of **$-4.16$ cm**.
+- **Whole-cell plateaus**: Spontaneous long-duration plateaus ($V_m > -35$ mV, $>100$ ms) increased **50-fold** after the reward switch, from **0.003 to 0.15 plateaus per 100 spikes** ($n=26$ cells, $P = 0.0090$, paired $t$-test), occurring in **46% (12/26)** of patched cells.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Split of CA1 into Space-, Goal-, and Intermediate-Referenced Subpopulations & Experience-Dependent Switching
+- **Familiar belt**: Of PCs reliable both pre- and post-switch (65% of all PCs; $n=427$ PCs across 6 mice; plus 114 Pre-only and 116 Post-only PCs):
+  - **Space-referenced** (shift $\le 15$ cm): **24.4%** ($23.7 \pm 6.7\%$ mouse mean).
+  - **Goal-referenced** (shift 75–90 cm): **30.7%** ($32.5 \pm 5.6\%$ mouse mean), clustered preferentially after reward/running start (peak ~60 cm, 10 cm post-reward; >50% located >30 cm away, median 32 cm; faithfully encoding *distance* rather than elapsed time across running speeds [$p=0.066$ space vs. $p=1.2 \times 10^{-15}$ time], and reproducing sequences after non-rewarded starts, field similarity $0.56 \pm 0.043$).
+  - **Intermediate** (shift 16–74 cm): **44.9%** ($43.9 \pm 2.7\%$ mouse mean), often showing lower $V_m$ symmetry ($0.44 \pm 0.046$ vs. $0.74 \pm 0.051$ goal / $0.64 \pm 0.077$ space) or split/bimodal fields.
+  - Inverse correlation between Space and Goal fractions across animals suggests competition between reference frames.
+- **Novel (second) belt**: Exposure to a second belt caused a nearly **10-fold** dominance of goal- over space-referenced PCs: **54.1 $\pm$ 5.3% Goal**, **5.3 $\pm$ 1.1% Space**, **40.6 $\pm$ 4.9% Intermediate** ($n=425$ PCs, 6 mice; $P = 1.8 \times 10^{-17}$ vs. familiar). This was **not** due to novelty *per se* or cue identity: 4 extra days of training on belt B (`abB` vs. `aB`, KS $p = 0.97$) did not restore space referencing, and counterbalancing belt order (`bBA` vs. `aAB`) confirmed the *second* environment became goal-dominated regardless of physical belt. Longitudinally, 34% of Day-1 familiar space PCs switched to goal-referenced on Day 2 in the novel belt (vs. 17% staying space), whereas on the same familiar belt 37% stayed space (vs. 17% switching to goal; CI > 99%).
+
+#### B. Learning / Remapping WITHOUT Canonical BTSP (Pre-Existing Dual Synaptic Inputs)
+- **Whole-cell evidence for BTSP-independent initial remapping**:
+  - After the reward switch (6/26 goal, 10/26 space, 10/26 intermediate in patch recordings), **even BEFORE any spontaneous plateau potentials occurred**, the subthreshold $V_m$ ramp of individual CA1 neurons frequently split into two distinct components—one anchored to belt coordinates (Space $V_m$) and one shifting 92 cm with the running start (Goal $V_m$)—whose sum reconstructed the original pre-switch $V_m$ ramp (mean reconstruction ratio: 0.97 goal, 0.82 space, 0.80 intermediate).
+  - The pre-plateau **Goal/Space input index** strongly predicted the post-switch PF shift distance (**$R^2 = 0.72$, $P = 1.1 \times 10^{-7}$, $n=25$ cells**).
+  - Thus, initial PF anchoring (space), shifting (goal), or splitting (intermediate) after reward relocation does **not** require *de novo* BTSP in CA1; rather, individual CA1 cells already receive weighted mixtures of space- and goal-referenced feedforward inputs (presumably from CA3/MEC/LEC) that immediately reorganize their firing locations.
+- **2P Imaging remapping WITHOUT detected BTSP**:
+  - Post-switch putative BTSP events were detected in **63.5%** of space-referenced PCs and **74.1%** of goal-referenced PCs—meaning **36.5% of space PCs and 25.9% of goal PCs maintained or shifted their fields without detected BTSP events**.
+  - Even *within* cells that did exhibit a BTSP event post-switch:
+    - In **69.7%** of space PCs with BTSP ($n=66$ events), the BTSP event occurred near the original PF ($21.5 \pm 2.6$ cm) where the cell was *already* space-selective, merely enhancing existing space referencing (selectivity $-0.46 \pm 0.044 \rightarrow -0.57 \pm 0.046$, $P=0.022$).
+    - In **39.1%** of goal PCs with BTSP ($n=97$ events), goal-referenced selectivity was *already established* prior to the first BTSP event (pre-existing input shift), and BTSP only amplified it.
+
+#### C. Reward-Switch-Triggered BTSP Overwriting/Conversion in the Remaining Cells
+- Conversely, BTSP actively drove reference-frame conversion or *de novo* referencing in the remaining subset:
+  - In **60.9%** of goal PCs with BTSP, a single-trial BTSP event shifted the PF far from the pre-switch location ($64.3 \pm 2.5$ cm vs. $21.5 \pm 2.6$ cm in space PCs, $P = 1.3 \times 10^{-22}$) to abruptly create goal-referenced firing from space-biased or non-selective activity (population goal selectivity $0.15 \pm 0.045 \rightarrow 0.50 \pm 0.049$, $P = 4.3 \times 10^{-8}$).
+  - In **30.3%** of space PCs with BTSP, BTSP rescued/created space referencing from non-specific or goal-referenced post-switch activity.
+  - In whole-cell recordings, spontaneous plateaus ($n=35$ identified plateaus across 12/26 cells) overwrote prior synaptic weights (following Milstein et al. 2021 bidirectional BTSP) to pull the PF toward the spontaneous plateau location ($R^2 = 0.36$, $P = 1.3 \times 10^{-4}$), causing several cells to switch categories (purple arrows in Fig. 4f; e.g., Extended Data Fig. 10). Note that spontaneous plateau locations were uncorrelated with the pre-plateau PF COM ($R^2 = 0.024$, $P = 0.37$).
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Empirically Demonstrated (Observation + Intracellular Decomposition)**:
+  - Existence of balanced space/goal/intermediate referencing on familiar belts vs. ~10× goal-referenced dominance on a second belt (independent of novelty duration or cue identity).
+  - Simultaneous presence of goal- and space-referenced subthreshold $V_m$ components in single CA1 pyramidal cells prior to spontaneous plateaus ($R^2 = 0.72$ correlation with PF shift).
+  - 50-fold surge in spontaneous long-duration plateaus after reward switch ($P = 0.0090$) and BTSP-mediated category conversion vs. enhancement of pre-existing referencing.
+- **Proposed / Speculated in Discussion (Not Causally Tested)**:
+  - **Upstream circuit origins**: The authors propose that CA1 integrates space-referenced inputs (from MEC / spatial cues) and goal/path-integration-referenced inputs (from LEC / self-motion, with goal PCs tracking distance from running start to support path integration before spatial cues correct drift error further down the track), likely arriving via **CA3** (whose immediate reorganization after the reward switch drives the initial BTSP-independent $V_m$ shifts in CA1). They explicitly state that CA3 referencing remains an open question requiring future experiments.
+  - **Why reward switch elevates plateaus / why second environments favor goal referencing**: They suggest experience alters subjective beliefs/hidden state inference (after learning in one belt that reward-goal structure predicts task demands across environments, mice rely more on self-motion/goal cues in a second belt), and speculate that mismatches/reward switches elevate dendritic plateau probability (e.g., via EC inputs or neuromodulation) to trigger BTSP overwriting, while noting no causal perturbations of EC3, CA3, neuromodulators, or interneurons were performed here.
+
+---
+
+## Cross-Paper Synthesis: How These Three Studies Reshape the BTSP Framework
+
+1. **From One-Way Potentiation to Equilibrium Weight Normalization (Milstein et al., 2021)**: BTSP is not a monotonic "write" rule; it is a bidirectional, weight-dependent equilibrium rule where strong synapses depressed at ±2–6 s offsets allow rapid erasure/translocation of outdated place fields without dependence on postsynaptic spiking.
+2. **From Permanent Synaptic Storage to History-Dependent Plateau Reconstitution (Vaidya et al., 2025)**: Even stable, behaviorally critical multi-day CA1 place fields suffer substantial overnight synaptic decay and are rebuilt each day via BTSP. Long-term memory expansion rests not on locking all Schaffer collateral weights, but on a cascade-like rise in neuron-specific plateau initiation probability.
+3. **Dual Mechanisms in Remapping—Upstream Input Mixing + Selective BTSP Overwriting (Qian et al., 2025)**: CA1 remapping does not rely exclusively on BTSP; single CA1 neurons already harbor mixed space- and goal-referenced synaptic inputs whose immediate upstream reorganization accounts for initial shifting/anchoring without plateaus, while a 50-fold post-switch surge in spontaneous plateaus deploys bidirectional BTSP to selectively overwrite or amplify representations.

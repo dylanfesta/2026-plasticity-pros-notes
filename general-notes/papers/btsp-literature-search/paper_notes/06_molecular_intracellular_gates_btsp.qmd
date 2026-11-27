@@ -1,0 +1,182 @@
+---
+title: "Literature Dossier 06: Molecular & Intracellular Gates of BTSP (ER $\\text{Ca}^{2+}$ Release, Delayed CaMKII, and Postsynaptic Membrane Fusion)"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+**Scope:** Detailed neurophysiological analysis of three experimental hippocampal CA1 studies examining how intracellular organelle $\text{Ca}^{2+}$ handling, delayed biochemical kinase signaling, and postsynaptic SNARE-dependent membrane fusion gate, shape, or dissociate from Behavioral Timescale Synaptic Plasticity (BTSP) and spatial place coding.
+
+---
+
+## Cross-Paper Synthesis: Molecular Gates & Dissociations from Canonical BTSP
+
+| Study | Primary Manipulation / Readout | Core Departure from Canonical BTSP | Causal vs. Descriptive Status |
+| :--- | :--- | :--- | :--- |
+| **O'Hare et al. (2022, *Science*)** | Single-cell *Pdzd8* cKO (gain-of-function for cytosolic ER $\text{Ca}^{2+}$ release [ICR]) + dual-plane 2P $\text{Ca}^{2+}$ imaging & optogenetic BTSP (bReaChES) | **Compartment & Kernel Variation:** WT apical dendrites are largely decoupled/heterogeneous relative to soma (unlike co-tuned basal dendrites). Augmenting cytosolic ICR (*Pdzd8* KO) locks apical dendrites to somatic tuning, **widens optogenetically induced place fields specifically in the forward direction**, and stabilizes induced somatic fields across days. | **Causally tested** via single-cell *Pdzd8* KO + optogenetic BTSP + organelle $\text{Ca}^{2+}$ imaging + computational modeling. |
+| **Jain et al. (2024, *Nature*)** | 2pFLIM of enhanced CaMKII sensor (**2dV-Camui**) + whole-cell patch + single-spine 2P glutamate uncaging + plateau current injection | **No Immediate Kinase Gate / Stochastic & Delayed Signaling:** CaMKII does **not** activate during the plateau or uncaging alone; instead shows **dendritic, delayed (10–100 s, peak ~30–40 s), and stochastic CaMKII activation (DDSC)** in **79%** of dendrites (**23%** fail to show DDSC). Also demonstrates symmetric/converse BTSP (`81 ± 25%` EPSP potentiation) and failure when $\text{IP}_3$-dependent ICR, NMDARs, *Camk2a* T286 autophosphorylation, or delayed CaMKII (15–30 s post-induction) are blocked. | **Causally tested** via 2pFLIM + pharmacology (APV, nimodipine, Xestospongin C/SERCA block) + *Camk2a* T286A mice + delayed optogenetic **paAIP2** inhibition. |
+| **Plitt et al. (2026, *Neuron*)** | Conditional CA1 pyramidal knockout of postsynaptic t-SNARE **Syntaxin-3 (*Stx3*)** + longitudinal 2P $\text{Ca}^{2+}$ imaging in VR | **Learning / Place Fields WITHOUT Canonical BTSP:** *Stx3* KO CA1 neurons **still form spatially tuned place fields** in both familiar and novel environments (and preserve field width–speed scaling), even as rapid novelty-driven **backward shifting**, **reward overrepresentation**, and **multi-day stabilization** are abolished. | **Causally tested** via cell-type-specific *Stx3* KO + longitudinal VR imaging; upstream inheritance vs. non-fusion mechanisms **inferred/discussed**. |
+
+---
+
+## 1. O'Hare et al. (2022) — *Science*
+
+### 1.1 Citation & Verification
+* **Authors:** Justin K. O'Hare, Kevin C. Gonzalez, Sabrina A. Herrlinger, Yuta Hirabayashi, Victoria L. Hewitt, Helena Blockus, Miklos Szoboszlay, Stefano V. Rolotti, Thomas C. Geiller, Andrei Negrean, Venkatachalam Chelur, Franck Polleux, Attila Losonczy (2022). *(Note: some secondary databases render middle initials/names slightly differently; verified against PubMed/PMC record).*
+* **Title:** Compartment-specific tuning of dendritic feature selectivity by intracellular $\text{Ca}^{2+}$ release.
+* **Journal:** *Science*, Vol. 375, Issue 6586, eabm1670 (2022).
+* **Identifiers:** DOI: `10.1126/science.abm1670` | PMID: `35298275` *(note: prompt noted 35389785; PubMed/PMC lists PMID `35298275`)* | PMCID: `PMC9667905` | URL: `https://pmc.ncbi.nlm.nih.gov/articles/PMC9667905/`
+* **Verification Basis:** Web-verified against PubMed Central (`PMC9667905`), bioRxiv/journal abstracts, and extracted quantitative/methodological records.
+* **Experimental Hippocampal Status:** **Yes** — *in vivo* and *ex vivo* experimental measurements of dorsal hippocampal CA1 pyramidal neurons (CA1PNs) in mice, paired with computational modeling.
+
+### 1.2 Experimental Preparation & Measurements
+* **Species & Genetics:** Wild-type C57BL/6J mice and *Pdzd8* conditional knockout (*Pdzd8*$^{fl/fl}$) mice of both sexes (aged 2–5 months).
+* **Behavioral Task:** Head-fixed mice navigating a cue-rich 2-meter treadmill belt across familiar/novel spatial runs and multi-day longitudinal tracking (up to 4 days / 72 h post-induction).
+* **Hippocampal Region & Cell/Compartment Types:** Dorsal CA1 pyramidal neurons (CA1PNs), resolving **somata**, **basal dendrites** (*stratum oriens*), **apical oblique dendrites**, and **distal apical tuft dendrites** (*stratum lacunosum-moleculare*).
+* **Recording & Perturbation Techniques:**
+  * *In vivo* **single-cell electroporation (SCE)** of dorsal CA1PNs (plasmids ~50 ng/µL): `pCAG-Cre` (to delete *Pdzd8* in single cells), `pCAG-NES-jRGECO1a` or GCaMP6f (cytosolic $\text{Ca}^{2+}$ imaging), organelle-targeted indicators (`ER-GCaMP6f`, `mito-GCaMP`) to measure ER/mitochondrial $\text{Ca}^{2+}$ handling, and `pAAV-CaMKIIa-bReaChES-mRuby3` (replacing EYFP with mRuby3) for red-shifted optogenetic depolarization.
+  * **Simultaneous multi-plane 2P $\text{Ca}^{2+}$ imaging** of soma and dendritic branches during locomotion.
+  * **Optogenetic BTSP induction** via bReaChES photostimulation at a defined spatial LED zone on the treadmill belt.
+  * Complementary *ex vivo* acute slice electrophysiology / imaging validating organelle integrity and $\text{Ca}^{2+}$ release.
+
+### 1.3 BTSP / Plateau / Complex-Spike Signatures Measured or Induced
+* **Optogenetic BTSP:** Photostimulation of bReaChES-expressing CA1PNs at a targeted track location induces dendritic/somatic plateau-like depolarizations and *de novo* place fields (PFs) in both somatic and dendritic compartments.
+* **Spatial Window Accounting for Backward Shift:** In spontaneous/induced *de novo* PF formation analyses, the search window explicitly extends **20 cm forward** of the detected PF bounds to capture induction events occurring ahead of the backward-shifted PF center of mass.
+
+### 1.4 Nuances, Variations & Departures from Canonical BTSP
+* **Compartment-Specific Variation (Apical vs. Basal Dendrites):**
+  * In **WT CA1PNs**, **basal dendrites** are strongly co-tuned with their parent soma (sharing similar spatial place fields), whereas **apical dendrites** display wide tuning heterogeneity and substantially lower co-tuning with the soma.
+  * In **single-cell *Pdzd8* KO CA1PNs** (which disrupts ER–mitochondria contact sites [MERCs], preventing mitochondrial buffering and allowing **~50% more synaptically driven ICR $\text{Ca}^{2+}$** to escape into the cytosol):
+    * **Apical dendritic tuning shifts selectively toward somatic tuning**, becoming statistically as co-tuned with the soma as WT basal dendrites.
+    * **Basal dendrite–soma co-tuning is unaffected** by *Pdzd8* KO (already saturated/high at baseline).
+    * In cross-compartment decoding/prediction models, *Pdzd8* KO apical dendrites strongly outperform WT apical dendrites in predicting somatic tuning curves, whereas basal dendrites show minimal change.
+* **Kernel / Direction & Width Variations in Optogenetic BTSP:**
+  * Canonical BTSP produces asymmetric potentiation favoring inputs active *before* the plateau, yielding a **backward shift** of the PF relative to the induction site.
+  * Augmenting cytosolic ICR via *Pdzd8* KO alters the spatial shape of optogenetically induced PFs by **widening the place field specifically in the forward direction** relative to animal motion and the LED induction zone. Thus, prolonged ER-derived cytosolic $\text{Ca}^{2+}$ extends plasticity toward inputs arriving *after* plateau onset, shifting the effective induction profile from strictly backward-skewed toward broader/forward-extended plasticity.
+* **Signatures WITHOUT Learning / Compartment Uncoupling & Multi-Day Retention:**
+  * **WT apical independence:** WT apical branches frequently express localized dendritic tuning that does not match somatic output, demonstrating compartment-level feature selectivity that does not rigidly dictate somatic place fields.
+  * **Stability dissociation (Day 0 vs. multi-day):** On Day 0 (induction day), *Pdzd8* KO increases the **strength of induced dendritic PFs** in both apical and basal branches relative to WT, even though **Day 0 somatic PF strength is not significantly greater** than WT. However, over subsequent days (72 h / 4-day longitudinal tracking within the LED zone), ***Pdzd8* KO somatic PFs are significantly more stable across days** than WT controls (two-way ANOVA genotype effect: $F_{1,673} = 24.78, P < 0.001$).
+  * *Unavailable open-text details:* Exact scalar percentages of induced vs. non-induced trials or exact mean PF width values in cm (presented graphically in figures rather than open-text scalars).
+
+### 1.5 Authors' Explanations vs. Empirical Illustration
+* **Level of Evidence:** **Causally tested** with single-cell *Pdzd8* genetic perturbation + organelle-specific $\text{Ca}^{2+}$ imaging + optogenetic BTSP induction, and **modeled computationally**.
+* **Proposed Mechanism:**
+  1. PDZD8 tethers the ER to mitochondria at MERCs. Normally, closely apposed mitochondria act as a local sink buffering $\text{Ca}^{2+}$ released from the ER during synaptic activity.
+  2. Deleting *Pdzd8* uncouples mitochondrial $\text{Ca}^{2+}$ uptake without disrupting gross ER/mitochondrial morphology, resulting in ~50% greater cytosolic $\text{Ca}^{2+}$ elevation during ICR.
+  3. **Computational model ("dendritic turbocharger"):** Local ICR acts as a gain/amplification mechanism that lengthens and boosts post-synaptic $\text{Ca}^{2+}$ signals at clustered, co-active synapses. In WT apical dendrites—where distal/oblique inputs are normally diverse and decoupled from the soma—ICR amplification is required to align apical branch tuning with somatic output and stabilize newly induced BTSP fields across days. Prolonging cytosolic ICR extends the temporal integration window *forward* after plateau onset, broadening induced fields in the forward direction.
+
+---
+
+## 2. Jain et al. (2024) — *Nature*
+
+### 2.1 Citation & Verification
+* **Authors:** Anant Jain, Yoshihisa Nakahata, Tristano Pancani, Tetsuya Watabe, Polina Rusina, Kelly South, Kengo Adachi, Long Yan, Noriko Simorowski, Hiro Furukawa, Ryohei Yasuda (2024). *(Note: 2023 bioRxiv preprint `10.1101/2023.08.01.549180` had J.C. Magee among authors; the final 2024 Nature publication lists the 11 authors above).*
+* **Title:** Dendritic, delayed, stochastic CaMKII activation in behavioural time scale plasticity.
+* **Journal:** *Nature*, Vol. 635, pp. 151–159 (2024).
+* **Identifiers:** DOI: `10.1038/s41586-024-08021-8` | PMID: `39385027` | PMCID: `PMC11540904` | Preprint DOI: `10.1101/2023.08.01.549180` | URL: `https://pmc.ncbi.nlm.nih.gov/articles/PMC11540904/`
+* **Verification Basis:** Web-verified against PubMed Central (`PMC11540904`), PubMed (`39385027`), and journal metadata.
+* **Experimental Hippocampal Status:** **Yes** — experimental slice physiology and 2-photon fluorescence lifetime imaging (2pFLIM) in mouse hippocampal CA1 pyramidal neurons.
+
+### 2.2 Experimental Preparation & Measurements
+* **Species & Genetics:** C57BL/6 mice and *Camk2a*$^{\text{T286A}}$ knock-in mutant mice.
+* **Preparation:** Organotypic hippocampal slice cultures (targeting secondary branches of proximal apical dendrites and individual dendritic spines of CA1 pyramidal neurons).
+* **Task / Induction Protocol:** Single-spine **BTSP-like pairing** in slice:
+  * **Presynaptic input:** 5 two-photon MNI-glutamate uncaging pulses at 1 Hz (5 s train) onto a single target spine.
+  * **Postsynaptic plateau depolarization:** Somatic current injection via whole-cell patch pipette (**600 pA for 300 ms**) generating a plateau potential with burst firing.
+  * **Standard timing:** Forward pairing with $\Delta t = 750\text{ ms}$ (0.75 s) between the last uncaging pulse and postsynaptic current injection; converse/backward pairing (**cBTSP**) with current injection **750 ms before** the first uncaging pulse.
+* **Recording & Perturbation Techniques:**
+  * **Whole-cell patch-clamp** recording uncaging-evoked EPSP amplitude (synaptic potentiation readout).
+  * **2pFLIM CaMKII conformational imaging** using an engineered high-sensitivity FRET sensor, **2dV-Camui** (monomeric Green-Camui$\alpha$ modified with two dimVenus acceptors + mEGFP).
+  * **Pharmacology:** **D-APV (50 µM)** (NMDAR blockade), **nimodipine (10 µM)** (L-type VGCC blockade), **Xestospongin C** ($\text{IP}_3\text{R}$ blockade), and **thapsigargin / CPA** (SERCA store depletion).
+  * **Optogenetics:** **paAIP2** (photoactivatable CaMKII inhibitory peptide activated by 470 nm blue light) delivered at **0 s** (during/immediately after induction) or **15–30 s** post-induction.
+  * **Genetics:** *Camk2a*$^{\text{T286A}}$ mice lacking autonomous T286 autophosphorylation.
+
+### 2.3 BTSP / Plateau / Complex-Spike Signatures Measured or Induced
+* **Induced Plateau Potential:** 300 ms, 600 pA somatic current injection driving prolonged dendritic depolarization/plateau and somatic burst firing.
+* **Functional BTSP Readout:** Robust EPSP potentiation at the stimulated spine (**$90 \pm 14\%$** in standard forward pairing vs. **$1 \pm 9\%$** at adjacent unstimulated spines; **$81 \pm 25\%$** in converse cBTSP pairing vs. **$13 \pm 10\%$** at adjacent spines).
+* *Note on sLTP:* The primary published endpoints in `PMC11540904` track **2dV-Camui 2pFLIM** and **uncaging-evoked EPSP amplitude** rather than spine volume (sLTP) measurements (unlike earlier Yasuda lab Hebbian sLTP studies).
+
+### 2.4 Nuances, Variations & Departures from Canonical BTSP
+* **Absence of Immediate CaMKII Activation During Induction:**
+  * Contrary to canonical Hebbian LTP—where CaMKII activates rapidly and locally within the stimulated spine during induction—**no detectable CaMKII activation occurs during the BTSP glutamate uncaging train or during the plateau potential itself**.
+  * **Glutamate uncaging alone** produces local spine $\text{Ca}^{2+}$ influx but is insufficient to trigger regenerative dendritic $\text{Ca}^{2+}$ release or widespread kinase activation.
+  * **Plateau depolarization alone** lacks the localized synaptic/NMDAR nanodomain priming needed to recruit calmodulin and activate CaMKII.
+* **Discovery of DDSC (Dendritic, Delayed, and Stochastic CaMKII Activation):**
+  * Instead of immediate spine-restricted activation, BTSP pairing evokes a **global dendritic CaMKII activation surge 10–100 s after induction** (heavily clustered around **20–40 s / 30–40 s**), spreading across the dendrite and neighboring spines.
+  * **Spatial distribution across recordings:** **50%** of recordings showed DDSC restricted to the BTSP-stimulated dendritic branch; **31%–36%** showed DDSC spreading to both the stimulated dendrites and the soma/primary dendrites; **79%** of dendrites overall exhibited delayed CaMKII activation.
+* **Signatures WITHOUT Learning / Failure Modes of Plateau Potentials:**
+  * **Stochastic failures (~23%):** Roughly **23%** of dendrites failed to exhibit detectable DDSC following the full BTSP pairing protocol; because DDSC is required as the delayed instructive signal, failures to generate DDSC prevent BTSP expression.
+  * **Short APs / Sub-threshold depolarization without plateau duration:** Brief somatic spikes or short depolarizations that fail to generate prolonged (hundreds of milliseconds) dendritic plateau potentials do **not** trigger DDSC or behavioral-timescale potentiation.
+  * **Unpaired or out-of-window inputs:** Delivering uncaging alone, depolarization alone, or pairings outside the behavioral time window fails to trigger DDSC and potentiation. *(Note: exact failure fractions across every tested $\Delta t > 0.75\text{ s}$ step such as 1.75 s / 2.75 s / 5 s were not available as uniform scalars in the open-text extracts retrieved).*
+  * **Molecular/Perturbation failures:** Plateaus fail to induce BTSP when:
+    1. **NMDARs are blocked** (50 µM APV completely abolishes BTSP).
+    2. **$\text{IP}_3$-dependent ER $\text{Ca}^{2+}$ release is blocked** (Xestospongin C or thapsigargin/CPA abolishes DDSC and potentiation despite current injection).
+    3. **L-type VGCCs / plateau $\text{Ca}^{2+}$ dynamics are disrupted** (nimodipine).
+    4. **CaMKII T286 autophosphorylation is absent** (*Camk2a*$^{\text{T286A}}$ mice show **complete loss of BTSP** and rapid decay of CaMKII activity).
+    5. **Delayed CaMKII is inhibited optogenetically** (activating **paAIP2** at **0 s** OR **15–30 s after** BTSP induction blocks synaptic potentiation—in stark contrast to Hebbian LTP/sLTP, which becomes insensitive to paAIP2 by ~1 min post-induction).
+* **Kernel / Symmetry Variation:**
+  * Both forward pairing ($\Delta t = +750\text{ ms}$: `$90 \pm 14\%$`) and converse/backward pairing (**cBTSP**, plateau 750 ms *before* uncaging: `$81 \pm 25\%$`) robustly induce potentiation, demonstrating bidirectional behavioral-timescale pairing at single spines in slice.
+
+### 2.5 Authors' Explanations vs. Empirical Illustration
+* **Level of Evidence:** **Causally tested** with 2pFLIM imaging, pharmacological blockers, *Camk2a*$^{\text{T286A}}$ knock-in mice, and temporally gated optogenetic CaMKII inhibition (paAIP2 at 0 s and 15–30 s).
+* **Proposed Mechanism:**
+  1. **Dual-key coincidence & priming:** Presynaptic glutamate/NMDAR activation primes the stimulated spine (creating a synapse-specific eligibility state without immediate CaMKII activation).
+  2. **Plateau + $\text{IP}_3$R amplification:** Postsynaptic plateau depolarization (engaging L-type VGCCs and backpropagating APs) interacts with $\text{IP}_3$-dependent ER $\text{Ca}^{2+}$ release.
+  3. **Delayed instructive wave (DDSC):** Internal store $\text{Ca}^{2+}$ release triggers a stochastic, thresholded, T286-autophosphorylation-dependent dendritic CaMKII activation wave **10–100 s later**. Rather than acting as the synapse-specific tag itself, CaMKII operates as a **non-synapse-specific, delayed instructive signal** that converts previously primed synapses into potentiated states across seconds.
+
+---
+
+## 3. Plitt et al. (2026) — *Neuron*
+
+### 3.1 Citation & Verification
+* **Authors:** Mark H. Plitt, Konstantin Kaganovsky, Ella Say, Marielena Sosa, Thomas C. Südhof, Lisa M. Giocomo (2026).
+* **Title:** Hippocampal place code plasticity in CA1 requires postsynaptic membrane fusion.
+* **Journal:** *Neuron*, Vol. 114, Issue 8, pp. 1473–1488.e9 (Apr 15, 2026); originally posted on bioRxiv (Nov 2023).
+* **Identifiers:** DOI: `10.1016/j.neuron.2026.03.006` | PMID: `41932328` | Preprint DOI: `10.1101/2023.11.20.567978` *(note: prompt listed `567937`; verified bioRxiv DOI is `10.1101/2023.11.20.567978`)* | URL: `https://pubmed.ncbi.nlm.nih.gov/41932328/`
+* **Verification Basis:** Web-verified against PubMed (`41932328`), *Neuron* abstract/citation record, and the bioRxiv/NIH-indexed preprint (`10.1101/2023.11.20.567978`).
+* **Experimental Hippocampal Status:** **Yes** — *in vivo* population two-photon $\text{Ca}^{2+}$ imaging in mouse dorsal CA1 during virtual reality navigation.
+
+### 3.2 Experimental Preparation & Measurements
+* **Species & Genetics:** *Stx3*$^{fl/fl}$ conditional knockout mice (Syntaxin-3 flanked by loxP sites).
+* **Viral Perturbations (CA1-specific):**
+  * **Calcium indicator (all mice):** `AAV-hSyn-jGCaMP7f` injected into dorsal CA1.
+  * **Knockout ("Cre") group:** `AAV-CaMKIIa-mCherry-IRES-Cre` (excitatory CA1 pyramidal neuron-selective *Stx3* deletion).
+  * **Control group:** `AAV-hSyn-mCherry`.
+  * *Clarification on Complexin / Synaptotagmin:* Although the broader Südhof lab literature established postsynaptic Complexin (`Cpx1/2`), Synaptotagmin (`Syt1/Syt7`), and SNAP-47 alongside `Stx3` as components of postsynaptic SNARE-dependent AMPAR exocytosis during LTP, the *in vivo* CA1 perturbation directly executed in Plitt et al. (2023/2026) is conditional deletion of **Syntaxin-3 (*Stx3*)**.
+* **Behavioral Task:** Head-fixed mice navigating **3-meter (300 cm)** visual virtual reality (VR) linear and Y-maze tracks (with water reward zones, e.g. at 2.25 m, and track dimensions ranging 30–450 cm across novel-arm/novel-environment protocols), imaged longitudinally across **6 consecutive days** (Days 1–6).
+* **Recording Technique:** *In vivo* population two-photon $\text{Ca}^{2+}$ imaging (jGCaMP7f) of large ensembles of dorsal CA1 pyramidal neurons.
+
+### 3.3 BTSP / Plateau / Complex-Spike Signatures Measured or Induced
+* **In Vivo Population Correlates of BTSP:**
+  * Rapid *de novo* place field emergence in novel VR environments.
+  * **Experience-dependent backward shifting** of newly formed place fields / population vectors across early trials opposite to the running direction.
+  * **Place field width scaling with running speed** on formation/traversal.
+  * **Reward zone overrepresentation** (recruitment/enrichment of place fields near rewarded locations) and **multi-day stabilization / offline consolidation** of new place codes.
+
+### 3.4 Nuances, Variations & Departures from Canonical BTSP
+* **Crucial Dissociation — Place Fields & Spatial Tuning WITHOUT Postsynaptic Exocytosis / Canonical BTSP:**
+  * **Place cells STILL form in *Stx3* KO CA1:** Even when postsynaptic membrane fusion (and thus SNARE-dependent AMPAR exocytosis required for LTP/BTSP) is genetically knocked out in CA1, ***Stx3* KO neurons still form spatially tuned place fields in both familiar and novel environments**.
+  * **Preserved Place Cell Fraction & Spatial Information:** The overall fraction/percentage of active CA1 cells classified as place cells and baseline spatial information content in familiar and novel environments show **no major baseline impairment** between *Stx3* KO and control mice; decoders still read out context and position accurately.
+  * **Preserved Field Width–Velocity Correlation:** Remarkably, the correlation between **place field width and running speed** remains **statistically preserved** in *Stx3* KO mice, even while population-level dynamic reorganization fails.
+* **What IS Abolished When Postsynaptic Fusion (*Stx3*) is Lost:**
+  * **Backward shifting abolished/impaired:** The rapid, experience-dependent **backward shift** of place fields during exploration of novel environments—a hallmark signature of BTSP—is **severely reduced or eliminated** at the population level in *Stx3* KO mice.
+  * **Impaired novelty responses & BTSP maturation:** Initial $\text{Ca}^{2+}$ events/putative plateau-like transients can still occur, and cells can still show spatial tuning, but rapid plastic remodeling (trial-to-trial tuning reorganization and BTSP-mediated field shifting/maturation) fails.
+  * **Loss of reward overrepresentation:** Control mice robustly recruit excess place cells ("reward cells") clustering around rewarded locations; *Stx3* KO mice **fail to develop reward overrepresentation**.
+  * **Loss of multi-day stabilization:** While within-day baseline spatial coding is largely intact, **multi-day stability and offline memory consolidation** of newly learned maps across the 6-day VR protocol are disrupted.
+  * *(Note: Exact scalar percentages for place-cell fractions or shift distances in cm/lap from the Neuron 2026 supplementary/figure tables were not extractable from open abstracts alone and are noted as unavailable without paywalled full text).*
+
+### 3.5 Authors' Explanations vs. Empirical Illustration
+* **Level of Evidence:** **Causally tested** for the necessity of postsynaptic *Stx3* in novelty-driven backward shifting, reward overrepresentation, and multi-day stabilization; **inferred / discussed** regarding how place fields persist in *Stx3* KO mice without local CA1 membrane fusion.
+* **Proposed Mechanism (Dual-Stream Architecture of the CA1 Place Code):**
+  1. **Inherited / Non-Exocytic Spatial Scaffolding:** Basic spatial tuning, context representation, within-day place fields, and even speed–width scaling in CA1 **do not require local CA1 postsynaptic membrane fusion** because they can be **passively inherited from upstream inputs** (already-tuned spatial/contextual codes arriving from CA3 and entorhinal cortex) or supported by fusion-independent mechanisms (e.g., intrinsic excitability or lateral receptor diffusion without exocytic insertion).
+  2. **Stx3-Dependent Plastic Updates (BTSP & Goal Remapping):** In contrast, *plastic updating* of the CA1 code—specifically novelty-triggered BTSP backward shifting, dynamic allocation of place fields to rewarded locations, and long-term multi-day consolidation—strictly requires **Syntaxin-3-mediated postsynaptic vesicle fusion** (rapid activity-dependent insertion of GluA1-containing AMPA receptors into postsynaptic membranes).
+
+---
+
+## Summary Table: Departures from Canonical BTSP Across the Three Studies
+
+| Canonical BTSP Feature | O'Hare et al. (2022) | Jain et al. (2024) | Plitt et al. (2026) |
+| :--- | :--- | :--- | :--- |
+| **Immediate coincidence at plateau?** | Modulated by ER $\text{Ca}^{2+}$ release & mitochondrial buffering (*Pdzd8*) | **No** — zero immediate CaMKII activation; **DDSC occurs 10–100 s later** | Ca$^{2+}$ events occur, but plastic expression requires *Stx3* AMPAR exocytosis |
+| **Asymmetric backward shift?** | **Altered** — *Pdzd8* KO widens induced PFs in the **forward** direction | **Symmetric/Bidirectional** in slice — both forward (`+750 ms`) and converse (`-750 ms`) pairings potentiate | **Abolished** in *Stx3* KO during novel exploration despite intact place fields |
+| **Plateau sufficiency / Failure modes** | WT apical PFs decoupled from soma; Day 0 dendritic potentiation without Day 0 somatic boost | **~23%** of dendrites fail DDSC; fails with short APs, NMDAR/$\text{IP}_3$R/T286A block, or 15–30 s delayed paAIP2 | *Stx3* KO preserves spatial tuning & width–speed scaling via upstream inheritance without BTSP/LTP |

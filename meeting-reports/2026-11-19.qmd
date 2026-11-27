@@ -1,0 +1,29 @@
+---
+title: "Meeting report"
+date: 2026-11-19
+date-format: "D MMMM YYYY"
+---
+
+
+# Narrowing down on the main ideas/questions of our project
+
+Small impasse: the experimentalists in our group distrust wet-lab experiments, and stress how inconsistent they might be. The theorists in our group distrust all modeling work, making the point that one can model pretty much anything, tuning parameters and adding/subtracting elements based on the results desired 🤪.
+
+As usual, Amalya saves the day, grounding the conversation in ideas that are actually good, solid, and grounded in published work she has found.
+
+Basic idea: a simple (as simple as possible) three-compartment model of a CA1 PYR neuron, with a soma, a basal dendrite, and an apical dendrite. From there, there are things we can tune and control.
+
+- How things change depending on where the signals arrive (soma, basal dendrite, apical dendrite), and in which order.
+- How things change when there are both excitatory and inhibitory inputs.
+- How things change when there are neuromodulating factors.
+
+The key idea is that plasticity is triggered by NMDA channel activation, which requires both depolarization and glutamate. So by playing with those elements we can have some useful plasticity switch, generating complex rules that depend on firing, signal order, signal location, perception of novelty, sensory feedback, etc.
+
+The problem is that of course there is too much here. I suggested to focus on something we can "fit", both qualitatively and quantitatively. That is, target experiments and computations that can 1. guide our choice of elements to consider. 2. justify the scientific value of our model and our work (and our existence...🫥) Amalya suggested a paper (see below), could be a starting point.
+
+This seems relevant. Purely experimental paper, that shows results not easily captured by a “naive” typical BTSP model. This is gold for modelers!
+> Sumegi, M. et al. (2025) “Diverse calcium dynamics underlie place field formation in hippocampal CA1 pyramidal cells,” eLife. Edited by A. Peyrache and L. Chen, 13, p. RP103676. Available at: https://doi.org/10.7554/eLife.103676.
+
+Amalya also suggested to look at experiments that show sudden remapping of PYR neurons triggered by contextual effects, like novelty, change of task, etc.
+
+Last but not least, it would be cool to have a more biophysical model with channels, Ca++ concentration, voltage directly modeled, BUT for function we can also start with a super-simple model with discrete conditions and states.

@@ -1,0 +1,181 @@
+---
+title: "Dossier 03: CA3 Symmetric BTSP, Single-Spine Synaptic Imaging, and Distal Tuft–Soma Decoupling in Hippocampal BTSP"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+**Scope & Verification Note:** This dossier synthesizes three landmark 2024–2025 experimental hippocampal papers using web-verified bibliographic records, PubMed/PMC open-access text (`PMC11988941`, `PMC12181068`, `PMC10925200`), and bioRxiv preprint records (`10.1101/2023.05.30.542781`, `10.1101/2023.10.04.560848`). Where granular quantitative values (e.g., exact spontaneous plateau frequency in CA3, exact Cre-line/inhibitory opsin construct names behind paywalled *Cell* methods, or supplemental table breakdowns in *Neuron*) were not exposed in open-text search results, those gaps are explicitly marked rather than extrapolated.
+
+---
+
+## Cross-Paper Synthesis Matrix
+
+| Paper | Region / Compartment | Core Preparation & Technique | Canonical BTSP Confirmed? | Major Non-Canonical Departures | Evidence Level for Mechanism |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Li et al. (2024, *Cell*)** | Hippocampal **CA3** pyramidal neurons & recurrent collaterals | Head-fixed mice on linear treadmill (~180 cm); *in vivo* whole-cell $V_m$ recordings ($n = 185$ neurons) + pathway-specific optogenetic silencing (CA3, EC, DG) + RNN model | **Modified / Non-canonical:** Plateau-triggered, seconds-scale, bidirectional weight-dependent BTSP forms place fields | **Symmetric** (~10 s) temporal kernel (no CA1-like backward COM shift); driven by **CA3 recurrents + EC** rather than **DG mossy fibers** | **Causal perturbation** (pathway silencing) + **computational attractor network modeling** |
+| **Gonzalez et al. (2025, *Nature*)** | Hippocampal **CA1** pyramidal neurons: **basal vs. apical oblique** spines | Head-fixed mice in VR/treadmill spatial task; 2P single-cell electroporation of `sfVenus-iGluSnFR-A184S`, `jRGECO1a`, and `bReaChes` (906 spines, 71 branches, 12 neurons, 19 inductions) | **Confirmed at oblique spines, departed at basal spines:** Asymmetric bidirectional kernel (-4.5 s to +2.0 s) around optogenetic plateau | Asymmetric spatiotemporal kernel expressed in **oblique** spines and **absent in basal** spines; oblique shows somatodendritic gradient & greater net depression; pre-existing **tuned spines** drive largest (top 25%) changes; ~half of tuned spines depress or fail to potentiate | **Causal optogenetic plateau induction** + direct synaptic observation; compartment mechanism inferred/discussed |
+| **O'Hare et al. (2025, *Neuron*)** | Hippocampal **CA1** pyramidal neurons: **distal apical tuft** vs. **soma** | Head-fixed mice in VR linear track; chronic **microprism** cannula + simultaneous 2P `GCaMP` imaging of distal tuft and soma | **Departs from canonical tuft-ignition hypothesis:** Somatic PFF occurs largely without tuft plateaus or global $\text{Ca}^{2+}$ influx | Tuft plateaus absent in **~95%** (present in only **2/39**) of PFF events; **novelty-induced tonic decoupling** yields isolated tuft transients that do not predict future PFF; tuft plateaus & back-shifted tuft PFs peak **post-formation** (maintenance) | **Purely observational** 2P imaging + unsupervised clustering & regression; circuit/interneuron mechanisms **speculated in Discussion** |
+
+---
+
+## Paper 1: Li et al. (2024, *Cell*) — Symmetric BTSP and Attractor Dynamics in Area CA3
+
+### 1. Citation & Verification
+* **Authors:** Yiding Li, John J. Briguglio, Sandro Romani, Jeffrey C. Magee
+* **Year:** 2024 (Epub October 24, 2024; Print November 27, 2024; Correction note in *Cell* 2025, 188(3):868)
+* **Title:** "Mechanisms of memory-supporting neuronal dynamics in hippocampal area CA3" (bioRxiv preprint title: *"Mechanisms of memory storage and retrieval in hippocampal area CA3"*)
+* **Journal:** *Cell*, Vol. 187, Issue 24, pp. 6804–6819.e21 *(Note: Issue 24, verified against Magee Lab / PubMed records; not Issue 23).*
+* **Identifiers:** PMID: `39454575` | DOI: `10.1016/j.cell.2024.09.041` | bioRxiv DOI: `10.1101/2023.05.30.542781`
+* **Verification Basis:** Abstract + web-verified details from PubMed, Magee Lab (`themageelab.org`), bioRxiv preprint metadata/abstract (`10.1101/2023.05.30.542781`), and citing literature. Full *Cell* article text is paywalled and not available in PMC Open Access.
+* **Experimental Hippocampal Measurement:** **Yes** — direct *in vivo* intracellular membrane potential ($V_m$) recordings in mouse hippocampal area **CA3** principal (pyramidal) neurons.
+
+### 2. Experimental Preparation & Measurements
+* **Species & Behavior:** Head-fixed behaving mice running laps on a ~180 cm linear treadmill belt for a water reward.
+* **Hippocampal Region & Cell Type:** Dorsal hippocampal area **CA3** pyramidal (principal) neurons ($n = 185$ recorded neurons).
+* **Recording & Perturbation Techniques:**
+  * *In vivo* **whole-cell intracellular membrane potential ($V_m$) patch-clamp recordings** during active locomotion to resolve subthreshold spatial $V_m$ ramps, spiking, and dendritic plateau potentials / somatic complex spike bursts.
+  * **Experimental plateau induction** (intracellular current injection / optogenetic stimulation) to test plasticity rules in behaving mice.
+  * **Pathway-specific optogenetic silencing** targeting three distinct circuit components: (1) **CA3 recurrent collaterals** (autoassociative CA3–CA3 connections), (2) **entorhinal cortex (EC)** excitatory inputs, and (3) **dentate gyrus (DG)** mossy fiber inputs. *(Exact inhibitory opsin construct names and transgenic Cre driver lines are not exposed in open-text search snippets and remain unverified from paywalled Methods.)*
+  * **Computational modeling:** Recurrent neural network (RNN) attractor model incorporating empirically constrained BTSP and external updating inputs.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+* **Measured & Induced Signatures:** Spontaneous and experimentally induced **dendritic plateau potentials** (and associated somatic complex spike bursts) recorded intracellularly as prolonged depolarizations in CA3 pyramidal neurons, along with the resulting subthreshold $V_m$ place-field ramps formed on single trials.
+* **Pathway Specificity of BTSP:** Plateau-driven BTSP occurs at **recurrent collateral synapses among CA3 pyramidal neurons**, rather than at dentate gyrus mossy fiber synapses.
+
+### 4. Nuances, Variations & Departures from Canonical (CA1) BTSP
+
+#### A. Kernel / Sign / Circuit Variations (Core Departure)
+1. **Temporally Symmetric Plasticity Kernel (~10 s window):**
+   * Unlike canonical CA1 BTSP—which exhibits a strongly **asymmetric**, forward-skewed eligibility/plasticity kernel favoring inputs preceding the plateau (producing a pronounced **backward center-of-mass [COM] shift** of the resulting place field relative to the plateau location)—**CA3 recurrent BTSP exhibits a temporally symmetric plasticity kernel** extending symmetrically over roughly **10 seconds** around the plateau event.
+   * **Functional consequence:** Because the kernel is symmetric around the plateau, induced CA3 place fields and $V_m$ ramps do **not** undergo the abrupt backward spatial shift characteristic of CA1 BTSP, preserving spatial alignment within autoassociative assemblies.
+2. **Bidirectional Weight-Dependent Plasticity:**
+   * CA3 BTSP is **bidirectional** and **weight-dependent** (consistent with weight-dependent BTSP rules such as Milstein et al., 2021): weak/silent synapses active near the plateau undergo potentiation, whereas previously strong or temporally misaligned/distant inputs undergo **targeted depotentiation**.
+   * This prevents runaway synaptic saturation and minimizes cross-talk/interference between overlapping or correlated input patterns.
+3. **Circuit Dependence — CA3 Recurrents + EC Required, DG Mossy Fibers Dispensable for BTSP Place-Field Dynamics:**
+   * **CA3 recurrent collaterals:** Required as the physical plastic substrate for symmetric BTSP and attractor state formation.
+   * **Entorhinal cortex (EC):** Excitatory input from EC is **strictly required to dynamically update** CA3 place cell activity according to the animal's ongoing movement.
+   * **Dentate gyrus (DG):** Contrary to classic theories positioning DG mossy fibers as the obligate "detonator" teacher driving CA3 place-field formation, **DG inputs are not required** to generate CA3 place-field activity or to update CA3 activity with movement via symmetric BTSP.
+
+#### B. Signatures WITHOUT Learning / Learning WITHOUT Canonical Signatures
+* **Spontaneous Plateaus & Lower/Regulated Induction Dynamics:** Spontaneous plateaus occur stochastically during exploration to instruct single-trial creation/modification of CA3 place fields, while weight-dependent depotentiation ensures that plateau occurrence in already-potentiated or overlapping ensembles can erase/reweight rather than purely add fields. *(Exact numerical spontaneous plateau rates in Hz/per-lap and exact conversion fractions in CA3 vs. CA1 were not exposed in open-text snippets.)*
+* **Absence of Canonical CA1 Backward Shift:** Place fields formed in CA3 lack the canonical CA1 backward COM shift because the underlying kernel is symmetric.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+* **Empirical Perturbation (Causally Tested):** The necessity of **EC** inputs (for movement-driven updating), the dispensability of **DG** inputs, and the role of **CA3 recurrent collaterals** in symmetric BTSP place-field generation are **causally tested** via *in vivo* pathway-specific optogenetic silencing combined with whole-cell $V_m$ recordings ($n = 185$ neurons) and plateau induction.
+* **Computational Modeling (Mechanistically Modeled):** The authors construct an **online-learning recurrent neural network (RNN) attractor model** pairing (a) **symmetric, weight-dependent bidirectional BTSP** at recurrent synapses with (b) an **external movement-updating input** (representing EC).
+  * This model reproduces the experimentally observed $V_m$ and place-field dynamics under **online learning** (demonstrating that attractor manifolds do not need to be pre-wired/static, but self-organize continuously during behavior).
+  * Theoretical capacity analysis shows that symmetric + weight-dependent bidirectional BTSP in a recurrent network yields **substantially higher memory storage capacity**, particularly for **correlated input patterns** (where standard Hopfield/Hebbian attractors suffer catastrophic interference), because targeted depotentiation decorrelates and separates overlapping engrams.
+
+---
+
+## Paper 2: Gonzalez et al. (2025, *Nature*) — Direct *In Vivo* Synaptic Imaging of BTSP Across Basal and Oblique Dendrites
+
+### 1. Citation & Verification
+* **Authors:** Kevin C. Gonzalez, Adrian Negrean, Zhenrui Liao, Satoshi Terada, Guofeng Zhang, Sungmoo Lee, Katalin Ócsai, Balázs J. Rózsa, Michael Z. Lin, Franck Polleux, Attila Losonczy
+* **Year:** 2025 (Epub December 2024; Print January 2025)
+* **Title:** "Synaptic basis of feature selectivity in hippocampal neurons" (bioRxiv preprint title: *"Synaptic Basis of Behavioral Timescale Plasticity"*)
+* **Journal:** *Nature*, Vol. 637, pp. 1152–1160.
+* **Identifiers:** PMID: `39695232` | PMCID: `PMC11988941` | DOI: `10.1038/s41586-024-08325-9` | bioRxiv DOI: `10.1101/2023.10.04.560848`
+* **Verification Basis:** Web-verified open-access details from PMC (`PMC11988941`), PubMed, and bioRxiv (`10.1101/2023.10.04.560848`).
+* **Experimental Hippocampal Measurement:** **Yes** — *in vivo* two-photon subcellular/single-spine imaging and single-cell optogenetic induction in mouse hippocampal **CA1** pyramidal neurons.
+
+### 2. Experimental Preparation & Measurements
+* **Species & Behavior:** Head-restricted male mice navigating a virtual reality (VR) linear track / treadmill setup for fixed water rewards.
+* **Hippocampal Region & Cell Type:** Dorsal **CA1 pyramidal neurons (CA1PNs)** — specifically comparing **basal dendritic branches** and **apical oblique dendritic branches**.
+* **Sample Size (from `PMC11988941`):**
+  * **906 dendritic spines** imaged across **71 dendritic branches** (**40 basal**, **31 oblique**) in **12 CA1 pyramidal neurons**, across **19 optogenetic place-field inductions**.
+  * Kernel analyses focused on tuned subsets including **142 tuned basal spines** and **84 tuned oblique spines**.
+* **Recording & Perturbation Techniques:**
+  * **Two-photon-guided single-cell electroporation** to co-express:
+    1. **`sfVenus-iGluSnFR-A184S`**: Postsynaptic membrane-bound extracellular glutamate sensor tracking presynaptic glutamate release and spatial/temporal input tuning at individual spines.
+    2. **`jRGECO1a`**: Red cytosolic calcium indicator tracking postsynaptic spine $\text{Ca}^{2+}$ influx, somatic spiking, and changes in functional synaptic weight ($\Delta W$), alongside structural **spine-ROI area / spine volume** tracking.
+    3. **`bReaChes`**: Red-shifted excitatory opsin for single-cell **optogenetic plateau potential induction** to write new place fields at defined track locations.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+* **Induced Signature:** Single-cell optogenetic depolarization (`bReaChes` LED stimulation) evoking plateau potentials and de novo somatic place fields on single/few induction trials.
+* **Synaptic Readout:** Simultaneous pre-induction and post-induction mapping of single-spine glutamate transients (`iGluSnFR`), postsynaptic spine calcium / functional synaptic weight ($\Delta W$), and structural spine-ROI size changes across a seconds-long window relative to plateau onset.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Kernel / Sign / Compartment Variations (Basal vs. Oblique Asymmetry)
+1. **Temporally Asymmetric Bidirectional Kernel (~–4.5 s to +2.0 s) — Restricted to Oblique Dendrites:**
+   * Across tuned oblique spines, synaptic weight changes ($\Delta W$) followed a **temporally asymmetric, bidirectional BTSP kernel** spanning approximately **–4.5 s to +2.0 s** around optogenetic plateau onset:
+     * Inputs active **~1–2 s preceding** plateau onset underwent **potentiation ($\Delta W > 0$)** and structural enlargement.
+     * Inputs active **outside this narrow pre-plateau window** (**>2 s before** or **>0.5 s after** induction onset) underwent **depression/depotentiation ($\Delta W \le 0$)**.
+   * **Major Departure — Absence of Kernel in Basal Dendrites:** In `PMC11988941`, the structured, temporally asymmetric spatiotemporal BTSP kernel was **exclusively expressed in spines along apical oblique dendrites and completely absent in basal dendrites**.
+2. **Compartment-Specific Input Tuning, Initial Weights, and Net Plasticity:**
+   * **Baseline tuning:** **Basal dendrites** received a **significantly higher fraction of spatially tuned excitatory inputs** than oblique dendrites (~half of all 906 imaged spines lacked stable spatial tuning initially).
+   * **Initial weight & magnitude:** **Oblique spines** had **significantly higher initial synaptic weights** than basal spines and exhibited **significantly larger dynamic changes in synaptic weight ($\Delta W$)** (both potentiation and depression) following place-field induction, resulting in **significantly more net depression** on oblique dendrites than on basal dendrites.
+   * **Spatial gradient along oblique branches:** Oblique dendrites displayed a mild somatodendritic distance gradient not seen in basal dendrites: **proximal oblique spines** (closer to the soma) tended to **depress**, whereas **distal oblique spines** (farther from the soma) tended to **potentiate**.
+
+#### B. Signatures WITHOUT Learning / Spine-Level Divergence Despite Plateau Induction
+1. **Individual Spines Diverge (Potentiate, Depress, or Fail to Potentiate) Under the Same Plateau:**
+   * Even among spatially tuned spines active within the plasticity window, a plateau does **not** uniformly potentiate inputs: tuned spines split roughly evenly into **potentiating ($\Delta W > 0$, ~half)** vs. **depressing or non-potentiating ($\Delta W \le 0$, ~half)** populations, accompanied by coordinate structural spine-ROI area changes.
+2. **Role of Pre-Existing Spatial Tuning vs. Untuned Spines:**
+   * Pre-existing spatial tuning is **not strictly required** for a spine to undergo plasticity (presynaptic glutamate release during the behavioral window creates an eligibility trace regardless of baseline tuning, and ~half of imaged spines were initially untuned).
+   * **However, pre-existing tuning strongly gates plasticity magnitude:** **Large-magnitude plasticity events (upper 25th percentile of $|\Delta W|$)** were **selectively and preferentially evoked at spatially tuned spines** compared to untuned spines during place-field induction. Thus, untuned spines show substantially weaker/smaller weight changes despite experiencing the same somatic/dendritic plateau.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+* **Causally Tested:** Single-cell optogenetic plateau induction (`bReaChes`) causally demonstrates that a single-cell plateau writes a somatic place field while simultaneously driving bidirectional functional ($\Delta W$) and structural (spine-ROI) weight changes at individual imaged spines.
+* **Empirically Illustrated (Observational Comparisons Across Compartments & Tuning States):** The **basal vs. oblique dissociation** (exclusive expression of the –4.5 s to +2.0 s asymmetric kernel on oblique branches, higher baseline tuning on basal branches, higher initial weights/net depression and proximal-to-distal gradient on oblique branches) and the **upper-25th-percentile enrichment at pre-tuned spines** are **empirically demonstrated** from optical measurements, rather than separately perturbed compartment-by-compartment.
+* **Proposed Mechanisms:** The authors interpret these findings as showing that CA1 pyramidal neurons allocate **compartment-specific plasticity rules** across distinct dendritic domains (with oblique branches acting as the primary substrate for bidirectional BTSP kernel reorganization and basal branches maintaining higher baseline tuned input stability), while pre-existing tuned inputs and initial synaptic weights bias which synapses capture the largest plastic modifications.
+
+---
+
+## Paper 3: O'Hare et al. (2025, *Neuron*) — Distal Tuft–Soma Decoupling and Post-Formation Maintenance
+
+### 1. Citation & Verification
+* **Authors:** Justin K. O'Hare, Jamie Wang, Margjele D. Shala, Franck Polleux, Attila Losonczy
+* **Year:** 2025
+* **Title:** "Distal tuft dendrites predict properties of new hippocampal place fields" (bioRxiv preprint title: *"Variable recruitment of distal tuft dendrites shape and maintain new place fields"*)
+* **Journal:** *Neuron*, Vol. 113, Issue 12, pp. 1969–1982.e7.
+* **Identifiers:** PMID: `40250428` | PMCID: `PMC12181068` | DOI: `10.1016/j.neuron.2025.03.003` | bioRxiv PMCID: `PMC10925200`
+* **Verification Basis:** Web-verified open-access details from PMC (`PMC12181068` and preprint `PMC10925200`), PubMed, and bioRxiv/alphaXiv summaries. *(Granular per-mouse counts and supplementary table breakdowns in Tables S1–S2 were not exposed in open-text snippets.)*
+* **Experimental Hippocampal Measurement:** **Yes** — simultaneous *in vivo* two-photon $\text{Ca}^{2+}$ imaging of **distal apical tuft dendrites** and **somata** in mouse hippocampal **CA1** pyramidal neurons.
+
+### 2. Experimental Preparation & Measurements
+* **Species & Behavior:** Head-fixed mice navigating virtual reality (VR) linear track environments (including familiar single-context exploration and novel-context exposure).
+* **Hippocampal Region & Compartment:** Dorsal **CA1 pyramidal neurons** — simultaneous imaging of **distal apical tuft dendrites** (stratum lacunosum-moleculare, receiving $\text{EC}_3$ input) and their parent **somata** (stratum pyramidale).
+* **Recording & Perturbation Techniques:**
+  * **Surgical/Optical Access:** Chronic glass **microprism** cannula assembly implanted to provide a near-parasagittal optical plane enabling simultaneous 2P $\text{Ca}^{2+}$ imaging (`GCaMP`) of deep/superficial CA1 somata and their distal apical tuft arbors.
+  * **Perturbations:** **None** — this study is **purely observational** (no optogenetic, chemogenetic, or pharmacological perturbations were performed).
+  * **Analytical Tools:** Unsupervised clustering of tuft $\text{Ca}^{2+}$ waveforms (support vector classifier cross-validated cluster label accuracy = **99.80%**) and regression models linking peri-formation tuft recruitment to somatic place-field properties.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+* **Measured Signatures:** Somatic place-field formation (PFF) events, distal tuft $\text{Ca}^{2+}$ transients (isolated vs. globally coupled), tuft-associated **plateau potentials**, and local spatial tuning (local tuft place fields).
+* **Timing Coupling:** When tuft and soma were coupled centripetally, somatic $\text{Ca}^{2+}$ transients most commonly lagged tuft transients by a median of **0.20 s (IQR = 0.60 s)**, and centripetal tuft-to-soma propagation was stronger than inter-branch propagation across tuft segments.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Learning WITHOUT Canonical Distal-Tuft Signatures (Core Departure)
+1. **Distal Tuft Plateaus Are Absent in ~95% of Somatic Place Field Formation Events:**
+   * Canonical models of CA1 BTSP hypothesized that $\text{EC}_3$ inputs trigger local **distal tuft plateau potentials** that propagate globally across the dendritic arbor to initiate somatic PFF.
+   * **Empirical refutation:** Only **2 out of 39** somatic PFF events (~**5%**) within the same virtual context were accompanied by detectable distal tuft plateau potentials — meaning **~95% of somatic PFF events occurred WITHOUT distal tuft plateaus**.
+   * Furthermore, somatic PFF was **not** driven by simultaneous, global $\text{Ca}^{2+}$ influx across the tuft and soma.
+2. **Variable Peri-Formation Tuft Recruitment Still Predicts Somatic Field Properties:**
+   * Although distal tuft plateaus do not initiate PFF, distal tuft branches exhibit **variable, partial, graded recruitment** around the time of somatic PFF.
+   * Regression analyses show that the **timing and extent** of this variable peri-formation tuft recruitment significantly predict key properties of the resulting somatic place field, including **spatial information content** and **place field width**.
+
+#### B. Signatures WITHOUT Learning & Tuft–Soma Decoupling
+1. **Novelty-Induced Tonic Decoupling & Isolated Tuft $\text{Ca}^{2+}$ Transients:**
+   * Exposure to a **novel environment** induces a **tonic decoupling** of distal tuft dendrites from their somata, marked by an elevated rate of **isolated tuft $\text{Ca}^{2+}$ transients** (tuft activation without somatic spiking or global dendritic propagation).
+   * These isolated tuft events are spatially biased toward somatic place fields and occur predominantly during **post-formation** laps; crucially, **decoupled tuft transients do NOT reliably predict future somatic place field formation** (in stark contrast to basal dendritic spikes).
+2. **Post-Formation Tuft Plateaus & Back-Shifted Local Tuft Place Fields (Maintenance Role):**
+   * Under single-context exploration, **$90 \pm 4.8\%$ ($\sigma = 13\%, N = 46$)** of imaged distal tuft dendrites expressed robust **local tuft place fields**, which were systematically **back-shifted** relative to their parent somatic place fields.
+   * **Tuft-associated plateau potentials** occurred predominantly **after** initial somatic PFF during subsequent traversals, indicating that tuft plateaus and local tuft plasticity serve to **maintain and stabilize** already-formed somatic place fields rather than initiate them.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+* **Empirically Illustrated / Demonstrated (Observational + Statistical Modeling):**
+  * Rarity of peri-formation tuft plateaus (**2/39** PFF events), absence of global $\text{Ca}^{2+}$ influx at formation, **novelty-induced tonic decoupling** (isolated tuft events failing to predict future PFF), **post-formation** emergence of tuft plateaus and **back-shifted** local tuft place fields (**90 ± 4.8%**, $N = 46$), and regression prediction of somatic spatial information/width from peri-formation tuft recruitment are all **directly observed and quantified** via simultaneous 2P imaging.
+* **Speculated / Proposed in Discussion (Not Causally Perturbed):**
+  * **Inhibitory & disinhibitory gating of tuft–soma coupling:** The authors propose that **dendrite-targeting interneurons** (such as somatostatin-positive **OLM** interneurons) dynamically regulate distal excitability and compartmentalization to prevent runaway excitation and gate plateau thresholds, while **long-range inhibitory projections from EC** (disinhibiting local interneurons) or **hyperpolarization-activated $I_h$ tail currents** following release of velocity-modulated dendritic inhibition mediate soma–tuft crosstalk.
+  * **$\text{EC}_3$ as a flexible gain controller & maintenance driver:** Rather than acting as a rigid universal binary trigger for PFF, $\text{EC}_3$ input to the distal tuft is proposed to act as a contextual **gain controller** shaping information content/width during formation and driving **post-formation tuft plateaus** that reinforce somatic place-field stability over subsequent laps.
+
+---
+
+## Comparative Summary of Non-Canonical BTSP Themes Across the Three Studies
+
+1. **Circuit & Kernel Diversity Across Subfields (Li et al., 2024 vs. Canonical CA1):** CA3 recurrent collaterals replace the canonical CA1 asymmetric kernel with a **symmetric (~10 s), bidirectional, weight-dependent kernel**, eliminating the backward COM shift, relying on **CA3–CA3 + EC** rather than **DG mossy fibers**, and supporting online-learning **attractor dynamics** with high capacity for correlated patterns.
+2. **Subcellular Compartment & Spine Heterogeneity Within CA1 (Gonzalez et al., 2025):** Even under optogenetic plateau induction, BTSP is **not** uniform across the dendritic tree: the **–4.5 s to +2.0 s asymmetric kernel** is **present in apical oblique spines** (with a proximal-to-distal gradient and net depression) and **absent in basal spines**, while pre-existing **spatially tuned spines** capture the largest (top 25th percentile) weight changes and ~half of tuned spines depress or fail to potentiate.
+3. **Decoupling of Distal Tuft Initiation from Somatic Place Field Formation (O'Hare et al., 2025):** In behaving mice, **~95% (37/39)** of new CA1 somatic place fields form **without** distal tuft plateau potentials or global $\text{Ca}^{2+}$ influx; novelty **tonically decouples** the tuft from the soma (isolated tuft transients without immediate learning), while **variable peri-formation tuft recruitment** shapes field information/width and **post-formation** tuft plateaus + back-shifted tuft fields support **maintenance** rather than initiation.

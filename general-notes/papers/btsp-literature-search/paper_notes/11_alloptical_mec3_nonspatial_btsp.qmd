@@ -1,0 +1,232 @@
+---
+title: "Dossier 11: All-Optical Synaptic Dissection, Entorhinal Target Signals, and Non-Spatial BTSP in Hippocampal CA1"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+**Scope**: Deep full-text analysis of three open-access experimental papers examining synaptic implementation, entorhinal instructive control, and non-spatial extensions of Behavioral Timescale Synaptic Plasticity (BTSP) in dorsal CA1, with specific emphasis on **signatures without learning**, **learning without canonical signatures**, **circuit/modality variations**, and the distinction between **empirical observation**, **computational modeling**, **causal perturbation**, and **author speculation**.
+
+---
+
+## Cross-Paper Comparative Overview
+
+| Dimension | Fan et al. (2023) — *Cell* | Grienberger & Magee (2022) — *Nature* | Dorian et al. (2026) — *Nature Communications* |
+| :--- | :--- | :--- | :--- |
+| **Primary Modality / Task** | Spatial VR linear track (180 cm, sucrose reward on 80% trials) | Spatial linear treadmill (180 cm): Env A (uniform cues + fixed reward) & Env B (blank + predictive 10-Hz blue LED cue 50 cm pre-reward) | Non-spatial olfactory Delayed Non-Match-to-Sample (DNMS) working memory (1-s odor, 5-s delay, 1-s odor, 3-s reward; 90.4% immobile) |
+| **Core Recordings & Perturbations** | 1 kHz holographic voltage imaging (`somQuasAr6a`) + DMD single-cell optogenetics (`sombC1C2TG`) in CA1; contralateral CA2/3 optogenetic activation (`ChRmine`) & silencing (`eHcKCR1-3.0`) | 30 Hz 2P Ca²⁺ imaging (`GCaMP6f`) of dorsal CA1 somata & `pOxr1-Cre` EC3 SLM axons; local `D-AP5` & `SNX-482`; ipsilateral `ArchT` silencing of EC3 | 30.9 Hz 2P Ca²⁺ imaging (`jGCaMP8f`/`7s`/`7f`) of CA1 somata & LEC/MEC TA axons in SLM; holographic `ChRmine` stimulation; bilateral `PSAM4`/uPSEM silencing of LEC or MEC |
+| **Canonical BTSP Signatures Observed** | Complex-spike plateaus (46 ± 1 ms); backward-shifted induced fields (−12.9 ± 3.7 cm); <3 Hz subthreshold ramp; no intrinsic excitability change; CA2/3→CA1 synaptic potentiation | Single-lap abrupt onset; backward spatial shift; linear induction-velocity vs. field-width scaling; reward/cue over-representation blocked by `D-AP5`, `SNX-482`, and EC3 silencing | Rare >10 STD plateau-like events (0.76%); abrupt odor-field emergence; −0.42 ± 0.14 s backward shift (−0.25 s ramp peak); holographic single-cell induction; Day 1 novelty peak |
+| **Signatures WITHOUT Learning** | **Postsynaptic plateaus still evoked in CA1 while contralateral CA2/3 silenced**, yet spiking place-field learning is abolished (subthreshold ramp only partially potentiated); 7/32 stimulated cells fail strict place-cell criteria; 4/10 lose tuning by 24 h | **EC3 instructive target activity stays constant late in training** even as new CA1 place-field formation drops off markedly | **~92% of spontaneous >10 STD events (and 89% of holographic >10 STD events) during odor fail** to form odor-fields; **0/33 holographic & only 26/320 spontaneous events** succeed during delay/outside odor; late-training plateau rate stays high while conversion drops; **MEC silencing lowers plateau rate without altering conversion** |
+| **Learning WITHOUT Canonical Signatures** | Partial subthreshold depolarization ramp (3.9% vs. −0.4% Pre, *p* = 0.02) forms despite contralateral CA2/3 silencing without spiking place-field formation | **Baseline CA1 place fields still tile the entire track (including the reward zone, with unchanged field amplitude & formation time course)** when ipsilateral EC3 is optogenetically silenced; residual place fields also persist under `D-AP5`/`SNX-482` | **0.28% (254/91,635) of small events (<10 STD)** precede new odor-fields; these fields lack backward asymmetry (**symmetrically distributed** around the event) and show no population-level pre-event ramp |
+| **Primary Causal vs. Speculative Mechanisms** | **Causally tested**: CA2/3→CA1 potentiation & requirement of CA2/3 activity for full spiking BTSP; constant F-I excitability. **Speculated**: residual subthreshold ramp under contralateral CA2/3 silencing comes from ipsilateral CA2/3 or EC | **Causally tested**: NMDAR (`D-AP5`), CaV2.3 (`SNX-482`), and EC3 requirement for over-representation. **Modeled**: stochastic Markov EC3 + dwell time + tuning. **Speculated**: OLM feedback inhibition comparator in tuft explains drop-off | **Causally tested**: >10 STD sufficiency (holography); MEC controls plateau rate vs. LEC controls conversion efficiency & odor selectivity. **Speculated**: LEC acts via DG/CA3 odor drive or direct TA potentiation; delay failure due to weak EC delay input |
+
+---
+
+## Paper 1: Fan et al. (2023)
+
+### 1. Citation & Verification
+- **Full Citation**: Fan LZ, Kim DK, Jennings JH, Tian H, Wang PY, Ramakrishnan C, Randles S, Sun Y, Thadhani E, Kim YS, Quirin S, Giocomo L, Cohen AE, Deisseroth K (2023). "All-optical physiology resolves a synaptic basis for behavioral timescale plasticity." *Cell* 186(3):543–559.e19.
+- **Identifiers**: PMID: `36669484` | PMCID: `PMC10327443` | DOI: `10.1016/j.cell.2022.12.035`.
+- **Verification Basis**: Complete full text (`Fan_2023_PMC10327443.txt`, lines 1–619, including Abstract, Introduction, Results, Discussion, STAR Methods). Note: Supplemental figures (Figures S1–S7) are cited in the text, but their standalone captions/panels are not present in the PMC plain-text extract.
+- **Experimental Classification**: Experimental hippocampal neurophysiology in awake behaving mice (plus primary rat hippocampal cultures and acute mouse hippocampal slices for opsin characterization).
+
+### 2. Experimental Preparation & Measurements
+- **Species & Subjects**: Wild-type C57BL/6 mice (8–12 weeks old, both sexes, water-restricted to 80–85% body weight) for in vivo experiments; P0 rat hippocampal primary cultures (with 1 μM TTX) and acute 300 μm coronal slices from 8–12-week-old C57BL/6 mice for opsin validation.
+- **Behavioral Task**: Head-fixed VR 1D linear track (180 cm; proximal wall textures for 0–60, 61–120, 121–180 cm; distal landmarks at 60 and 120 cm; green reward zone at track end; 1–3 s pseudorandom ITI) on a 1-axis styrofoam spherical treadmill. Sucrose water (0.1 g/mL) delivered on 80% of trials (omitted on 20% to maintain engagement).
+- **Hippocampal Regions & Cell Types**:
+  - **Postsynaptic dorsal CA1 pyramidal neurons** (100–250 μm depth; `AAV2/8 CaMKIIα-Flpo` + `AAV2/9 hSyn-fDIO-somQuasAr6a-EGFP-P2A-sombC1C2TG`).
+  - **Presynaptic contralateral (left) CA2/3 excitatory neurons** projecting to right CA1: labeled via retrograde `CAV2-Cre` in right CA1 + `AAV2/8 CaMKIIα-DIO-ChRmine-oScarlet-Kv2.1` in left CA2/3 (103/103 oScarlet⁺ neurons were `VGAT`-negative by HCR in situ hybridization across *n* = 5 mice) for activation; or `AAV2/8 CaMKIIα-eHcKCR1-3.0-oScarlet-Kv2.1` in left CA2/3 for silencing.
+- **Recording & Perturbation Techniques**:
+  - **Voltage imaging**: Holographic SLM-patterned 639 nm illumination (~2.5–3 mW/cell) of soma-localized `somQuasAr6a` imaged at **1 kHz** (1–10 cells simultaneously). Action potential SNR = 8.8 ± 2.4 (mean ± SD, *n* = 117 cells, 9 mice); spike-detection threshold 4σ gives false-positive probability < 0.9 spikes/30 s, refractory violations (<3 ms) < 3 × 10⁻³, false-negative probability < 7.9 × 10⁻⁷.
+  - **Postsynaptic optogenetic stimulation**: DMD-patterned 488 nm stimulation of soma-localized `sombC1C2TG`:
+    - *BTSP induction*: 300 ms pulses (25 mW/mm²) closed-loop at 60, 90, or 120 cm for 20 trials (`Stim` epoch; 10 trials in Fig. 7), preceded by 20–30 baseline trials (`Pre`) and followed by 10–30 min (`Post`).
+    - *Excitability F-I curves*: Out-of-VR (blank screen, running on ball) 500 ms steps at 1 Hz across 8 intensities (0–20 mW/mm²) before vs. after BTSP induction.
+  - **Presynaptic CA2/3 optogenetic probing & silencing**: 45°-tilted 200 μm optical fiber over left CA2/3 delivering 594 nm light (~2.8–6.4 mW/mm² at 400 μm depth):
+    - *Synaptic test pulses*: 20 ms pulses at 1 Hz out-of-VR before and after CA1 BTSP induction.
+    - *Continuous silencing*: 594 nm light delivered across the **entire virtual track** during the 10-trial `Stim with CA2/3 inh` epoch.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Natural Place Cells (*n* = 30/105 cells, 9 mice)**:
+  - Firing rate: in-field **9.7 ± 1.3 Hz** vs. out-of-field **1.8 ± 0.3 Hz** (*p* = 1 × 10⁻⁶, paired *t*-test).
+  - Plateau-driven complex spikes (action-potential-deleted trace smoothed 20 ms, >40% spike height, >10 ms atop spiking bursts; 1,756 events across 104 cells): mean duration **46 ± 1 ms**, mean amplitude **58.9 ± 0.3% of spike height**. Rate is higher in-field (**0.7 ± 0.2 Hz**) than out-of-field (**0.05 ± 0.01 Hz**, *p* = 0.007).
+  - Subthreshold ramp (<3 Hz low-pass): in-field **9.4 ± 1.8%** vs. out-of-field **0.1 ± 0.8%** of spike height (*p* = 6 × 10⁻⁶).
+  - Subthreshold theta amplitude (6–10 Hz): in-field **9.1 ± 0.4%** vs. out-of-field **6.5 ± 0.3%** of spike height (*p* = 1 × 10⁻⁵).
+- **Optogenetically Induced BTSP (Figs. 2–4, 6)**:
+  - Closed-loop 300 ms CA1 depolarization evoked spikes and plateau potentials, producing place fields **backward-shifted by −12.9 ± 3.7 cm** relative to the stimulation site (*n* = 32 cells, 8 mice, *p* = 0.001). Firing rate 10–30 cm before the stimulation site rose from Pre (**1.7 ± 0.4 Hz**) to Stim (**5.5 ± 0.8 Hz**, *p* = 4 × 10⁻⁵) and Post (**8.6 ± 0.9 Hz**, *p* = 2 × 10⁻⁸).
+  - In **25/32** cells passing strict place-cell significance criteria: in-field firing rose from **1.6 ± 0.3 Hz** to **9.0 ± 0.6 Hz** (*p* = 2 × 10⁻¹⁰) with **no change in out-of-field firing** (Pre **1.2 ± 0.2 Hz** vs. Post **1.6 ± 0.2 Hz**, *p* = 0.18), matching natural place cells (in-field *p* = 0.66, out-of-field *p* = 0.47). In-field complex-spike rate was **0.5 ± 0.06 Hz** vs. out-of-field **0.04 ± 0.01 Hz** (*p* = 3 × 10⁻⁸).
+  - Subthreshold <3 Hz ramp at −10 to −30 cm increased from **0.6 ± 1.1%** to **8.3 ± 1.3%** of spike height (*n* = 32, *p* = 1.4 × 10⁻⁷); in-field subthreshold depolarization rose from **1.5 ± 1.0%** to **9.7 ± 1.2%** (*n* = 25, *p* = 4 × 10⁻⁸) with unchanged out-of-field potential (0.7 ± 0.8% vs. 0.6 ± 0.8%, *p* = 0.88).
+  - **Excitability unchanged (Fig. 4)**: Out-of-VR F-I curves showed no change in spontaneous rate at I=0 (Pre **1.2 ± 0.5 Hz** vs. Post **1.6 ± 0.6 Hz**, *n* = 14, *p* = 0.33), no change across all 8 stimulus intensities (*p* = 0.12–0.96), and unchanged F-I slope (Pre **1.9 ± 0.2** vs. Post **1.8 ± 0.2**, slope ratio **0.98 ± 0.11**, *p* = 0.67). Spike-initiation threshold did not differ between natural place cells out-of-field (**21.8 ± 1.5%** spike height, *n* = 30) and non-place cells (**22.4 ± 0.7%**, *n* = 71, *p* = 0.69).
+  - **CA2/3→CA1 synaptic potentiation directly measured (Figs. 5–6)**: Contralateral CA2/3 20-ms test pulses out-of-VR evoked EPSPs (**12.4 ± 5.5%** spike height, *n* = 8/18 cells; spike latency **17 ± 6 ms**) or feedforward IPSPs (**−15.5 ± 1.8%** spike height, *n* = 6/18 cells; IPSP onset ~16 ms vs. EPSP ~12 ms). After CA1 optogenetic BTSP induction, CA2/3-evoked CA1 spiking (1–20 ms post-pulse) increased from **3.9 ± 1.3 Hz** to **8.8 ± 2.0 Hz** (*n* = 17 cells, 5 mice, *p* = 0.02), even converting cells that initially exhibited EPSPs or IPSPs into spikers, while pre-pulse spontaneous rate was unchanged (**2.4 ± 0.6** vs. **3.1 ± 0.8 Hz**, *p* = 0.30).
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+1. **Plateau Signature WITHOUT Place-Field Learning (Presynaptic CA2/3 Silencing, Fig. 7)**:
+   - During Block 1 (`Stim with CA2/3 inh`, 10 trials), contralateral CA2/3 was optogenetically silenced across the entire VR track while 300-ms optogenetic stimulation was delivered to target CA1 neurons at 90 cm.
+   - **Critical dissociation**: Targeted CA1 optogenetic stimulation **readily evoked postsynaptic spikes and plateau potentials** even during CA2/3 silencing (Fig. 7D). **However, these cells failed to develop spiking place fields in Post I**: firing rate 10–30 cm before the stimulation site was **2.5 ± 0.9 Hz** (Pre) vs. **2.1 ± 0.6 Hz** (Post I; *n* = 14 cells, 2 mice, *p* = 0.59).
+   - When the same 14 cells were stimulated again in Block 2 *without* CA2/3 silencing, full spiking place-field plasticity emerged immediately (Post II: **5.2 ± 0.6 Hz** vs. Post I: **2.1 ± 0.6 Hz**, *p* = 5 × 10⁻⁴).
+2. **Subthreshold Ramp Dissociation Under Contralateral CA2/3 Silencing (Partial Subthreshold Plasticity Without Spiking Field, Fig. 7H)**:
+   - Although spiking place-field plasticity was abolished in Post I, subthreshold membrane potential 10–30 cm before the stimulation location in Post I (**3.9 ± 1.5%** of spike height) showed a **two-sided dissociation**: it was **significantly lower than full Post II plasticity** (**10.8 ± 2.5%**, *p* = 0.003), **yet still significantly higher than Pre** (**−0.4 ± 1.3%**, *p* = 0.02). Thus, postsynaptic plateaus during contralateral CA2/3 silencing produced partial subthreshold potentiation that failed to cross spike threshold to form a place field.
+3. **Incomplete Conversion, 24-Hour Decay, and Concurrent Spiking Failures**:
+   - **7/32 (21.9%)** optogenetically stimulated CA1 cells did **not** pass place-cell significance criteria (though they still showed increased firing near the stimulation site, Fig. S2).
+   - At 24 h (Day 2), **4/10 (40%)** re-imaged optogenetically induced place cells were no longer tuned to the stimulation location (**6/10** persisted, Figs. 2G–H, S3C–D).
+   - In up to 5 simultaneously co-induced CA1 cells sharing a place field at the same location, **spiking failures inside the place field occurred concurrently across cells** (Fig. 3D asterisks), indicating that even after BTSP induction, trial-by-trial expression depends on shared fluctuating presynaptic input or network/state modulation rather than cell-autonomous excitability. Co-stimulation increased pairwise spatial firing correlation from **−0.02 ± 0.01** to **0.18 ± 0.01** (*n* = 18 pairs, *p* = 1 × 10⁻⁸; control unstimulated pairs unchanged: **0.09 ± 0.05** to **0.05 ± 0.04**, *p* = 0.82).
+4. **Spontaneous Complex Spikes Out-of-Field and in Non-Place Cells**:
+   - Spontaneous plateau-driven complex spikes (1,756 events from 104 cells) were strongly enriched inside place fields (0.7 ± 0.2 Hz) but still occurred **out-of-field at 0.05 ± 0.01 Hz** and across a population where only 30/105 cells were place cells—indicating spontaneous complex spikes are not invariably followed by place-field formation. (Note also that Fan et al. used 20-trial or 10-trial optogenetic induction protocols, rather than single-trial spontaneous plateaus.)
+5. **Explicit Check of Experimental Scope (What Was NOT Tested in Fan et al., 2023)**:
+   - **NMDAR blockade (e.g., D-AP5)**: **Not performed** in Fan et al. (2023) (no in vivo pharmacology was applied; NMDAR blockade was performed in Grienberger & Magee 2022).
+   - **Basal vs. apical Schaffer collateral potentiation**: **Not resolved** in Fan et al. (2023). Both `somQuasAr6a` and `sombC1C2TG` were soma/proximal-dendrite-restricted, and `ChRmine`/`eHcKCR1-3.0` were soma-localized in contralateral CA2/3 (`Kv2.1` motif). Thus, compartment-specific dendritic potentials or basal (stratum oriens) vs. apical (stratum radiatum) Schaffer collateral vs. SLM tuft potentiation were not separated.
+   - **Ipsilateral CA2/3 silencing**: Only **contralateral** (left) CA2/3 was silenced.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Causally Tested**:
+  - Postsynaptic depolarization/plateaus at a specific VR position are sufficient to induce location-specific, backward-shifted BTSP and subthreshold Vm ramps without changing intrinsic somatic excitability (F-I slope).
+  - CA1-targeted BTSP potentiates projection-defined contralateral CA2/3→CA1 synaptic drive.
+  - Presynaptic contralateral CA2/3 activity is **necessary** for full spiking place-field induction even when postsynaptic CA1 plateaus are evoked.
+- **Speculated (Not Causally Tested)**:
+  - *Origin of residual subthreshold potentiation in Post I*: Authors **speculate** that the partial subthreshold ramp (3.9%) remaining under contralateral CA2/3 silencing arises from **uninhibited ipsilateral CA2/3 synapses or entorhinal synapses** (Discussion/Results, line 231).
+  - *Timing of CA2/3 activity & backward shift*: Authors **speculate** that the timing of presynaptic CA2/3 activity relative to the postsynaptic plateau drives the backward shift, complementing the model in which entorhinal input drives plateaus that potentiate CA2/3 synapses.
+  - *Concurrent in-field failures*: Authors **suggest** common fluctuating inputs or shared neuromodulatory/network modulation across co-induced CA1 neurons.
+  - *Other synapses*: Authors explicitly note in Limitations that they **do not rule out** potentiation of EC→CA1 synapses or local inhibitory plasticity over longer timescales.
+
+---
+
+## Paper 2: Grienberger & Magee (2022)
+
+### 1. Citation & Verification
+- **Full Citation**: Grienberger C, Magee JC (2022). "Entorhinal cortex directs learning-related changes in CA1 representations." *Nature* 611:554–562.
+- **Identifiers**: PMID: `36323779` | PMCID: `PMC9668747` | DOI: `10.1038/s41586-022-05378-6`.
+- **Verification Basis**: Complete main + Methods full text (`Grienberger_2022_PMC9668747.txt`, lines 1–239). Note: Extended Data Figures 1–11 are cited in the text, but their standalone captions/panels are not present in the PMC plain-text extract.
+- **Experimental Classification**: Experimental hippocampal CA1 and EC3 axonal physiology in awake behaving mice + two-state Markov chain / threshold computational model.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Subjects**: Adult (>P66) `GP5.17` (*Thy1*-GCaMP6f, *n* = 52 mice) and `pOxr1-Cre` (Cre predominantly in medial entorhinal cortex layer 3 [MEC3], *n* = 44 mice) mice of either sex.
+- **Behavioral Tasks (180-cm linear velvet treadmill)**:
+  - **Day 0 (final habituation)**: Blank belt, 10% sucrose reward delivered at lap-to-lap **varying** locations.
+  - **Day 1 — Environment A**: Cue-enriched belt (glue sticks, Velcro patches, white dots uniformly covering belt) with a **single fixed reward** at 90 cm (bin 26).
+  - **Day 1 — Environment B**: Blank belt with a **reward-predictive visual cue** (bilateral blue LED, 10 Hz flashes for 500 ms) **50 cm before** the single fixed reward.
+- **Hippocampal Regions & Cell Types**: Dorsal CA1 pyramidal neurons (*n* = 1,727 place cells across 18 mice in Env A; *n* = 1,058 place cells across 9 mice in Env B; matched Day 0/1 FOVs in *n* = 14 mice: 719 Day 0 vs. 1,278 Day 1 place cells) and **ipsilateral EC3 (predominantly MEC3) axons** in CA1 stratum lacunosum-moleculare (SLM; *n* = 792 axons across 7 mice in Env A; *n* = 808 axons across 8 mice in Env B).
+- **Recording & Perturbation Techniques**:
+  - **2P Ca²⁺ imaging** (~30 Hz, GCaMP6f) of CA1 somata and EC3 SLM axons (noise-correlation-merged axon ROIs).
+  - **Local pharmacology** (via punctured cannula window ~45 min pre-session): **D-AP5** (50 or 75 μM in cannula, *n* = 8 vs. 10 saline) to block NMDARs; **SNX-482** (10 μM, 50 nL injected ~320 μm deep into CA1 distal apical dendrites, *n* = 7 vs. 10 saline) to block CaV2.3 R-type Ca²⁺ channels supporting plateaus. Neither altered running or licking behavior (Extended Data Figs. 2–3).
+  - **Ipsilateral EC3 optogenetic silencing**: `AAVrg.Syn.Flex.ArchT-tdTomato` in CA1 of `pOxr1-Cre` mice (*n* = 8 ArchT vs. *n* = 6 tdTomato controls); 594 nm light (40 Hz sinusoidal, 5–10 mW) via optical fiber in EC delivered in a **36-cm zone (±18 cm)** around the reward (Env A) or around the predictive visual cue (Env B). Validated by EC LFP recordings (*n* = 4 mice).
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+- **Abrupt single-lap emergence**: Previously silent CA1 cells acquired place fields abruptly (mean laps before onset: **22.6 ± 0.7**; mean laps with activity at field location before onset: **1.2 ± 0.07**).
+- **Backward spatial shift**: Place-field peak shifted backward relative to peak activity in the induction lap (*n* = 1,727 CA1 place cells, 18 mice, 2-tailed 1-sample KS test, *p* = 1.13 × 10⁻⁷).
+- **Velocity-width linear scaling**: Place-field width scaled linearly with the mouse's mean velocity in the induction lap (*n* = 18 mice, binned 5 cm/s, *p* = 0.001; single animal *p* = 0.004).
+- **Learning-driven over-representation**: In Env A (Day 1 vs. Day 0), total place cell fraction increased (*p* = 3.12 × 10⁻⁵), spatial information (*p* = 0.003) and lap reliability (*p* = 3.22 × 10⁻⁶) rose, and place-cell density near the reward increased **~2–3-fold** (chi-squared *p* = 3.47 × 10⁻³⁶), inversely correlated with running speed (*p* = 4.16 × 10⁻¹⁶).
+- **Dependence on NMDARs, CaV2.3, and EC3**: Reward over-representation was significantly reduced by local **D-AP5** (chi-squared *p* = 0.04), local **SNX-482** (chi-squared *p* = 0.04), and **EC3 ArchT silencing** around reward in Env A (chi-squared *p* = 8.82 × 10⁻¹⁹) or around the predictive light cue in Env B (Extended Data Fig. 11).
+
+### 4. Nuances, Variations & Departures from Canonical BTSP (Two Major Dissociations)
+
+#### Dissociation A: Instructive EC3 Signal WITHOUT Learning Late in Training (Fig. 6a,b)
+- **Empirical Observation**:
+  - Across the first eight 10-lap blocks (laps 1–80; *n* = 27 CA1 mice, *n* = 15 EC3 mice), the **rate of new CA1 place-cell formation drops markedly** after early laps, while the CA1 population activity profile rapidly converges toward and matches the EC3 population activity profile (Fig. 6a black, Fig. 6b).
+  - **Yet mean EC3 axonal activity (Δf/f) around the over-representation site remains steady/invariant throughout the entire session** (Fig. 6a blue). Thus, the instructive cortical drive persists late in training without triggering continued BTSP-mediated place-field additions.
+- **Authors' Explanation & Epistemic Status**:
+  - **Distinction**: The authors **empirically demonstrate** the dissociation (Fig. 6a,b) and then **propose (speculate/hypothesize without causal testing)** a circuit comparator model (Fig. 6c–f):
+  - **Target signal vs. error signal**: Because EC3 activity does not decay as CA1 learns, EC3 acts as an invariant **"target signal"** encoding the desired CA1 population pattern, rather than a shrinking prediction-error signal.
+  - **Proposed distal-tuft comparator**: In the authors' scheme (Fig. 6c,d), each CA1 neuron's distal apical tuft compares the **excitatory EC3 target signal** against a **feedback inhibitory signal** reflecting actual regional CA1 population activity—proposed to be carried by **oriens lacunosum-moleculare (OLM) feedback interneurons**.
+  - **Why learning stops despite constant EC3**: Early in the session, CA1 population activity (and thus OLM feedback inhibition) is low, producing a net excitatory mismatch in the tuft that triggers dendritic Ca²⁺ plateau potentials ("local error signals") to drive BTSP at CA3→CA1 synapses. As CA1 population density catches up to the EC3 target, feedback inhibition onto the tuft rises, **canceling the mismatch and suppressing plateau initiation even though EC3 target input remains high** (Fig. 6e,f).
+  - **Explicit caveat by authors**: *"The source of the actual CA1 activity signal remains undetermined and may involve inhibitory, neuromodulatory, disinhibitory or other elements."* This comparator/OLM mechanism is **not** causally perturbed in the paper.
+
+#### Dissociation B: Baseline CA1 Place Fields WITHOUT MEC3 Instructive Signal (Figs. 2g,h & 3b,c)
+- **Empirical Observation**:
+  - When ipsilateral **EC3 (predominantly MEC3) is optogenetically silenced** via ArchT in a 36-cm zone (±18 cm) around the reward (Env A, Fig. 3b,c), the **learning-related reward over-representation is abolished** (chi-squared *p* = 8.82 × 10⁻¹⁹, *n* = 8 ArchT vs. 6 tdTomato).
+  - **However, baseline CA1 place cells still exist and tile the entire environment—including inside the EC3-silenced reward zone!** Specifically:
+    - Place-field amplitude near the reward zone was **unchanged** (tdTomato **78% Δf/f** vs. ArchT **84% Δf/f**, *p* = 0.401).
+    - Mean Ca²⁺ event amplitude (*p* = 0.06), **overall time course of place-field formation** (Extended Data Fig. 5d), and running/licking behavior (Extended Data Fig. 5e) were **all unchanged** relative to controls.
+  - Similarly, on **Day 0** (variable reward, blank belt), CA1 place cells evenly tiled the track (Fig. 1g,h), and under **local D-AP5 or SNX-482** (Fig. 2g,h), a baseline population of CA1 place cells still formed and tiled space even though cumulative appearance and the reward peak were suppressed.
+- **Authors' Explanation & Epistemic Status**:
+  - **Methodological scope (stated by authors)**: The `AAVrg` + `pOxr1-Cre` strategy targeted only the **ipsilateral** subset of MEC3 neurons projecting to the imaged CA1 region, and 594 nm light was delivered only in a **36-cm zone** around the reward (or light cue in Env B), deliberately *"to minimize the impact on overall entorhinal cortex activity and mouse behaviour"* (line 43). Thus, baseline place fields outside the 36-cm zone—and potentially residual drive from unperturbed contralateral EC3, LEC, or preconfigured CA3 inputs inside the zone—are unaffected.
+  - **Mechanistic insight from Markov modeling (Figs. 4–5)**: Even in a baseline/uniform regime, EC3 axons are highly stochastic: only **19%** in Env A (median odd–even lap *R* = 0.247) and **25%** in Env B show consistent lap-to-lap spatial peaks within 10 cm. Modeling 2,000 EC3 inputs as two-state persistent-firing Markov chains (with 5% random sampling per CA1 cell minus scaled feedforward inhibition) shows that uniform stochastic EC3 activity produces a **steady baseline plateau probability** across the entire track (Fig. 4g). In Env A, **2× slower running (dwell time)** near the reward alone doubles predicted plateaus, and adding the empirically observed **enhanced EC3 spatial tuning/stability at reward** (Fig. 4d) reproduces the ~3-fold CA1 over-representation (Fig. 4h). In Env B, an **~4-fold increase in EC3 axonal density + enhanced tuning** at the predictive blue LED cue (50 cm pre-reward) shifts the CA1 over-representation to the cue (Fig. 5).
+  - **Gap**: The authors **empirically report** that baseline CA1 place-field tiling, field amplitude, and overall formation time course persist during ipsilateral EC3 silencing (and partial baseline fields persist under `D-AP5`/`SNX-482`), **without causally testing** whether those remaining baseline fields depend on uninhibited contralateral EC3, LEC, CA3 recurrents, or non-BTSP plasticity.
+
+---
+
+## Paper 3: Dorian et al. (2026)
+
+### 1. Citation & Verification
+- **Full Citation**: Dorian CC, Taxidis J, Arac A, Golshani P (2026). "Rapid formation of non-spatial hippocampal representations consistent with behavioral timescale synaptic plasticity is modulated by entorhinal input." *Nature Communications*. (Exact volume/article number not printed in the PMC text extract.)
+- **Identifiers**: PMID: `41963333` | PMCID: `PMC13247236` | DOI: `10.1038/s41467-026-71503-y`.
+- **Verification Basis**: Complete main + Methods full text (`Dorian_2026_PMC13247236.txt`, lines 1–365).
+- **Experimental Classification**: Experimental hippocampal dorsal CA1 and entorhinal TA axonal physiology in awake behaving mice.
+
+### 2. Experimental Preparation & Measurements
+- **Species & Subjects**: C57BL/6J mice (8–16 weeks old): *n* = 17 (9M/8F) for CA1 + EC chemogenetics; *n* = 5 (2M/3F) for learning across days; *n* = 16 (7M/9F) for LEC (*n* = 8) vs. MEC (*n* = 8) TA axon imaging. Transgenic `CaMK2a-tTA × tetO-GCaMP6s` (*n* = 2F) or `tetO-GCaMP8s` (*n* = 1F, 25–35 weeks) for holographic optogenetics.
+- **Behavioral Task**: Non-spatial **olfactory delayed non-match-to-sample (DNMS)** working memory task while head-fixed on a 1D spherical ball (mice immobile **90.4 ± 2.3%** of the time; minor jitter **7.0 ± 1.7%**; running **2.6 ± 1.8%**).
+  - Trial structure: 1-s Odor 1 (isoamyl acetate or α-pinene) → **5-s delay** → 1-s Odor 2 → 1-s post-odor gap → **3-s reward window** (water for licking on non-match AB/BA; refrain on match AA/BB; expert ≥85%).
+  - Learning cohort: 2 "odor-free" shaping days (Days −2, −1; auditory valve clicks only) followed by 9 consecutive odor DNMS days (reaching ≥85% around Day 5).
+- **Hippocampal Regions & Cell Types**:
+  - **Dorsal CA1 pyramidal layer** (`AAV1-Syn-jGCaMP8f`; 312 ± 125 active neurons/day across 136 expert sessions).
+  - **Bilateral LEC vs. MEC excitatory neurons**: `AAV5-CaMKII-PSAM4-GlyR-IRES-EGFP` vs. `AAV1-CaMKIIa-mCherry` (LEC PSAM4 *n* = 6, MEC PSAM4 *n* = 5, LEC mCherry *n* = 3, MEC mCherry *n* = 3), alternating IP saline vs. uPSEM (3 mg/kg) across 8 expert days (4 pairs).
+  - **Ipsilateral LEC vs. MEC temporammonic (TA) axons** in CA1 SLM (300–400 μm below alveus; `AAV1-CaMKII-Cre` + `AAV1-CAG-FLEX-jGCaMP7s` in Results / `jGCaMP7f` in Methods; 63 expert sessions across 16 mice).
+- **Recording & Perturbation Techniques**:
+  - 2P Ca²⁺ imaging (~30.9 Hz; Suite2p deconvolution smoothed 0.32 s, z-scored, thresholded ≥2 STD).
+  - **Operational event definitions**: `"plateau-like" event` = somatic Ca²⁺ event **>10 STD**; `"small event"` = **<10 STD**; `"success"` = possible induction event (no prior activity ±2 s in prior 3 same-odor presentations and prior field <90th percentile shuffle) followed by an odor-field (>95th percentile shuffle) within ±2 s, firing >2 STD on the next 3/3 and ≥7/10 same-odor presentations.
+  - **Single-neuron 2P holographic optogenetic stimulation**: `AAV8-CaMKIIa-ChRmine-mScarlet-Kv2.1` in CA1, 1040 nm stimulation (10 × 10-ms pulses at 10 Hz for **1 s**), up to 72 neurons/day across 3 mice (16 sessions).
+
+### 3. BTSP / Plateau / Complex-Spike Signatures (Non-Spatial)
+- **Rare plateau-like somatic events**: >10 STD events comprised **122,605 / 16,215,467 total events (0.76%)**.
+- **Abrupt single-trial emergence & amplitude-dependent conversion**: Conversion to a stable odor-field rose steeply with event amplitude (Fig. 1h), averaging **~8% (294/3,876)** during odor + 0.5 s post-odor and peaking at **~15%** during the second half of the 1-s odor cue (Fig. 1j).
+- **Backward temporal shift in trial-time**: Formed odor-fields peaked **0.42 ± 0.14 s earlier** in trial-time than the spontaneous >10 STD event (*n* = 323 successful events, Fig. 1i,k). Threshold-free difference ramps (10 trials after − 10 trials before) revealed an **odor-selective asymmetric ramp** peaking **0.25 s earlier** (significant from −3 s to +1 s, significant only for events >8 STD, Fig. 1l–n).
+- **Holographic single-neuron causal induction (Fig. 2)**: 1-s ChRmine stimulation inducing >10 STD events during odor + 0.5 s produced new stable odor-fields in **11% (5/44)** of isolated events with a similar asymmetric ramp (Fig. 2e,f).
+- **Novelty / early-learning enrichment (Fig. 3)**: Plateau-like event rate jumped on Day 1 of odor introduction vs. Day −1 (*p* = 0.016) and stayed relatively stable across Days 1–9; by contrast, **BTSP conversion success rate** (Days: *t* = −3.82, *p* = 0.0004; Performance: *t* = −3.12, *p* = 0.003) and **firing-rate-increase ramps** (Days: *t* = −3.03, *p* = 0.004; Performance: *t* = −3.85, *p* = 0.0004) **peaked on Day 1** and declined with experience/performance.
+- **Independence from locomotion and licking**: **73% (235/323)** of successful events occurred during complete immobility (22% minor jitter, 6% running) and **89% (289/323)** without licking; locomotion/licking increased plateau-like event rates but did **not** improve (and licking lowered) conversion success.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Plateau-Like Signatures WITHOUT Learning (Very Low Conversion & Delay Failure)
+1. **~92% failure rate even during odor**: Even during the optimal odor + 0.5 s window, **~92%** of spontaneous >10 STD events (3,582/3,876) and **89%** of holographic >10 STD events (39/44) failed to generate an odor-field.
+2. **Failure during the 5-s delay period and reward window**:
+   - Only **26/320 (8%)** of successful spontaneous BTSP-like events occurred >0.5 s after odor offset to form delay-period time-fields (86% formed during/immediately after odor).
+   - **0/33 (0%)** of holographic optogenetically induced >10 STD events outside the odor + 0.5 s window formed a field (and **0/34** for <10 STD stimulations).
+   - Delay-period firing-rate-increase ramps were dramatically weaker than odor-period ramps and declined sharply with performance (*p* = 6.80 × 10⁻⁷).
+3. **High plateau rate WITHOUT high learning late in training (Fig. 3d–g)**:
+   - After Day 1, the rate of >10 STD events per neuron per day stayed relatively stable across training Days 1–9 (weak relation to performance), whereas the **success rate** and **potentiation ramp** declined markedly with both training day and performance.
+   - *Comparison to Grienberger & Magee (2022)*: Both papers show BTSP field formation drops off late in learning despite persistent upstream/trigger activity, though Dorian et al. show persistent *somatic plateau-like event rates* in CA1 with falling *conversion efficiency*.
+
+#### B. Odor-Field Formation WITHOUT Canonical BTSP Signatures (Fig. 1l–m, Supp. Fig. S5)
+1. **Symmetric field emergence from small events (<10 STD)**:
+   - **0.28% (254/91,635)** of small events (<10 STD) during odor + 0.5 s preceded a new odor-field (comparable in absolute count to the 294 >10 STD successes because small events are >20× more frequent).
+   - Crucially, unlike >10 STD events (backward-shifted by −0.42 ± 0.14 s), fields preceded by <10 STD events were **symmetrically distributed** around the reference event timepoint with higher variance (Supp. Fig. S5b) and yielded **no population-averaged pre-event firing-rate ramp** (Fig. 1l,m, blue).
+   - Authors interpret this as a mixture of their detection noise floor and **rare odor-fields forming via non-plateau/alternative mechanisms** (citing Sheffield et al. / ref 51).
+2. **No spatial velocity-width scaling**: Because mice were immobile 90.4% of the time and cues were temporal odors, plasticity operates in **trial-time** rather than velocity-scaled space.
+
+#### C. Differential Entorhinal Control: MEC Controls Plateau Rate vs. LEC Controls Conversion Efficiency & Selectivity (Figs. 4 & 5)
+1. **MEC silencing (`PSAM4` + uPSEM)**:
+   - **Significantly reduced plateau-like (>10 STD) event rate**: **1.91 ± 0.98** (saline) → **1.60 ± 1.12** events/neuron/day (uPSEM; 95% CI diff 0.06–0.55).
+   - **No effect** on conversion success rate (95% CI diff −7.86 to 0.25), firing-rate-increase ramp, CA1 odor-selective cell fraction, or SVM odor decoding.
+   - *Correlate in MEC TA axons (Fig. 5)*: **28.0 ± 6.5%** of MEC SLM axons peaked during odor presentation (and **4.6 ± 2.2%** at odor offset, only **2.4 ± 0.7%** during delay) with high trial reliability, but **low odor selectivity** (**0.179 ± 0.033**; SVM decoding 62.3 ± 7.2% in 0–2 s, 53.9 ± 3.3% in 2–6 s).
+2. **LEC silencing (`PSAM4` + uPSEM)**:
+   - **No effect** on >10 STD plateau-like event rate or amplitude.
+   - **Dramatically reduced BTSP conversion efficiency & specificity**: Odor-period success rate dropped by >50% (**7.20 ± 3.61%** → **3.18 ± 3.48%**; 95% CI diff 0.71–7.32); same-odor potentiation ramp dropped significantly (95% CI 0.03–0.13) while opposite-odor ramp slightly increased (95% CI −0.046 to −0.006); CA1 odor-selective neurons dropped from **24.5 ± 9.6%** to **16.2 ± 10.8%** (*p* = 2.03 × 10⁻⁵); SVM odor decoding fell from **76.4 ± 10.2%** to **66.7 ± 14.3%**.
+   - *Correlate in LEC TA axons (Fig. 5)*: Fewer odor-peaking axons (**9.5 ± 6.5%**; *p* = 5.69 × 10⁻⁵ vs. MEC) but **>2× more delay-peaking axons** (**5.8 ± 1.3%** vs. MEC 2.4 ± 0.7%; *p* = 2.25 × 10⁻⁵) and **stronger odor selectivity** (**0.261 ± 0.068**; SVM decoding 68.4 ± 5.6% in 0–2 s, 61.5 ± 9.5% in 2–6 s).
+3. **Behavioral dissociation**: Neither MEC nor LEC silencing impaired expert DNMS task performance (Supp. Fig. S9a).
+
+### 5. Authors' Explanations vs. Empirical Illustration
+- **Causally Tested**:
+  - Single-cell sufficiency of >10 STD somatic stimulation during odor + 0.5 s to drive stable odor-fields (11% vs. 0% outside window or <10 STD).
+  - Causal double dissociation between **MEC** (drives plateau-like event frequency in CA1) and **LEC** (drives BTSP conversion efficiency, odor-specific potentiation, and CA1 odor selectivity/decoding) in expert mice.
+- **Empirically Illustrated / Modeled (LMM)**:
+  - Day 1 novelty surge in BTSP conversion and linear mixed-effects separation of training day vs. performance effects.
+  - Symmetric odor-field emergence after small (<10 STD) events.
+  - Complementary temporal and selectivity profiles of MEC vs. LEC TA axons in SLM.
+- **Speculated (Not Directly Tested)**:
+  - *Why LEC controls conversion efficiency*: Authors **speculate** two possibilities—either BTSP potentiates LEC TA synapses directly on CA1 distal dendrites, or (which they consider **"more likely"**) LEC silencing degrades odor-selective inputs in **DG/CA3**, depriving CA1 of odor-specific Schaffer collateral inputs to potentiate during plateaus.
+  - *Why delay-period BTSP fails*: Authors **speculate** it reflects fewer/weaker EC inputs during the delay (MEC has ~10× and LEC ~2× more odor-peaking than delay-peaking axons), or subthreshold delay potentiation failing to reach spike threshold without multiple consecutive plateaus (which somatic Ca²⁺ imaging cannot detect).
+  - *Why conversion is low (~8–11%) & drops with learning*: Authors **speculate** weaker olfactory vs. spatial drive, inclusion of somatic spike bursts (not true dendritic plateaus) in >10 STD events, and novelty-related neuromodulators (ACh, NE) or layer-specific interneuron gating.
+
+---
+
+## Cross-Paper Synthesis on BTSP Dissociations & Circuit Logic
+
+1. **Presynaptic Input Availability Gates Whether a Plateau Produces Learning ("Plateaus WITHOUT Learning")**:
+   - **Fan et al. (2023)** causally prove that even when a postsynaptic CA1 plateau is reliably evoked, silencing contralateral CA2/3 prevents spiking place-field formation (leaving only a 3.9% subthreshold ramp).
+   - **Dorian et al. (2026)** show the non-spatial analogue: silencing **LEC** leaves CA1 >10 STD plateau-like event rates intact while halving their conversion rate (7.2% → 3.2%) and abolishing odor-specific potentiation, likely by degrading odor-selective DG/CA3 (or TA) presynaptic inputs; similarly, during the delay period (when EC inputs are sparse), 0/33 optogenetic plateaus induce fields.
+2. **Upstream Instructive Signals vs. Postsynaptic Conversion Drop Off Across Learning**:
+   - **Grienberger & Magee (2022)** show MEC3 target input at the reward/cue stays constant while CA1 BTSP induction falls as the representation matures (hypothesized to reflect rising OLM feedback inhibition onto the apical tuft).
+   - **Dorian et al. (2026)** show somatic >10 STD event rate stays high across Days 1–9 while conversion efficiency and potentiation ramp decline with training/performance—pointing to post-plateau or novelty/neuromodulatory/inhibitory gating in addition to tuft inhibition.
+3. **Non-Canonical / Baseline Place Fields Without Full BTSP Machinery ("Learning WITHOUT Canonical Signatures")**:
+   - **Grienberger & Magee (2022)** demonstrate that ipsilateral MEC3 silencing eliminates reward/cue *over-representation* while leaving baseline CA1 place-field tiling, field amplitude, and formation time course intact (and residual place fields persist under `D-AP5`/`SNX-482`).
+   - **Dorian et al. (2026)** identify a small-event (<10 STD) route (0.28% rate, 254 events) that yields **symmetrically timed** odor-fields without backward shift or population-level ramps.
+4. **Shared Tripartite Circuit Architecture**: Across spatial and non-spatial domains, **MEC** preferentially supplies the plateau-promoting/instructive drive (Fan et al. complementary model; Grienberger & Magee 2022 EC3; Dorian et al. 2026 MEC→plateau rate), **CA3/CA2** (and **LEC** for odor identity) supplies the specific patterned input synapses that undergo BTSP potentiation (Fan et al. 2023; Dorian et al. 2026), and **intrinsic excitability** remains unchanged (Fan et al. 2023).

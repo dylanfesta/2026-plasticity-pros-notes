@@ -1,0 +1,129 @@
+---
+title: "Raw notes"
+subtitle: "Notes on the Tasciotti 2026 paper"
+date: 2026-10-17
+date-format: "D MMMM YYYY"
+---
+
+[Back to Notes on the Tasciotti 2026 paper](index.qmd).
+
+## Paper {#sec-tasciotti-paper}
+
+Tasciotti, Simone; Iascone, Daniel Maxim; Chavlis, Spyridon; Hammond, Luke A.; Katz, Yardena; Losonczy, Attila; Polleux, Franck; and Poirazi, Panayiota (2026). “Clustered inputs engage dendritic nonlinearities and calcium signaling to support efficient place-field formation in CA1 pyramidal neurons.” *Cell Reports*, **45**(8), 117793. [DOI: 10.1016/j.celrep.2026.117793](https://doi.org/10.1016/j.celrep.2026.117793). [Article on ScienceDirect](https://www.sciencedirect.com/science/article/pii/S2211124726008715).
+
+The citation and the following paper overview come from the bibliographic record and abstract supplied for these notes; they are not findings independently verified against the full paper. That abstract describes a combination of three-dimensional synapse mapping and biophysical modeling of CA1 pyramidal neurons. Excitatory synapses form structural clusters preferentially on terminal apical and basal dendrites, while inhibitory synapses are described as uniformly arranged. In the model comparisons, clustered inputs support stable, higher-quality place fields with approximately 13% fewer active synapses for equivalent somatic output, and greater voltage-gated calcium influx and NMDA-receptor activation. After disruption of clustering, recovery of somatic excitability does not restore the dendritic calcium dynamics. The abstract also distinguishes integration through apical nonlinearities under clustered input from greater reliance on basal summation under dispersed input.
+
+Bibliographic detail to resolve: the supplied record gives 25 August 2026, whereas the original Discord citation says “Published online August 5, 2026.” These notes retain that discrepancy without choosing a verified publication day.
+
+## Notes from Discord {#sec-tasciotti-discord}
+
+### Search coverage and how to read these notes {#sec-tasciotti-coverage}
+
+Search performed on 17 October 2026 in **plasticity pros (biophysical models and stuff)**, the one server visible to the Discord integration. The review covered 285 message records across the three ordinary text channels and 49 visible threads/forum posts: 21 active and 28 archived public threads. All nine non-category parent channels were checked for archived public threads; the three ordinary text channels were also checked for archived private threads, with none returned. The ordinary text channels were `general`, `random`, and `notes`; forum parents were `ideas-research`, `ideas-administrative`, `papers`, `meetings`, `currently-doing`, and `resources-and-materials`.
+
+The search checked message text and returned embed/component metadata for Tasciotti, Poirazi, the DOI/article number, the ScienceDirect identifier, the paper-thread ID, and clustering terminology, and reviewed the surrounding research and meeting discussions. Histories were read without a keyword filter so that indirect references and replies could be interpreted in context. The oldest retrieved messages were from 20 August and the newest from 16 October 2026. An additional older-history request recovered six earlier `general` messages beyond its first 100-message window.
+
+There were **three explicit paper-identifying messages in two threads**: Amalya's citation, Dylan's article link, and Amalya's proposal to reuse the synapse locations in the Fogel model. A fourth message, the 3 September meeting summary, explicitly discusses synaptic clustering without naming this paper. The account below includes all of these and the relevant surrounding exchanges. Later sections identify related project context separately, because similar subject matter alone does not establish that participants were discussing Tasciotti et al.
+
+Coverage is limited to what this integration could see. Deleted messages, inaccessible channels, other servers, direct messages, voice conversations, attachment contents, and the contents of externally linked documents were not searched. Two general-channel side threads reported reply targets outside their own scope; those parent messages were available in the separately read `general` history, and neither side discussion concerned this paper. Discord links below require access to the server. Dates refer to message timestamps in UTC, rather than thread titles or archive dates.
+
+### 3 September: the paper is added to the reading collection {#sec-tasciotti-introduction}
+
+At 12:49 UTC, **Amalya** opened the dedicated paper thread with the full article title, abbreviated author list, journal, DOI, and an online publication date of 5 August. The thread is titled “2026-Tasciotti et al,Clustered inputs engage dendritic nonlinearities to support synaptic plasticity,” which is a shortened variant of the article title. The DOI and full title in its opening message identify it as the paper above. [Amalya's original citation](https://discord.com/channels/1539979397027729482/1545053111935180950/1545053111935180950).
+
+The thread has both **Modeling** and **Experimental** tags. That categorization is consistent with the supplied abstract's combination of anatomical mapping and simulations, but the opening message itself contains no assessment of the methods, figures, or conclusions. It records the paper as reading material; it does not establish that the team had reproduced or endorsed its results.
+
+### 3 September: synaptic clustering becomes a candidate project direction {#sec-tasciotti-september-meeting}
+
+Later that day, at 15:29 UTC, **Karim**, posting as **DaRK**, summarized three proposed research directions:
+
+1. A three-factor spike-timing-dependent plasticity (STDP) rule with neuromodulation, potentially accounting for behavioral timescale synaptic plasticity (BTSP) and place-field formation.
+2. Molecular substrates for eligibility traces that could account for BTSP, STDP, and related phenomena.
+3. Synaptic clustering, understood as the spatial organization of synapses, whose molecular substrates could also be studied.
+
+The clustering item is the closest contemporaneous meeting reference to the Tasciotti topic. It does **not** name Tasciotti or Poirazi, so a causal connection to the paper's posting earlier that day remains an inference. [Karim's meeting summary](https://discord.com/channels/1539979397027729482/1542559804344762429/1545093338171047987).
+
+The recorded decision was to pursue **the second direction**, molecular substrates of eligibility traces. The initial scope was one or two synapses, with a fitted system of equations describing experimental observations. Karim flagged a specific interpretability problem: fitted state variables may be difficult to associate with physical quantities. The suggested response was to constrain some equations and/or parameters using literature data. Thus, the summary preserves clustering as an idea considered by the group, while the actual decision at that point favored a smaller biochemical system. [Same meeting record](https://discord.com/channels/1539979397027729482/1542559804344762429/1545093338171047987).
+
+Karim also noted that the AI transcript had not been switched on. This source is therefore a participant's written retrospective summary, not a transcript of every comment made during the meeting. The available text does not describe a vote, a rejection of Tasciotti's findings, or a commitment to implement a clustering model.
+
+### 6 October: Dylan adds the article hyperlink {#sec-tasciotti-october-link}
+
+At 15:13 UTC, **Dylan**, posting as **dylanfesta**, added the ScienceDirect URL to the dedicated thread. The article identifier matches the supplied reference. This made the source directly accessible from the reading collection but added no scientific commentary. [Dylan's hyperlink message](https://discord.com/channels/1539979397027729482/1545053111935180950/1557048149506396305).
+
+These two posts—the 3 September citation and the 6 October link—were the **entire retrieved history of the dedicated Tasciotti thread**. No discussion there evaluated the approximately 13% synapse saving, cluster definition, calcium measurements, NMDA mechanisms, apical/basal comparison, or controls described in the supplied abstract.
+
+### 14–15 October: using Tasciotti's mapped synapse locations in the Fogel model {#sec-tasciotti-fogel}
+
+The substantive explicit use of the paper appears in a different `papers` thread, **2026-Fogel**. On 14 October at 19:06 UTC, **Amalya** introduced Fogel and Ujfalussy's “Analysis of dendritic input currents during place field dynamics,” with [DOI 10.7554/eLife.108352](https://doi.org/10.7554/eLife.108352). The discussion then developed as follows. [Opening Fogel message](https://discord.com/channels/1539979397027729482/1560005923475562667/1560005923475562667).
+
+#### Amalya's simulation and the unresolved NMDA observation
+
+At 19:09 UTC on 14 October, Amalya reported having run the Fogel model during the week. She described an axial-current estimation method for separating the contributions of different currents to dendritic or somatic events, and said that the model generated complex spikes. Her observation of interest was that the somatic axial-current contribution attributed to NMDA **before complex spikes was lower than before isolated spikes**. She explicitly said she was unsure how to interpret it. This is a report of her exploratory analysis of the Fogel model, not a result from Tasciotti's paper. [Simulation report and uncertainty](https://discord.com/channels/1539979397027729482/1560005923475562667/1560006689007079545).
+
+At 19:17 UTC she posted a numerical table and explained that negative current values denote inward current. For basal NMDA, the displayed values were −0.0876 for bursts and −0.1101 for isolated spikes, with a listed difference of −0.0225, a raw *p* value of 0.2862, and a Holm-adjusted *p* value of 1.0000. The other displayed rows covered basal GABA and synaptic currents, somatic GABA and intrinsic currents, basal intrinsic current, and somatic synaptic current; all had adjusted *p* values of 1.0000. These particular rows do not establish a statistically significant difference. The message does not specify the units, sampling window, sample size, statistical test, or correction family, and does not justify treating the proposed NMDA interpretation as settled. [Posted current table](https://discord.com/channels/1539979397027729482/1560005923475562667/1560008742014292111).
+
+At 19:19 UTC she also posted an image named `region_type_top.png`, without accompanying explanatory text. Its existence is recorded here, but its contents were not inspected or used to infer additional results. [Image message](https://discord.com/channels/1539979397027729482/1560005923475562667/1560009212069814293).
+
+#### Dylan's suggestion of a possible scientific contact
+
+On 15 October at 08:11 UTC, **Dylan** said that he knew the PI on the Fogel paper, Balázs, from working in the same lab and had spoken with him at the Bernstein conference. He offered to approach him with questions or potentially about a senior collaboration, expressing confidence in him as a collaborator. This establishes an offered route for clarifying the model; the thread does not record an approach, an answer from the authors, or an agreed collaboration. It concerns the Fogel paper's PI, not an offer to contact Tasciotti or Poirazi. [Dylan's contact suggestion](https://discord.com/channels/1539979397027729482/1560005923475562667/1560203532601135145).
+
+#### The explicit Tasciotti proposal
+
+At 11:32 UTC, **Amalya** said she planned to explore the Fogel model further and already had several questions. Her concrete proposal was to **use the realistic synaptic locations mapped in Tasciotti 2026 and run the Fogel model again**. This is the clearest recorded connection between the Tasciotti study and work the group might carry out. [Amalya's proposal](https://discord.com/channels/1539979397027729482/1560005923475562667/1560254013130416159).
+
+The proposal identifies an anatomical input to change: the synapse locations. It does not specify which reconstruction or dataset would be used, how locations would transfer between morphologies, which excitatory or inhibitory synapses would move, whether synapse numbers and conductances would be held constant, or which readouts would be compared. There is no subsequent message reporting that this modification was implemented or that it changed bursting, NMDA currents, calcium, or place fields. The earlier Fogel simulation report precedes this proposal and cannot serve as evidence that the Tasciotti-based rerun was completed.
+
+An interpretation for future planning is that this would test whether anatomical placement changes the current contributions and firing events under study in the Fogel framework. That interpretation follows from the surrounding conversation; it is not a fully specified experiment approved in the thread.
+
+#### Spike-history gating as a related interpretation
+
+At 11:34 UTC, Amalya linked the preprint [“Spike-history gating of plateau potentials enables closed-loop rewriting…”](https://www.biorxiv.org/content/10.64898/2026.09.15.751647v1.full). She suggested it might explain, or be consistent with, lower activity before a burst. Her working picture was that a CA1 neuron selected for a new place field might be hyperpolarized or relatively disengaged just before place-tuned inputs arrive. This was expressed as an interpretation linking papers, rather than as a demonstrated mechanism in the proposed Tasciotti/Fogel combination. No reply resolves that interpretation in the retrieved thread. [Amalya's follow-up hypothesis](https://discord.com/channels/1539979397027729482/1560005923475562667/1560254516845223976).
+
+### Related project discussions: relevance without explicit attribution {#sec-tasciotti-related}
+
+The following exchanges help explain why synapse placement, calcium, and dendritic nonlinearities matter to the project. None explicitly identifies Tasciotti or Poirazi. They are included as related context, not additional verified conversations about this paper.
+
+#### 10–24 September: can local activity induce plasticity without a global factor?
+
+In “Do we need additional factor for the credit assignment?”, **Amalya** asked whether strong local synaptic activity should be able to induce a weight change even when a global credit-assignment factor is zero. She motivated this with pre/post induction experiments and Hebbian plasticity. **Karim** initially favored setting the third factor aside and studying local pre/post-induced changes. [Amalya's question](https://discord.com/channels/1539979397027729482/1547629031514439730/1547629031514439730), [Karim's initial response](https://discord.com/channels/1539979397027729482/1547629031514439730/1549045884199899157).
+
+On 24 September, **Dylan** argued that classical two-factor STDP rules do not account for the one-shot learning relevant to hippocampal episodic memory, and that in-vitro preparations may alter induction conditions or conceal additional factors. He asked which alternative rule the team intended to use and stressed the need to justify that choice. **Karim** agreed with those concerns and made his assumptions explicit: neuromodulators are necessary for LTP/LTD, while BTSP may not require them. He proposed that a slowly varying neuromodulatory factor could sometimes be represented as a constant gain over a fast induction protocol. He distinguished millisecond-scale fitting from behavioral protocols over seconds to minutes and noted that the appropriate spatial detail could range from a point neuron to a full tree. These were participants' arguments and assumptions, not verified conclusions of the Tasciotti paper. [Dylan's critique](https://discord.com/channels/1539979397027729482/1547629031514439730/1552574313906045009), [Karim's detailed reply](https://discord.com/channels/1539979397027729482/1547629031514439730/1552607887329853544).
+
+The connection to Tasciotti is a question for synthesis: if spatial organization changes local calcium, how should that calcium signal interact with an eligibility trace or global factor? The Discord exchange does not answer it or specify a clustering-dependent plasticity rule.
+
+#### 24–30 September: location, inhibition, and plateau initiation
+
+The 24 September meeting summary records a shift toward modeling how dendritic inhibition affects plateau potentials. On 27 September, **Amalya** formulated two research questions: how plateaus arise in CA1 during spatial navigation, and how they affect synaptic efficacy depending on synapse identity, location, and timing relative to the plateau. Her proposed hypothesis was that disinhibition of distal CA1 dendrites is necessary for distal plateau generation. [Meeting direction](https://discord.com/channels/1539979397027729482/1550173019333468291/1552701282630901761), [Amalya's questions and hypothesis](https://discord.com/channels/1539979397027729482/1552352121230467072/1553849694931783752).
+
+On 30 September, **Karim** supported the sequence of studying initiation before efficacy, but asked for a stronger and more discriminating inhibition hypothesis. He suggested either greater biophysical detail or identifying constraints under which inhibition/disinhibition remains necessary even with excitatory entorhinal input. This matters when considering a clustered-input model: an observation that excitation can recruit nonlinearities does not by itself resolve the team's proposed necessity claim about disinhibition. That last connection is an interpretation for these notes, not a statement attributed to Karim about Tasciotti. [Karim's response](https://discord.com/channels/1539979397027729482/1552352121230467072/1554804008756060173).
+
+#### 1–8 October: causal order, inhibition models, and measurement choices
+
+In the **Byung Hun Lee preprint** thread, Amalya summarized a sequence in which back-propagating action potentials often precede fast dendritic spikes, some of which precede slower apical plateaus and complex somatic spikes. Karim asked for a clear account of the causal sequence from CA3 input through somatic and dendritic events. On 6 October, Amalya emphasized a potentially bidirectional relationship between spikes and plateaus, uncertainty about the rarity of isolated plateaus, and the importance of sampling and detection methods. She described pairing back-propagating spikes with glutamatergic inputs over approximately 15–30 ms, and contrasted that with a delayed plateau example she attributed to Jain 2024 in slices. Karim suggested a comparison table including in-vivo/in-vitro conditions, temporal ordering, and other inputs; Amalya said she was working on it. These claims were not independently checked here. [Initial sequence summary](https://discord.com/channels/1539979397027729482/1555287039631556619/1555287162600292364), [Karim's causal-order question](https://discord.com/channels/1539979397027729482/1555287039631556619/1555504684989415465), [Amalya's uncertainty about direction](https://discord.com/channels/1539979397027729482/1555287039631556619/1557048117617229876), [comparison-table proposal](https://discord.com/channels/1539979397027729482/1555287039631556619/1557054513272197151), [Amalya's response](https://discord.com/channels/1539979397027729482/1555287039631556619/1557054657891795007).
+
+In the **Vaasjo** thread, Amalya corrected her earlier impression that no plateau model incorporated inhibition: she said this paper did include both. Karim subsequently considered its model as a baseline for the dendritic compartment of a two- or three-compartment model. This identifies another modeling candidate in the project's discussion, without documenting a decision to combine it with Tasciotti. [Amalya's correction](https://discord.com/channels/1539979397027729482/1555257615624175697/1555257815197683803), [Karim's baseline suggestion](https://discord.com/channels/1539979397027729482/1555257615624175697/1557384060979118172).
+
+The **8 October meeting** summary likewise emphasized that plateau measurements depend on the signal being recorded: it reported voltage plateaus around 50 ms and calcium signals around five times longer. The recorded outcomes were to focus on multicompartment models and validate the AI-generated experimental and modeling summaries. These are meeting notes requiring source verification, not measurements or decisions attributed to Tasciotti. Their practical relevance is to keep voltage, somatic output, and calcium readouts distinct in a future comparison. [Measurement discussion](https://discord.com/channels/1539979397027729482/1555242039480680469/1557770333270835380), [recorded outcomes](https://discord.com/channels/1539979397027729482/1555242039480680469/1557770664730173494).
+
+#### 15 October: the meeting takes up the Fogel and spike-history papers
+
+Karim's meeting record lists both the Fogel paper and the spike-history preprint as papers Amalya discussed. He records discussion of currentscape, complex dendritic trees, and NMDA's contribution to complex spiking, followed by agreement to begin a plan involving simple compartmental models at the next meeting. This corroborates the broader setting of Amalya's same-day modeling proposal. It does not explicitly say Tasciotti was presented or that its synapse map was adopted. [Papers presented](https://discord.com/channels/1539979397027729482/1557770801791377509/1560315583084626032), [discussion topics](https://discord.com/channels/1539979397027729482/1557770801791377509/1560315910948913245), [planning outcome](https://discord.com/channels/1539979397027729482/1557770801791377509/1560316082764390518).
+
+### What is established, and what remains open {#sec-tasciotti-status}
+
+| Item | Status in the retrieved Discord record |
+| --- | --- |
+| Paper identified and shared | Yes: citation on 3 September and direct article link on 6 October. |
+| Clustering considered as a project direction | Yes: explicitly listed on 3 September, without naming Tasciotti; the recorded initial choice was molecular eligibility traces. |
+| Concrete use of Tasciotti's anatomy | Proposed by Amalya on 15 October: rerun the Fogel model with mapped synaptic locations. |
+| Tasciotti-based rerun completed | No completion or result reported in the retrieved messages. |
+| NMDA/burst observation | Exploratory Fogel-model analysis by Amalya, with uncertainty; the displayed adjusted comparisons do not establish significance. |
+| Contact with model authors | Dylan offered a route to the Fogel PI; no contact or response is recorded. |
+| Direct discussion involving Poirazi | No matching message found; no claim about conversations outside this server or inaccessible history. |
+| Detailed critique or reproduction of Tasciotti's reported findings | None found in the message text. |
+
+The central outstanding action from the explicit discussion is Amalya's proposed use of the mapped synaptic locations. Before treating that as a reproducible experiment, the team would need to specify the anatomical data and mapping procedure, what remains fixed between conditions, and the voltage/current/calcium or place-field readouts to compare. Those are follow-up questions inferred from the proposal, not decisions already made on Discord.
+
+[Back to Notes on the Tasciotti 2026 paper](index.qmd).

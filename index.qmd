@@ -1,0 +1,21 @@
+---
+title: "2026 Biophysical Plasticity"
+author: "Dylan Festa"
+---
+
+Project notes on biophysical plasticity.
+
+## Meeting reports {#sec-meeting-reports}
+
+- [19 November 2026](meeting-reports/2026-11-19.qmd)
+
+## General notes {#sec-general-notes}
+
+- [BTSP literature search](general-notes/papers/btsp-literature-search/index.qmd)
+- [Project overview](report.qmd)
+- [Research notes](full-analysis.qmd)
+
+### Papers {#sec-papers}
+
+- [Notes on the Tasciotti 2026 paper](general-notes/papers/tasciotti-2026/index.qmd)
+- [Attached papers](general-notes/papers/attached-papers.qmd)

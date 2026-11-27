@@ -1,0 +1,130 @@
+---
+title: "Paper Dossier: Bhatia, Adel, & Grienberger (2026) — Subicular Plateaus Signal Reward Locations During Goal-Directed Behavior"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+## 1. Citation & Verification
+
+- **Authors**: Aanchal Bhatia, Mohamed Adel, Christine Grienberger
+- **Year**: 2026
+- **Title**: Subicular plateaus signal reward locations during goal-directed behavior
+- **Journal**: *Cell Reports*, Vol. 45, Issue 8, Article 117794
+- **Identifiers**:
+  - **PMID**: `42555356`
+  - **PMCID**: `PMC13586939`
+  - **DOI**: `10.1016/j.celrep.2026.117794`
+  - **URL**: https://doi.org/10.1016/j.celrep.2026.117794
+- **Analysis Source & Verification Status**:
+  - **Full text analyzed**: Europe PMC open-access full text (`PMC13586939`; complete Introduction, Results, Discussion, Limitations, and STAR Methods; note that the PMC XML text dump excludes figure legends and Supplementary Tables S1–S2).
+  - **Web verification**: Verified publication metadata and Figure 3 statistical p-values (Mann–Whitney U tests comparing intermediate vs. depolarized widths and control vs. intracellular MK-801) via `search_web`.
+- **Hippocampal Experimental Confirmation**: **Yes.** Experimentally measures dorsal subiculum neurons (principal output structure of the hippocampal formation) in awake, head-fixed behaving mice using *in vivo* whole-cell patch-clamp recordings combined with LFP and post-hoc biocytin histology.
+
+---
+
+## 2. Experimental Preparation & Measurements
+
+- **Species & Sex/Age**: Male and female C57BL/6J mice, aged 5–10 weeks (data pooled across sexes).
+- **Behavioral Paradigm**:
+  - Head-fixed mice running on a 2 m self-propelled velvet linear treadmill belt enriched with visual and tactile cues dividing the track into three distinct sections, trained to lick for a 10% sucrose/water reward.
+  - **Familiarization**: Mice were trained for 6–12 days (>100 laps within 60 min or stable daily performance over 2–3 consecutive days) prior to recording; thus animals were **well-familiarized** with both the track and the reward contingencies.
+  - **Task variants**:
+    1. **Fixed-reward paradigm** ($n = 25$ mice; $n = 32$ pyramidal neurons analyzed for spatial profile in Fig. 1H–I; total dataset across baseline recordings = $n = 54$ pyramidal neurons; $n = 37$ pyramidal neurons with $\ge 10$ running plateaus analyzed in Fig. 4).
+    2. **Reward-shift paradigm** ($n = 9$ mice; $n = 11$ pyramidal neurons with $>10$ running plateaus): reward location shifted by ~100 cm (half a lap) mid-session in the familiar environment.
+    3. **Random-reward paradigm** ($n = 3$ mice; $n = 10$ pyramidal neurons in Fig. S1L–O; $n = 9$ pyramidal neurons with $\ge 10$ running plateaus in Fig. 4N–P): identical cued belt, one reward per lap delivered at a pseudo-randomly selected location.
+- **Hippocampal Region & Cell Types**:
+  - **Dorsal subiculum** pyramidal cell layer (1100–1400 $\mu$m below brain surface; coordinates: 3.0 mm caudal, 2.25 mm lateral for whole-cell; 3.5 mm caudal, 2.75 mm lateral at ~60° angle for LFP).
+  - **65 recorded neurons total**: $n = 54$ putative pyramidal neurons spanning the proximal–distal axis of dorsal subiculum (confirmed by 2% biocytin + streptavidin Alexa Fluor 594 histology) and $n = 11$ putative interneurons (identified manually by narrow spike FWHM and AHP amplitude, validated by $k$-means clustering [$k=2$], and excluded from all analyses).
+  - *Note*: The authors did not subdivide pyramidal neurons by deep vs. superficial layers or explicitly classify regular-spiking vs. intrinsically bursting subtypes in the main plateau analyses (noting all 37 analyzed cells exhibited both low-$V_m$ and high-$V_m$ plateaus).
+- **Recording & Perturbation Techniques**:
+  - **Blind *in vivo* whole-cell current-clamp recordings** (7–12 M$\Omega$ pipettes, K-gluconate internal, 20 kHz digitization, zero current injection at baseline; lap-by-lap spike-threshold baseline drift correction to $-50$ mV).
+  - **Simultaneous LFP recordings** (extracellular saline pipette in pyramidal layer; 4–8 Hz Hilbert-transformed theta phase).
+  - **Somatic DC current injection** ($n = 13$ neurons): sustained current injection to hold $V_m$ at hyperpolarized ($< -60$ mV / $-70$ to $-60$ mV), intermediate ($-60$ to $-50$ mV), or depolarized ($> -50$ mV / $-50$ to $-35$ mV) levels. *(Crucially, this was sustained bias to measure spontaneous plateau voltage dependence, NOT brief current pulses to induce BTSP place fields.)*
+  - **Intracellular NMDAR pharmacology** ($n = 12$ neurons): use-dependent NMDAR antagonist **MK-801 (1–2 mM)** included in the patch pipette.
+
+---
+
+## 3. BTSP / Plateau / Complex-Spike Signatures Measured
+
+- **Operational Definitions**:
+  - **Action potential (AP) bursts (non-plateau)**: $\ge 3$ APs with ISI $\le 10$ ms *not* associated with a large underlying depolarization ($22.1\% \pm 4\%$ of all APs; burst rate: $0.58 \pm 0.12$ Hz running, $0.61 \pm 0.11$ Hz standing).
+  - **Plateau potentials ("plateaus")**: Detected after spike removal (linear interpolation $-0.25$ to $+3.4$ ms around spike peak) and smoothing with a 401-point moving average (~20 ms at 20 kHz) as sustained subthreshold depolarizations crossing **$-35$ mV** for $> 5$ ms, accompanied by high-frequency AP firing (APs counted within $\pm 20$ ms of the $-35$ mV crossing).
+- **Baseline Subicular Properties & Plateau Prevalence**:
+  - **High baseline excitability**: Mean baseline $V_m$ was $-54 \pm 0.4$ mV (running, $>4$ cm/s) and $-55 \pm 0.3$ mV (standing); mean AP firing rate was $12.0 \pm 1.4$ Hz (running) and $10.8 \pm 1.1$ Hz (standing)—markedly higher than CA3 or CA1 pyramidal neurons.
+  - **Abundant spontaneous plateaus**: Observed in **94.4% (51/54)** of subicular pyramidal neurons, occurring on **~50% of laps** per neuron. (Of the 3 cells lacking plateaus, 2 had the lowest running firing rates in the dataset: 0.7 Hz and 0.95 Hz; the third was 9.0 Hz.)
+  - **Plateau rates & durations**: $0.23 \pm 0.05$ Hz during running ($1.5 \pm 0.25$ plateaus per 100 APs) and $0.25 \pm 0.05$ Hz during standing ($1.8 \pm 0.28$ plateaus per 100 APs). Durations lasted **hundreds of milliseconds** and were significantly longer during standing than running ($p < 0.0001$, Mann–Whitney U test). Plateau rate correlated positively with firing rate and baseline $V_m$, but not input resistance.
+- **Voltage & NMDAR Dependence**:
+  - **Sustained $V_m$ bias ($n = 13$)**: Hyperpolarization ($< -60$ mV) strongly suppressed plateau occurrence; depolarization ($> -50$ mV) significantly increased plateau rate, plateaus per 100 APs, and plateau width (depolarized vs. intermediate width: $p = 0.002$, Mann–Whitney U test).
+  - **Intracellular MK-801 ($n = 12$ vs. $n = 54$ controls)**: Significantly reduced plateau rate ($p = 0.03$), plateaus per 100 APs ($p = 0.02$), plateau width ($p < 0.0001$ across events; $p = 0.017$ cell medians), and APs per burst, **without** significantly changing overall AP firing rate ($p = 0.908$), baseline $V_m$, or non-plateau burst rate (subsampling controls confirmed sample-size independence; authors note possible combined intracellular + local extracellular NMDAR blockade).
+
+---
+
+## 4. Nuances, Variations & Departures from Canonical BTSP
+
+### A. Signatures WITHOUT Canonical BTSP Learning (Abundant Plateaus Without One-Shot Place-Field Switching)
+Bhatia et al. (2026) document a striking **dissociation between canonical CA1 BTSP plateau phenomenology and subicular plateau behavior**:
+
+1. **Extreme Plateau Abundance in Familiar Environments Without Sparse Place Fields**:
+   - In canonical CA1 BTSP (Bittner et al., 2015, 2017; Grienberger et al., 2017), dendritic plateaus are spatially sparse events that trigger one-shot potentiation of subthreshold inputs, converting silent/unstructured cells into place cells with large asymmetric subthreshold $V_m$ ramps from the next lap onward.
+   - In dorsal subiculum, **94.4% of neurons fire plateaus on ~50% of laps** (~0.23 Hz during running and ~0.25 Hz during standing) **even in well-familiarized mice (6–12 days of training)** and **even under randomized reward**.
+   - Rather than carving out sparse, silent-to-place transitions, subicular pyramidal neurons maintain high baseline firing (~12 Hz) and **heterogeneous, broadly distributed spatial firing profiles** (53.1% [17/32] had peak firing rates within $\pm 40$ cm of the fixed reward, while others fired broadly across the track).
+2. **Absence of Bulk Subthreshold $V_m$ Ramps or Firing-Rate Enrichment Matched to Plateau Clustering**:
+   - Subthreshold $V_m$ showed weak spatial modulation across the track (Fig. 1I).
+   - Crucially, when comparing the reward zone ($\pm 40$ cm) against movement-matched control anchors (Opposite Reward [OR], Similar Speed [SS], Mean Speed [MS], Stop$\rightarrow$Run [SR]), **neither overall subthreshold $V_m$ nor normalized AP firing rate differed between the reward zone and control anchors** (Fig. 4Q–T). Thus, despite dense clustering of low-$V_m$ plateaus near reward, these plateaus are **not** accompanied by a population-wide CA1-like subthreshold $V_m$ place-field ramp or elevated baseline firing rate at the reward.
+3. **Reward-Shift Reorganization Is Gradual (~10–15+ Laps), Not One-Shot**:
+   - When the reward location was shifted by 100 cm mid-session ($n = 11$ neurons, Fig. 6), subicular plateaus did **not** induce an instantaneous, one-shot BTSP jump to a new field on the lap immediately following a plateau at the new reward site.
+   - Instead, low-$V_m$ plateau enrichment in the anticipatory learning zone (40 cm preceding the new reward) **emerged gradually with a delay, peaking ~10–15 laps after the shift** (Fig. 6H, 6J), tracking gradual behavioral adaptation (running-speed profile correlation across laps, Fig. 6K).
+   - Comparing early post-shift laps (laps 1–5) vs. late laps (laps 25–30), the spatial peak of low-$V_m$ plateaus shifted gradually from just *after* reward delivery to ~20 cm *before* reward delivery (Fig. 6L), while post-reward plateaus at the old reward location persisted transiently and **gradually extinguished** over subsequent laps. This shift in low-$V_m$ plateaus (toward earlier/anticipatory positions) moved in the **opposite** direction of licking behavior (which shifted from anticipatory to post-reward, Fig. S8D), ruling out consummatory motor/sensory feedback as the driver.
+4. **No Current-Evoked BTSP Induction Tested**:
+   - Unlike canonical CA1 BTSP induction studies, the authors did not deliver brief depolarizing current pulses at a chosen track location to test whether single artificially evoked plateaus induce persistent place fields or subthreshold $V_m$ ramps on subsequent laps. They explicitly note in the Limitations that plateau-specific, temporally precise perturbations remain for future work.
+
+### B. Learning / Plasticity & Circuit Variations: Pre-Plateau $V_m$ State Gates Plateau Coding
+A central finding of the paper is that **pooling all plateaus obscures their behavioral selectivity** (Fig. S6E–F): when all plateaus are analyzed together, there is **no significant clustering near the reward**. Selectivity emerges only when plateaus are stratified by **the subthreshold $V_m$ in the 100 ms preceding plateau onset**:
+
+| Feature | **Low-$V_m$ Plateaus** (Cluster A) | **High-$V_m$ Plateaus** (Cluster B) |
+|---|---|---|
+| **Pre-plateau $V_m$ range** | $-56$ to $-48$ mV (>88% in $-52$ to $-48$ mV) | $-48$ to $-44$ mV |
+| **Proportion of plateaus** | ~58% (~60% in $k$-means Cluster A) | ~42% (~40% in $k$-means Cluster B) |
+| **Cell specificity** | All 37 analyzed cells generated both types | All 37 analyzed cells generated both types |
+| **Duration** | Shorter | Longer (Fig. 4G) |
+| **Preceding 1-s spike rate** | Lower | Higher (Fig. 4H) |
+| **LFP theta phase locking** | Tighter phase locking (Fig. 4I–J) | Looser phase locking |
+| **Spatial distribution (fixed reward)** | **Strongly clustered within $\pm 40$ cm of expected reward** vs. all control anchors (OR, SS, MS, SR; $n=17$) | **Spatially distributed** across track; no significant reward enrichment |
+| **Spatial distribution (random reward)** | **No reward clustering** ($n=9$) | **No reward clustering** ($n=9$) |
+| **Response to 100-cm reward shift** | **Reorganizes gradually**: peaks 10–15 laps post-shift in anticipatory zone of new reward; transiently persists & extinguishes at old site | **Does not redistribute** to new anticipatory zone; decreases in anticipatory memory (old reward) zone |
+
+- **Independent validation & continuum**: Unsupervised PCA on 4 variables (pre-$V_m$, log-duration, log-area, and waveform shape correlation to global template; >95% variance explained) followed by $k$-means clustering ($k=2$ optimal, mean silhouette score $0.62$ on PCA / $0.564$ on $z$-scored features; t-SNE visualization) recovered Cluster A (~60%) and Cluster B (~40%) separated primarily by pre-$V_m$ (highest Fisher's linear discriminant ratio). A sliding-window analysis across pre-$V_m$ percentiles (Fig. 5L) showed that reward selectivity declines **monotonically** from hyperpolarized to depolarized pre-$V_m$, indicating a **continuum of internal cellular/network states** rather than strictly discrete biophysical classes.
+- **Univariate predictors of plateau initiation**: Comparing 100 ms pre-plateau windows to matched non-plateau running epochs neuron-by-neuron, pre-event $V_m$ was the most consistent predictor (**11/17** pyramidal neurons), ahead of firing rate, spatial location, and running speed.
+
+---
+
+## 5. Authors' Explanations vs. Empirical Illustration
+
+### What Is Causally Tested vs. Empirically Illustrated vs. Speculated
+
+1. **Causally Tested (Perturbations)**:
+   - **Voltage dependence of plateau generation and duration**: Sustained somatic current injection ($n = 13$) directly demonstrates that somatic $V_m$ strongly gates plateau probability and duration.
+   - **NMDAR involvement**: Intracellular MK-801 ($n = 12$) directly demonstrates that NMDAR activation is required for normal plateau rate, plateaus/100 APs, and plateau width (while sparing baseline $V_m$, overall firing rate, and non-plateau burst rate; with the caveat of possible local extracellular spillover).
+2. **Empirically Illustrated (Observational & Behavioral Perturbations)**:
+   - High plateau prevalence (~50% of laps, 94.4% of cells) in both running and standing.
+   - Pre-$V_m$ (and Cluster A vs. B) dissociation between reward-clustered, theta-locked low-$V_m$ plateaus and spatially broad high-$V_m$ plateaus, without bulk subthreshold $V_m$ or firing-rate enrichment at reward.
+   - Requirement of a fixed, predictable reward (abolished by randomized reward) and gradual anticipatory reorganization (~10–15 laps) after a 100 cm reward shift, dissociated from licking direction.
+3. **Proposed / Speculated (Not Directly Tested)**:
+   - **Dendritic origin**: Explicitly noted as a **Limitation**—because recordings are somatic whole-cell, the authors infer a dendritic origin from the ~20–30 mV sustained depolarization, NMDAR dependence, and homology to CA1/cortical dendritic plateaus, but do not directly record or image subicular dendrites.
+   - **Why pre-$V_m$ separates reward vs. non-reward plateaus**: Authors propose that **spatially segregated synaptic pathways** impinging at different dendritic distances from the soma (e.g., CA1 spatial inputs vs. entorhinal cortex contextual/motivational inputs vs. dense local recurrent subicular excitation) undergo differential dendritic attenuation en route to the soma, or that **cellular/network activation state** modulates how behaviorally relevant signals are transmitted. Pathway-specific silencing was not performed.
+   - **Functional role as an online hippocampal output signal (vs. CA1 sparse BTSP switch)**:
+     - Authors highlight that subicular neurons exhibit high baseline excitability/firing (~12 Hz) and in vitro muscarinic plateau susceptibility, and propose a **combined output signaling mode** in which plateau-associated burst APs transmit reliable, temporally structured downstream signals while the underlying sustained subthreshold depolarization propagates along axons to dynamically modulate AP-evoked neurotransmitter release.
+     - They explicitly contrast CA1 ("spatially sparse and tightly linked to place field firing") with subiculum ("more abundant and broadly distributed across space"), speculating that subicular plateaus serve a **dual role in evaluation and encoding**: post-reward low-$V_m$ plateaus in familiar environments (and their transient persistence at the old site after reward shift) may reflect **active evaluation/extinction** of previously learned reward locations, whereas anticipatory pre-reward plateaus emerging ~10–15 laps after a shift reflect **encoding of newly learned reward expectations** for downstream targets (e.g., entorhinal goal cells).
+   - **Causal behavioral necessity**: Explicitly listed as a **Limitation**—no plateau-specific temporal perturbation was performed to prove subicular plateaus causally drive reward learning or downstream activity.
+
+---
+
+## 6. Key Quantitative Summary for Synthesis
+
+- **Sample**: $n = 65$ dorsal subiculum neurons ($n = 54$ pyramidal, $n = 11$ excluded interneurons); fixed reward ($n = 25$ mice, $32$ cells in Fig. 1H–I, $37$ cells with $\ge 10$ running plateaus in Fig. 4, $17$ cells in fixed-reward anchor analysis), reward shift ($n = 9$ mice, $11$ cells), random reward ($n = 3$ mice, $10$ cells in Fig. S1, $9$ cells in Fig. 4N–P), $V_m$ bias ($n = 13$ cells), MK-801 ($n = 12$ cells).
+- **Baseline physiology**: $V_m = -54 \pm 0.4$ mV (run), $-55 \pm 0.3$ mV (stand); firing rate $= 12.0 \pm 1.4$ Hz (run), $10.8 \pm 1.1$ Hz (stand); non-plateau bursts ($22.1\% \pm 4\%$ of APs) at $0.58 \pm 0.12$ Hz (run), $0.61 \pm 0.11$ Hz (stand).
+- **Plateau prevalence & rate**: **94.4% (51/54)** of pyramidal cells; **~50% of laps**; $0.23 \pm 0.05$ Hz (run, $1.5 \pm 0.25$ / 100 APs), $0.25 \pm 0.05$ Hz (stand, $1.8 \pm 0.28$ / 100 APs); standing duration $>$ running duration ($p < 0.0001$).
+- **MK-801 effects**: Plateau rate $\downarrow$ ($p = 0.03$), plateaus/100 APs $\downarrow$ ($p = 0.02$), plateau width $\downarrow$ ($p < 0.0001$ events / $p = 0.017$ cell medians), firing rate unchanged ($p = 0.908$).
+- **Low-$V_m$ vs. High-$V_m$ split**: Low $V_m$ ($-56$ to $-48$ mV, ~58%; Cluster A ~60%) clusters within $\pm 40$ cm of fixed reward and reorganizes over **10–15+ laps** after a 100-cm reward shift (peak moving from post-reward in laps 1–5 to ~20 cm pre-reward in laps 25–30); High $V_m$ ($-48$ to $-44$ mV, ~42%; Cluster B ~40%) shows no reward enrichment.
+- **No CA1-like BTSP ramp/firing enrichment at reward**: Overall subthreshold $V_m$ and normalized AP firing rate do **not** differ between the $\pm 40$ cm reward zone and movement-matched control anchors (Fig. 4Q–T).

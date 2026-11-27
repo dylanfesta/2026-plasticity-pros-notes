@@ -1,0 +1,203 @@
+---
+title: "Dossier 01: Foundational CA1 BTSP, Context-Dependent Sensory Gating, and Choice-Position Conjunctive Coding"
+---
+
+[BTSP literature search](../index.qmd) · [All thematic study notes](../index.qmd#sec-btsp-study-notes)
+
+
+**Scope:** Deep technical and mechanistic extraction for:
+1. **Bittner et al. (2017)** — *Science* (with relevant circuit context from **Bittner et al., 2015**, *Nature Neuroscience*)
+2. **Zhao et al. (2020)** — *Nature Neuroscience*
+3. **Zhao et al. (2022)** — *Neuron*
+
+**Verification Note:** Analysis was conducted via web-grounded retrieval of open-access PubMed Central full text/figures (`PMC7289271` for Bittner 2017), bioRxiv preprints (`10.1101/624262` for Zhao 2020; `10.1101/2021.06.30.450574` for Zhao 2022), and PubMed/CrossRef records. Because publisher PDFs for *Nature Neuroscience* (2015, 2020) and *Neuron* (2022) are paywalled and direct HTTP fetching is restricted in the workspace sandbox, any fine-grained sub-cohort counts or p-values not exposed in open preprint/PMC excerpts are explicitly marked as unavailable in open text rather than extrapolated.
+
+---
+
+## Cross-Paper Synthesis Matrix
+
+| Paper | Region & Recordings | Behavioral Task | Canonical BTSP Confirmed? | Core Non-Canonical Nuance / Extension | Mechanistic Evidence Tier |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Bittner et al. (2017)** *(+ Bittner 2015)* | Mouse dorsal **CA1** pyramidal neurons (*in vivo* whole-cell patch + acute hippocampal slices; CA3 Schaffer stim in slices; EC3 ArchT in 2015) | Head-fixed running on ~185 cm circular/linear treadmill (2 m belt in 2015) for water reward | **Yes — establishes canonical BTSP**: single-trial asymmetric seconds-long potentiation triggered by $\text{Ca}^{2+}$ plateaus | Plateaus *without* NMDARs (`20 µM D-APV`) or L-type VGCCs (`5–10 µM nimodipine`) fail to induce plasticity despite intact plateau duration; APs without plateaus fail; field width invariant to post-induction speed; plateaus inside existing fields are ~3× shorter (2015) | **Causal pharmacology** (D-APV, nimodipine *in vitro* & *in vivo*), **closed-loop current injection**, **EC3 ArchT** (2015), and **computational eligibility-trace model** |
+| **Zhao et al. (2020)** | Mouse dorsal **CA1** (*in vivo* whole-cell patch) & **CA3** (extracellular silicon probes) | Head-fixed VR navigation on **150-cm oval track** vs **triangular track** sharing Cue A (with/without virtual curtains) | **Yes — used as tool**: current-evoked plateaus (`600–800 pA`, 300 ms, 4–10 laps) induce Cue-A fields on oval track | **Context-dependent silencing of BTSP-induced cue fields**: identical Cue A fails to drive CA1 $V_m$ ramps/firing on triangular track (`7/8` silent); Cue A duplication at loc. 4 attenuated without curtains (`6.3 mV` vs `10.5 mV`); Cue A translocation immediately moves field without new plateaus | **Empirical cue/context perturbation** + **upstream CA3 extracellular comparison** (demonstrates inheritance from CA3 rather than local CA1 inhibitory gating; no pharmacology or computational model) |
+| **Zhao et al. (2022)** | Mouse dorsal **CA1** (*in vivo* whole-cell patch) | Head-fixed VR **238-cm** cued two-choice turning task (3 cue slots: `38.8–62.8`, `98.8–122.8`, `158.8–182.8 cm`) | **Partially**: plateaus induce spatial fields in both trained & untrained mice | **Training-gated conjunctive coding**: plateaus form choice-selective ("splitter") fields *only* in trained mice; in **untrained/randomly rewarded** mice, plateaus form only non-selective place fields. On error trials, firing tracks **behavioral choice** rather than cue | **Empirical behavioral comparison** (trained vs untrained/naive) + **single-cell plateau induction** (illustrates upstream gradual learning + local rapid BTSP; no optogenetics, pharmacology, or model) |
+
+---
+
+## Paper 1: Bittner et al. (2017) — *Science* (with Bittner et al., 2015 Context)
+
+### 1. Citation & Verification
+* **Primary Paper:** Bittner KC, Milstein AD, Grienberger C, Romani S, Magee JC (2017). *"Behavioral time scale synaptic plasticity underlies CA1 place fields."* **Science**, 357(6355):1033–1036.
+  * **PMID:** `28883072` | **PMCID:** `PMC7289271` | **DOI:** `10.1126/science.aan3846`
+  * **URL:** https://pmc.ncbi.nlm.nih.gov/articles/PMC7289271/
+  * **Model Code:** ModelDB Accession `232074` (`CA1Sim`, BTSP branch).
+* **Prior Contextual Paper:** Bittner KC, Grienberger C, Vaidya SP, Milstein AD, Macklin JJ, Suh J, Tonegawa S, Magee JC (2015). *"Conjunctive input processing drives feature selectivity in hippocampal CA1 neurons."* **Nature Neuroscience**, 18(8):1133–1142. **PMID:** `26167906`.
+* **Verification Status:** Experimental measurements in hippocampal CA1 pyramidal neurons (*in vivo* and acute slices); quantitative metrics verified directly against `PMC7289271` grounding excerpts.
+
+### 2. Experimental Preparation & Measurements
+* **Species & Task:** Adult mice, head-fixed running for water reward on a ~185-cm linear/circular treadmill belt (average lap time in vivo: **$15.4 \pm 1.7\text{ s}$**, $n = 20$; in Bittner 2015: 2-m belt with tactile/sensory cues and water reward).
+* **Hippocampal Region & Cell Type:** Dorsal **CA1** pyramidal neurons (initially silent neurons selected for place-field induction).
+* **Intracellular Recording Details (*In Vivo* Whole-Cell):**
+  * Patch pipette solution (in mM): `135` K-gluconate, `10` HEPES, `10` $\text{Na}_2$-phosphocreatine, `4` KCl, `4` MgATP, `0.3` $\text{Na}_3$GTP, plus `0.2%` biocytin (pH 7.2 with KOH).
+  * **Sample Sizes (*In Vivo*):** $n = 27$ newly formed place fields analyzed for initial ramp trajectories ($n = 7$ naturally occurring spontaneous plateaus + $n = 20$ experimentally induced via somatic current injection); $n = 22$ cells analyzed for slow vs. fast post-induction velocity comparisons. *(In Bittner 2015: $n = 22$ CA1 pyramidal neurons from 21 mice for baseline/plateau analyses; $N = 223$ plateau events from 16 neurons across 20 mice).*
+  * **Local *In Vivo* Pharmacology:** Local pressure application of **`5 µM` nimodipine** around the recorded neuron ($n = 5$ nimodipine vs $n = 6$ vehicle).
+* **Acute Hippocampal Slice Recordings & Pairing Protocol:**
+  * Paired-pulse Schaffer collateral (CA3) test EPSPs (`50 ms` interval, `0.05 Hz`, baseline `10–15 min`; mean baseline EPSP amplitude: **$2.4 \pm 0.11\text{ mV}$**, $n = 63$).
+  * **Induction Pairing:** `10` Schaffer collateral synaptic stimuli at `10 Hz` paired with a postsynaptic plateau potential evoked by somatic current injection alone (`300 ms`, `300–600 pA`), repeated **5 times** at `15-s` intervals across pairing offsets $\Delta t \in [-3250\text{ ms}, +2250\text{ ms}]$ ($n = 58$ neurons).
+  * **Slice Pharmacology (tested at $\Delta t = -750\text{ ms}$):** Bath application of **`20 µM` D-APV** ($n = 6$) or **`10 µM` nimodipine** ($n = 6$).
+
+### 3. Canonical BTSP / Plateau / Complex-Spike Signatures Established
+1. **Single-Trial Plateau-Driven Induction:** A single dendritic $\text{Ca}^{2+}$ plateau potential (manifesting somatically as a prolonged depolarization with a complex-spike burst) converts a silent CA1 cell into an active place cell on the very next lap, generating an asymmetric subthreshold $V_m$ ramp (`~7–10 mV` peak).
+2. **Asymmetric Behavioral-Timescale Window:** Unlike millisecond Hebbian STDP, synapses active seconds *before* and *after* the plateau are potentiated ($\Delta t$ from $-3250\text{ ms}$ to $+2250\text{ ms}$ in slices; peak potentiation up to ~2–2.5× baseline; mean ramp start **$3.8 \pm 0.2\text{ s}$** prior to plateau location *in vivo*, $n = 27$).
+3. **Predictive Backward Shift & Velocity Scaling:** Because backward (pre-plateau) potentiation extends further in time than forward (post-plateau) potentiation, the induced place field peaks *before* (backward-shifted relative to) the plateau location, and its spatial width correlates linearly with the mouse's running speed during the induction lap (**$r^2 = 0.76$**).
+4. **Post-Induction Speed Invariance:** Once induced, the spatial width of the $V_m$ ramp is fixed by the spatial locations of the potentiated inputs and does not change with subsequent lap speed: slow vs. fast post-induction trials yielded **$125.4 \pm 7.1\text{ cm}$ vs. $126.5 \pm 6.6\text{ cm}$** ($n = 22$, $P = 0.62$).
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Signatures WITHOUT Learning (Decoupling Plateau Occurrence from Plasticity)
+* **Plateaus Without NMDAR or L-Type VGCC Function:** In slice pairings ($\Delta t = -750\text{ ms}$), both D-APV and nimodipine abolished or strongly suppressed BTSP potentiation **without reducing the duration of the induction plateau potential itself**:
+  * **Control plateau duration:** $204.7 \pm 18.0\text{ ms}$ ($n = 15$); normalized EPSP = **$2.16 \pm 0.15$**.
+  * **`20 µM` D-APV:** Reduced potentiation by **84%** (normalized EPSP = **$1.19 \pm 0.03$**, $n = 6$, $P = 0.00033$), while plateau duration was unchanged (**$200.5\text{ ms}$**, $n = 6$, $P = 0.91$).
+  * **`10 µM` nimodipine (slice):** Inhibited potentiation by **73%** ($P = 0.0011$), while plateau duration was unchanged (**$236.7 \pm 29.6\text{ ms}$**, $n = 6$, $P = 0.33$).
+  * **`5 µM` nimodipine (*in vivo* local pressure):** Reduced induced $V_m$ ramp amplitude from **$6.2 \pm 1.3\text{ mV}$** (vehicle, $n = 6$) to **$1.3 \pm 0.4\text{ mV}$** ($n = 5$, $P = 0.042$), while *in vivo* plateau duration remained unchanged (**$250.6 \pm 16.7\text{ ms}$**, $n = 5$ vs. control **$264.7 \pm 15.3\text{ ms}$**, $n = 6$, $P = 0.41$).
+* **Spontaneous vs. In-Field Plateaus (Bittner 2015):** Spontaneous plateaus that induce *de novo* place fields are ~3-fold longer (up to ~800 ms) than plateaus occurring inside pre-existing place fields; moreover, plateaus inside already-potentiated fields produce little further net potentiation (saturation/ceiling behavior, later formalized as weight-dependent bidirectional BTSP in Milstein et al., 2021).
+* **Spikes Without Plateaus:** Somatic current injections that trigger action potentials *without* evoking a dendritic plateau potential fail to induce place fields (explicitly shown in Bittner 2015 control injections and confirmed in Bittner 2017).
+* **EC3 Silencing (Bittner 2015):** Optogenetic silencing of EC3 distal inputs with ArchT suppresses dendritic plateau generation, $V_m$ ramps, and place-field formation.
+* *Open-Text Gap:* Bittner et al. (2017) did not report an explicit population failure rate (percentage of spontaneous or current-evoked plateaus in healthy control CA1 cells that failed to yield stable place fields); the paper reports $n = 27$ successful inductions ($7$ spontaneous + $20$ evoked) without itemizing non-converting events.
+
+#### B. Learning WITHOUT Canonical Signatures / Pre-existing Subthreshold Structure
+* **No Pre-Existing Subthreshold Ramp:** Prior to the induction plateau, silent CA1 cells showed flat baseline $V_m$ across the eventual place field: mean $V_m$ in the initial 20 cm of the future ramp vs. the preceding 20 cm was **$-60.3 \pm 0.04\text{ mV}$ vs. $-59.6 \pm 0.4\text{ mV}$** ($P = 0.34$, Fig. 1B–C). Thus, in this silent-cell preparation, fields did *not* arise from unmasking a pre-existing subthreshold ramp.
+* **Requirement for Pre-Existing Presynaptic Activity:** Although there is no pre-existing *ramp*, BTSP strictly requires pre-existing active presynaptic (CA3) inputs overlapping the $[-3.25\text{ s}, +2.25\text{ s}]$ window around the plateau; silent synapses or inputs inactive during that behavioral window are not potentiated.
+* **Intracellular Chelators (Clarification):** Intracellular BAPTA was *not* tested in Bittner et al. (2017).
+
+#### C. Kernel / Sign / Circuit Variations
+* **Two-Signal Exponential Time Constants (Biophysical Model):**
+  * Local synaptic eligibility trace ($ET$): **$\tau_{\text{rise}} = 212.9 \pm 38.8\text{ ms}$**, **$\tau_{\text{decay}} = 1196.4 \pm 170.9\text{ ms}$**.
+  * Global instructive signal ($IS$, plateau): **$\tau_{\text{rise}} = 101.5 \pm 21.1\text{ ms}$**, **$\tau_{\text{decay}} = 454.8 \pm 76.8\text{ ms}$**.
+* **Circuit Division (with Bittner 2015):** CA3 provides the eligibility-trace-bearing spatial input stream (active near theta trough, AP peak **$173 \pm 16^\circ$** in Bittner 2015), while EC3 provides the distal tuft instructive gate that triggers regenerative $\text{Ca}^{2+}$ plateaus.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+* **Causally Tested Mechanisms:**
+  1. *Causal sufficiency of plateaus:* Somatic current injection evoking plateaus *in vivo* ($n = 20$) and in slices ($n = 58$) causally generates place fields and asymmetric LTP without presynaptic burst pairing.
+  2. *Causal necessity of NMDARs and L-type VGCCs:* `20 µM` D-APV and `5–10 µM` nimodipine causally dissociate plateau electrogenesis (intact) from BTSP biochemical transduction (blocked).
+  3. *Causal necessity of EC3 (2015):* ArchT silencing of EC3 suppresses plateaus and $V_m$ ramps.
+* **Computationally Modeled Mechanisms:**
+  * A biophysically constrained three-factor eligibility-trace × instructive-signal model (`ModelDB 232074`) reproduces the asymmetric kernel, backward shift, velocity-width scaling ($r^2 = 0.76$), and post-induction speed invariance.
+* **Speculated in Discussion:**
+  * Molecular identity of the ~1.2 s eligibility trace and ~0.45 s instructive signal (e.g., sustained kinase/CaMKII/intracellular $\text{Ca}^{2+}$ store signaling) was hypothesized rather than directly measured.
+
+---
+
+## Paper 2: Zhao et al. (2020) — *Nature Neuroscience*
+
+### 1. Citation & Verification
+* **Citation:** Zhao X, Wang Y, Spruston N, Magee JC (2020). *"Membrane potential dynamics underlying context-dependent sensory responses in the hippocampus."* **Nature Neuroscience**, 23(7):881–891.
+  * **PMID:** `32451487` | **DOI:** `10.1038/s41593-020-0646-2` *(Note: the assignment prompt listed `10.1038/s41593-020-0640-9`; PubMed/CrossRef resolves PMID `32451487` to `10.1038/s41593-020-0646-2`.)*
+  * **Preprint:** bioRxiv `10.1101/624262` (*"Synaptic mechanisms of context-dependent sensory responses in the hippocampus"*).
+* **Verification Status:** Experimental measurements in mouse hippocampal **CA1** (*in vivo* whole-cell) and **CA3** (extracellular silicon probes). Quantitative metrics below were verified via `10.1101/624262` and PubMed-grounded summaries.
+
+### 2. Experimental Preparation & Measurements
+* **Species & Behavioral Task:** Adult male C57BL/6 mice navigating head-fixed in VR (3 monitors, 216° visual field):
+  1. **150-cm virtual oval track:** Two straight arms and two 180° turns with 6 distinguishable visual patterns, including **Cue A** (vertical gratings, location 1) and **Cue D** (horizontal gratings, location 4) on opposite arms.
+  2. **Virtual triangular track:** Distinct global geometry and wall patterns, but sharing **one identical landmark (Cue A)** isolated on both tracks by **virtual curtains** (non-transparent visual barriers the mouse can run through) in specific experiments.
+* **Hippocampal Regions & Techniques:**
+  * **CA1:** *In vivo* somatic whole-cell patch-clamp recordings (measuring subthreshold $V_m$ ramps, position-variant theta oscillation amplitude, and spiking). Induction subset: $n = 12$ CA1 cells (from 7 animals in cue-manipulation analyses); context-switch subset (oval $\to$ triangular): $n = 8$ CA1 cells from 6 mice.
+  * **CA3:** Extracellular multi-channel silicon probe recordings ($n = 16$ CA3 place cells overlapping Cue A on the oval track tracked during the oval $\to$ triangular context switch).
+* **Plateau Induction Protocol:** Brief somatic step current injections (`300 ms`, `600–800 pA` [or `700–900 pA`]) delivered at the end of location 1 (Cue A) for `4–10` consecutive laps in initially silent CA1 cells to establish a Cue-A-associated place field via BTSP.
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+* Current-evoked dendritic plateaus in silent CA1 cells near Cue A on the oval track reliably induced stable place fields characterized by large subthreshold $V_m$ depolarizing ramps (**$10.5\text{–}11.2\text{ mV}$**), enhanced intracellular theta oscillations (**$2.6\text{–}2.9\text{ mV}$**), and high in-field firing rates (**$16.0\text{–}16.8\text{ Hz}$**).
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Signatures WITHOUT Learning / Context-Dependent Suppression of BTSP-Induced Cue Fields
+* **Failure of BTSP-Induced Cue Fields in a Different Global Context (Oval $\to$ Triangular Track):**
+  * Even after BTSP robustly potentiated a CA1 cell to respond to Cue A on the oval track, presenting the **exact same visual Cue A** (isolated by virtual curtains) on the triangular track failed to drive firing or subthreshold depolarization in almost all cells:
+    * **7 out of 8 CA1 cells** became **completely silent** near Cue A on the triangular track; **1 out of 8** shifted its field away from Cue A.
+    * **Subthreshold $V_m$ ramp:** dropped from **$10.7 \pm 1.4\text{ mV}$** (oval) to **$2.1 \pm 0.5\text{ mV}$** (triangular).
+    * **Theta amplitude:** dropped from **$2.6 \pm 0.2\text{ mV}$** to **$1.4 \pm 0.1\text{ mV}$**.
+    * **Firing rate:** dropped from **$16.0 \pm 3.6\text{ Hz}$** to **$0.5 \pm 0.3\text{ Hz}$**.
+  * Crucially, this is **not** simply tonic postsynaptic inhibition clamping an intact Cue-A input in CA1: the excitatory $V_m$ ramp itself vanishes (drops by ~80%), and upstream **CA3** cells overlapping Cue A ($n = 16$) already show the same context-dependent silencing (**10/16** nearly silent, **2/16** shifted fields, **4/16** maintained fields with reduced firing rates). Moreover, inducing new plateau potentials *within* the triangular track can establish a new field there, showing CA1 remains plastic but lacked the context-appropriate excitatory drive prior to re-induction.
+* **Contextual Suppression of Duplicated Cues on the Same Track (Without vs. With Virtual Curtains):**
+  * When Cue A was **duplicated** at location 4 (replacing Cue D on the opposite arm while Cue A remained at location 1) **without virtual curtains**, CA1 cells responded at location 4 but with significantly attenuated amplitude compared to location 1:
+    * **Location 1 (original):** $V_m$ ramp **$10.5 \pm 1.5\text{ mV}$**, theta **$2.8 \pm 0.3\text{ mV}$**, firing rate **$16.8 \pm 1.8\text{ Hz}$**.
+    * **Location 4 (duplicated, no curtains):** $V_m$ ramp **$6.3 \pm 1.3\text{ mV}$**, theta **$1.9 \pm 0.3\text{ mV}$**, firing rate **$9.3 \pm 3.2\text{ Hz}$**.
+  * When **virtual curtains** visually isolated Cue A from surrounding unmanipulated distal/neighboring cues, duplicating Cue A at location 4 yielded a **full-sized** place field: $V_m$ ramp **$11.2 \pm 1.2\text{ mV}$**, theta **$2.9 \pm 0.2\text{ mV}$**, firing rate **$16.2 \pm 3.0\text{ Hz}$**.
+
+#### B. Learning / Remapping WITHOUT Canonical BTSP Induction
+* **Instantaneous Field Relocation Without New Plateaus (Cue A Translocation):**
+  * When Cue A was **translocated** from location 1 to location 4 (leaving black walls at location 1), the CA1 place field **immediately vanished at location 1** (ramp **$1.9 \pm 0.3\text{ mV}$** vs. **$2.8 \pm 0.5\text{ mV}$** baseline) and **re-appeared at full amplitude at location 4** (theta **$3.2 \pm 0.2\text{ mV}$** vs. **$2.8 \pm 0.2\text{ mV}$** control; firing rate **$22.7 \pm 4.8\text{ Hz}$** vs. **$20.2 \pm 5.3\text{ Hz}$** control, $P > 0.05$) **without requiring new plateau-potential induction**.
+  * This shows that once BTSP establishes synaptic weights onto sensory-driven CA3 inputs, subsequent spatial shifts of those sensory inputs immediately relocate the CA1 field passively—unless global context mismatches (triangular track) or competing adjacent cues (un-curtained duplication) gate off the upstream CA3 ensemble.
+
+#### C. Circuit Variations
+* Demonstrates that CA1 sensory/place selectivity is **not** computed locally by combining a context-invariant sensory stream with a separate context gate inside single CA1 dendrites; rather, CA1 **inherits** an already context-bound sensory code from **CA3**.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+* **Empirically Demonstrated & Tested via Environmental/Cue Perturbations:**
+  * Cue duplication (with vs. without virtual curtains), cue translocation, and global track geometry switching (oval vs. triangular) directly demonstrate context-dependent gating of subthreshold $V_m$ ramps in CA1.
+  * Parallel CA3 silicon-probe recordings directly establish that CA3 already exhibits the same context-dependent loss/remapping of Cue A responses.
+* **Not Tested in This Study:**
+  * No pharmacological blockers, optogenetic/chemogenetic perturbations of interneurons or CA3/EC3, or constant subthreshold depolarizing/hyperpolarizing current injections to dissect E/I conductance ratios during the triangular track switch were performed, nor was a computational network model built.
+* **Proposed Mechanism (Discussion):**
+  * Upstream recurrent CA3 networks perform pattern separation / global remapping across distinct track geometries, so the set of CA3 neurons activated by Cue A on the oval track is largely silent on the triangular track; CA1 BTSP simply potentiates whichever CA3 inputs are active in the induction context.
+
+---
+
+## Paper 3: Zhao et al. (2022) — *Neuron*
+
+### 1. Citation & Verification
+* **Citation:** Zhao X, Hsu CL, Spruston N (2022). *"Rapid synaptic plasticity contributes to a learned conjunctive code of position and choice-related information in the hippocampus."* **Neuron**, 110(1):96–108.e4.
+  * **PMID:** `34678146` | **DOI:** `10.1016/j.neuron.2021.10.003`
+  * **Preprint:** bioRxiv `10.1101/2021.06.30.450574`
+* **Verification Status:** Experimental measurements in mouse dorsal **CA1** pyramidal neurons (*in vivo* whole-cell patch-clamp). Quantitative task parameters and experimental contrasts verified via `10.1101/2021.06.30.450574` and PubMed grounding; exact full-table cell counts across all sub-cohorts beyond the cited subsets ($n = 12\text{–}14$ cells from 6–7 mice) and exact mean $\pm$ SEM $V_m$ ramp values for preferred vs. non-preferred trials are not fully exposed in open-access excerpts and are noted accordingly.
+
+### 2. Experimental Preparation & Measurements
+* **Species & Behavioral Task:** Head-fixed mice navigating a **238-cm** VR cued two-choice turning task (Y/T-maze configuration with a common central stem and left/right choice arms for sucrose/water reward).
+  * Three visual cue slots along the stem at **`38.8–62.8 cm`**, **`98.8–122.8 cm`**, and **`158.8–182.8 cm`**; distinct visual cues placed in these slots signaled the required Left vs. Right turn at the choice point.
+* **Experimental Cohorts:**
+  1. **Trained mice:** Expert mice trained over days on the cue-choice-reward contingency.
+  2. **Untrained / naive (or randomly rewarded) mice:** Exposed to the same VR track and visual cues without learning a fixed cue-reward contingency.
+* **Recording & Induction Technique:**
+  * *In vivo* somatic whole-cell current-clamp patch recordings from dorsal **CA1** pyramidal neurons (subthreshold $V_m$, spikes, and natural/evoked plateaus).
+  * Representative reported cohort sizes in open excerpts: $n = 12$ cells from 6 mice (baseline/induction paradigms), $n = 14$ cells from 7 mice (plasticity-induced response field analyses), $n = 12$ cells from 6 mice (running-speed controls).
+  * **Plateau Induction:** Brief somatic depolarizing current steps (`~300 ms`, large amplitude `~3–5 nA` or sufficient to trigger dendritic plateau potentials/complex spikes) delivered at a chosen stem position during specific trial types (e.g., Right-choice trials only or Left-choice trials only).
+
+### 3. BTSP / Plateau / Complex-Spike Signatures
+* Evoking dendritic plateau potentials in initially silent CA1 neurons during navigation rapidly produced persistent $V_m$ depolarizing ramps and spatially localized firing fields—consistent with single-trial/few-trial BTSP.
+
+### 4. Nuances, Variations & Departures from Canonical BTSP
+
+#### A. Signatures WITHOUT Conjunctive Learning (Training-Gated Failure of Choice Coding)
+* **Plateaus in Untrained / Randomly Rewarded Mice Produce Non-Selective Spatial Fields, NOT Splitter Fields:**
+  * When identical dendritic plateau potentials were induced in CA1 neurons of **untrained or randomly rewarded mice** exposed to the exact same visual cues and 238-cm track, BTSP still occurred and created spatial place fields—**but the induced fields showed no trial-type / cue / choice modulation**.
+  * Thus, a canonical CA1 dendritic plateau + visual cues is **insufficient** to create a conjunctive ("where × what/choice") splitter field unless prior multi-day behavioral training has occurred.
+* **Trial-Type Silencing After Selective Induction in Trained Mice:**
+  * When a plateau was induced in a **trained** mouse during one trial type (e.g., Right-turn trials), the newly formed $V_m$ ramp and spiking field appeared selectively on **preferred (Right) trials** and was **markedly absent or drastically reduced on non-preferred (Left) trials** at the exact same physical stem position.
+
+#### B. Learning & Coding Dynamics Beyond Pure Spatial BTSP
+* **No Pre-Existing Choice Tuning Before Induction:** Prior to artificial plateau induction, the targeted silent/non-splitter CA1 cells lacked pre-existing choice-selective $V_m$ ramps; thus, the subthreshold choice-position ramp was created *de novo* in CA1 by plateau plasticity, **not** by unmasking a pre-existing subthreshold splitter ramp.
+* **Error-Trial Decoding Tracks Behavioral Choice, Not Just Sensory Cues:**
+  * On error trials after splitter-field induction, CA1 splitter firing followed the **mouse's actual behavioral trajectory / committed choice** rather than remaining strictly locked to the visual cue identity or correct path.
+  * Furthermore, occasional error trials occurring *during* the plateau-induction protocol did not prevent the emergence of robust splitter fields (which remained dominated by the majority correct pairings).
+* **Two-Stage Architecture (Slow Upstream + Fast Local BTSP):**
+  * Combines **gradual, multi-day learning upstream** (presumably in CA3 and/or EC, which constructs trial-type-segregated input representations over training) with **rapid, plateau-driven BTSP locally in CA1** (which flexibly routes/selects those upstream conjunctive ensembles onto individual CA1 output neurons).
+
+#### C. Kernel / Sign / Circuit Variations
+* Demonstrates that the *informational content* bound by CA1 BTSP (purely spatial vs. conjunctive position × choice) is entirely dictated by the **upstream input structure** sculpted by behavioral training, rather than a change in the CA1 plateau plasticity rule itself.
+
+### 5. Authors' Explanations vs. Empirical Illustration
+* **Empirically Demonstrated & Contrasted:**
+  * Direct *in vivo* whole-cell induction of splitter fields in **trained** vs. non-selective place fields in **untrained/randomly rewarded** mice establishes that behavioral training gates conjunctive BTSP outcomes.
+  * Error-trial analysis demonstrates prospective choice/trajectory coding rather than pure sensory-cue coding.
+* **Not Tested in This Study:**
+  * No pharmacology (e.g., NMDAR/VGCC blockade), no optogenetic or chemogenetic silencing of CA3/EC/interneurons, no simultaneous CA3/EC recordings (inferred from prior work including Zhao 2020), and **no computational model** were included in this study.
+* **Proposed Mechanism (Discussion):**
+  * Multi-day task training gradually reorganizes upstream circuits (CA3/EC) so that distinct trial types (Left vs. Right cue-choice contexts) activate partially orthogonal upstream ensembles along the common stem; CA1 dendritic plateaus then use canonical BTSP to rapidly potentiate whichever trial-type ensemble is active at the time of the plateau, enabling rapid, flexible routing of conjunctive codes to downstream targets.
+
+---
+
+## Summary Comparison of Mechanistic Evidence Across the Three Papers
+
+1. **Bittner et al. (2017)** *(+ Bittner 2015)* provides **causal pharmacological and biophysical tests** (`20 µM` D-APV, `5–10 µM` nimodipine, slice pairing across `-3.25 s` to `+2.25 s`, ArchT EC3 silencing in 2015, and a quantitative two-signal eligibility-trace model) proving that BTSP is a non-Hebbian NMDAR- and L-type-VGCC-dependent plasticity triggered by plateaus.
+2. **Zhao et al. (2020)** provides **causal sensory/environmental manipulations + upstream CA3 population comparisons** proving that BTSP-induced cue responses in CA1 are strongly context-gated (absent on the triangular track, attenuated when duplicated without curtains) and that this gating is **inherited from upstream CA3** rather than computed *de novo* in CA1.
+3. **Zhao et al. (2022)** provides **empirical behavioral-training comparisons + single-cell plateau induction** proving that rapid CA1 plateau plasticity can immediately instantiate conjunctive choice-position ("splitter") codes *only* after gradual upstream learning has structured trial-type-specific inputs.
