@@ -1,5 +1,9 @@
 # 2026 Biophysical Plasticity
 
+> **[Read the published research notes on GitHub Pages](https://dylanfesta.github.io/2026-plasticity-pros-notes/)**
+>
+> The notes are published as a website you can read directly in your browser.
+
 Dylan Festa's project notebook for biophysical plasticity, written in Markdown and Quarto.
 
 ## Render and preview
@@ -36,8 +40,6 @@ This project was copied from a template without its Git history, remote, notes, 
 ```sh
 git init -b main
 ```
-
-No remote or published address is configured.
 
 ## Attachments
 
